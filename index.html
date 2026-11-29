@@ -60,7 +60,7 @@ html[data-theme=light] tr:hover td{background:rgba(0,0,0,.04)}
 /* main area */
 .main{flex:1;min-width:0;padding:0 24px 60px;max-width:1280px}
 .ticker{overflow:hidden;border-bottom:1px solid var(--line);margin:0 -24px 18px;padding:9px 0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);white-space:nowrap}
-.tk{display:inline-flex;animation:scroll 55s linear infinite}
+.tk{display:inline-flex;animation:scroll 90s linear infinite}
 .tk:hover{animation-play-state:paused}
 .ti{font-size:12px;color:var(--muted);margin-right:38px}
 .ti b{color:var(--text);margin-right:7px;font-weight:700;letter-spacing:.5px}
@@ -172,6 +172,52 @@ button.ghost.sel{border-color:var(--accent);color:var(--accent)}
 .chk input{width:auto}
 #cfx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 #rep{display:none}
+/* v6: firm badges, sparklines, live ticker, market page, account page, share card */
+.fb{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:18px;padding:0 5px;margin-right:7px;border-radius:6px;background:var(--c,#555);color:var(--t,#fff);font-size:9.5px;font-weight:900;letter-spacing:.4px;vertical-align:middle}
+.lnk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.lnk:hover{color:var(--accent)}
+button.sm,button.ghost.sm{padding:5px 10px;font-size:11px;border-radius:8px}
+.spk{margin-top:8px;min-height:0}
+.pc .spk{margin:0}
+.qi{display:inline-flex;align-items:baseline;gap:9px;margin-right:52px;font-size:13px}
+.qi b{letter-spacing:.8px;font-weight:900;color:var(--text)}
+.qpx{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;padding:0 3px;border-radius:5px}
+.qch{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.qtm{font-style:normal;font-size:10px;color:var(--muted)}
+.qpx.fu{animation:flashU .9s ease}
+.qpx.fd{animation:flashD .9s ease}
+@keyframes flashU{0%{background:rgba(61,220,151,.45)}100%{background:transparent}}
+@keyframes flashD{0%{background:rgba(255,107,129,.45)}100%{background:transparent}}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+.qcard .value{font-size:30px;font-variant-numeric:tabular-nums}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.clk{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.cbig{font-size:clamp(22px,4.4vw,38px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:2px 0 4px}
+.mainstat{margin:4px 0 14px}
+.mstat{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;margin-bottom:4px}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ct{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.ct b{font-size:20px;font-variant-numeric:tabular-nums;display:block;margin:2px 0}
+.ct .muted{font-size:11px}
+tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.ins{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5}
+.ins:last-child{border-bottom:0}
+.ii{flex:0 0 18px;text-align:center;font-weight:900}
+.ii.pos{color:var(--green)}.ii.neg{color:var(--red)}.ii.gold{color:var(--gold)}
+.mbox.big{max-width:1060px}
+.ahead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.kp{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.kp b{font-size:16px}
+.kp .label{margin-bottom:3px;font-size:9.5px}
+.tlbox{max-height:340px;overflow:auto}
+.tlr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.tld{flex:0 0 9px;height:9px;border-radius:50%;background:var(--muted);align-self:center}
+.tld.pos{background:var(--green)}.tld.neg{background:var(--red)}.tld.gold{background:var(--gold)}
+.tdt{flex:0 0 82px;color:var(--muted);font-size:11.5px}
+#shareCv{width:100%;max-width:460px;height:auto;border-radius:14px;border:1px solid var(--line);display:block;margin:10px auto}
+@media (max-width:640px){.clocks{grid-template-columns:1fr}.qi{margin-right:30px}}
+
 /* printing: soft pastel report on a pale sage page */
 @media print{
  @page{margin:12mm}
@@ -232,9 +278,11 @@ button.ghost.sel{border-color:var(--accent);color:var(--accent)}
   <button class="tab" data-p="stats"><span class="ic">📈</span>Stats</button>
   <button class="tab" data-p="analytics"><span class="ic">🧮</span>Analytics</button>
   <button class="tab" data-p="charts"><span class="ic">🖼️</span>Charts</button>
+  <button class="tab" data-p="mkt"><span class="ic">🕒</span>Market</button>
   <div class="spacer"></div>
   <button class="ghost" onclick="openSettings()">⚙ Settings: theme, color, sections</button>
   <button class="ghost" onclick="printReport()">🖨 Print report</button>
+  <button class="ghost" onclick="openShare()">🖼 Monthly share card</button>
   <button class="ghost" onclick="exportData()">⬇ Backup data</button>
   <button class="ghost" onclick="document.getElementById('importFile').click()">⬆ Restore / merge backup</button>
   <input type="file" id="importFile" accept=".json,application/json" style="display:none">
@@ -273,6 +321,7 @@ button.ghost.sel{border-color:var(--accent);color:var(--accent)}
     <div class="card"><div class="label">Blown in Eval</div><div class="value neg" id="kEvalFail">0</div></div>
     <div class="card"><div class="label">Blown After Passing</div><div class="value" id="kFundedFail" style="color:#ff9f68">0</div></div>
   </div>
+  <div class="card" data-sec="insights" style="margin-bottom:16px"><h2>In plain English</h2><div id="insList"></div></div>
   <div class="row2" data-sec="goal">
     <div class="card"><h2>Monthly payout goal</h2>
       <div class="goalwrap"><div id="goalRing"></div><div>
@@ -573,6 +622,18 @@ button.ghost.sel{border-color:var(--accent);color:var(--accent)}
     <div class="card"><h2>Why accounts got blown</h2><div id="chReason"></div></div>
   </div>
 </div>
+<!-- MARKET -->
+<div class="page" id="p-mkt">
+  <div class="ptitle"><h1>Market</h1><p>Live prices for GC, NQ and ES, plus the futures clock in Eastern and Central time side by side.</p></div>
+  <div class="qgrid" id="mktQuotes"></div>
+  <p class="muted" id="qStatus" style="margin:-6px 0 16px"></p>
+  <div class="card" style="margin-bottom:16px"><h2>CME futures clock</h2><div id="mktLive"></div>
+    <p class="muted" style="margin-top:10px">Regular hours: Sunday 6:00 PM ET (5:00 PM CT) to Friday 5:00 PM ET (4:00 PM CT), with a daily break from 5:00 to 6:00 PM ET (4:00 to 5:00 PM CT), Monday to Thursday. Same hours for ES, NQ and gold.</p></div>
+  <div class="card" style="margin-bottom:16px"><h2>Trading sessions</h2><div class="scroll"><table id="mktSess"></table></div>
+    <p class="muted" style="margin-top:10px">Tokyo and London holidays are not tracked, so a session can show open on a local holiday.</p></div>
+  <div class="card" style="margin-bottom:16px"><h2>Upcoming CME holidays and early closes</h2><div class="scroll"><table id="mktHol"></table></div>
+    <p class="muted" style="margin-top:10px">Times are for the equity index futures (ES, NQ) and gold (GC). Highlighted rows are within 7 days. CME confirms each holiday schedule about 2 weeks ahead, so check cmegroup.com before a holiday.</p></div>
+</div>
 </main>
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeSettings()"><div class="card mbox">
@@ -586,9 +647,17 @@ button.ghost.sel{border-color:var(--accent);color:var(--accent)}
   <div id="secChecks"></div>
   <button class="btn" onclick="closeSettings()" style="margin-top:14px;width:100%">Done</button>
 </div></div>
+<div class="modal" id="acctModal" onclick="if(event.target===this)closeAcct()"><div class="card mbox big" id="acctBody"></div></div>
+<div class="modal" id="shareModal" onclick="if(event.target===this)closeShare()"><div class="card mbox">
+  <h2>Monthly share card</h2>
+  <label class="f">Month</label><select id="shareSel" onchange="shareChange()"></select>
+  <label class="chk"><input type="checkbox" id="shareHide" onchange="drawShare()"> Hide dollar amounts (shows counts and a return multiple instead)</label>
+  <canvas id="shareCv" width="1080" height="1350"></canvas>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="flex:1" onclick="shareDownload()">Download image</button><button class="ghost" style="flex:1" onclick="shareCopy()">Copy image</button><button class="ghost" onclick="closeShare()">Close</button></div>
+  <p class="muted" id="shareMsg" style="margin-top:8px"></p>
+</div></div>
 <div id="rep"></div>
 <canvas id="cfx"></canvas>
-
 
 
 
@@ -900,17 +969,9 @@ $('importFile').addEventListener('change',e=>{
 function tick(){
  const now=new Date();
  $('today').textContent=now.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
- const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false}).formatToParts(now);
- const wd=p.find(x=>x.type==='weekday').value,hr=parseInt(p.find(x=>x.type==='hour').value,10)%24;
- let open=true;
- if(wd==='Sat')open=false;
- else if(wd==='Sun')open=hr>=18;
- else if(wd==='Fri')open=hr<17;
- else open=hr!==17;
- $('mktDot').className='livedot'+(open?'':' off');
- $('mktTxt').textContent='CME futures: '+(open?'open':'closed');
 }
 tick();setInterval(tick,1000);
+
 
 
 
@@ -1002,6 +1063,7 @@ function render(){
  renderCharts(T);
  renderTicker(T);
  renderGoal();renderForecast(T);renderAdvice();
+ renderInsights();renderSparks();renderMarket();decorateFirms();
 }
 
 function renderDashboard(T){
@@ -1056,13 +1118,13 @@ function renderAccounts(){
  const outSel=a=>`<select onchange="setOutcome(${a.id},this.value)">${Object.keys(OUTCOMES).map(o=>`<option value="${o}" ${outKey(a)===o?'selected':''}>${OUTCOMES[o]}</option>`).join('')}</select>`;
  $('tAccts').innerHTML=act.length?'<tr><th>Name (editable)</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome</th><th>Time</th><th>Path</th><th>Spent</th><th>Payouts</th><th>Net</th><th></th></tr>'+[...act].reverse().map(a=>{
   const t=acctTot(a);
-  return `<tr><td><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td><button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
+  return `<tr><td><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="openAcct(${a.id})">Open</button> <button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
  }).join(''):'<tr><td class="muted">'+(accts.some(a=>a.stage!=='failed')?'No accounts match your search.':'No active accounts. Add one above.')+'</td></tr>';
 
  $('archTitle').textContent='Archived accounts (blown): '+accts.filter(a=>a.stage==='failed').length;
  $('tArchive').innerHTML=arc.length?'<tr><th>Name</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome (change to restore)</th><th>Blown reason</th><th>Lasted</th><th>Path</th><th>Spent</th><th>Payouts</th><th>Net</th><th></th></tr>'+[...arc].reverse().map(a=>{
   const t=acctTot(a);
-  return `<tr><td><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td><select onchange="setReason(${a.id},this.value)"><option value="">Not set</option>${REASONS.map(r=>`<option ${a.reason===r?'selected':''}>${r}</option>`).join('')}</select></td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td><button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
+  return `<tr><td><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td><select onchange="setReason(${a.id},this.value)"><option value="">Not set</option>${REASONS.map(r=>`<option ${a.reason===r?'selected':''}>${r}</option>`).join('')}</select></td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="openAcct(${a.id})">Open</button> <button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
  }).join(''):'<tr><td class="muted">'+(accts.some(a=>a.stage==='failed')?'No blown accounts match your search.':'Nothing here yet. Accounts you mark as blown move down to this list by themselves.')+'</td></tr>';
 
  $('acctHistory').innerHTML=accts.length?[...accts].reverse().map(a=>{
@@ -1145,7 +1207,7 @@ function renderStats(T,days){
  $('tTypeScore').innerHTML=groupMath(x=>x.firm+' '+x.type);
 
  const rk=accts.map(a=>({a,t:acctTot(a)})).sort((x,y)=>y.t.n-x.t.n);
- $('tTopAccts').innerHTML=rk.length?'<tr><th>#</th><th>Name</th><th>Firm</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>'+rk.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.a.name)}</b></td><td>${r.a.firm}</td><td>${r.a.size}</td><td><span class="pill ${outKey(r.a)}">${OUTCOMES[outKey(r.a)]}</span></td><td class="neg">${fmt(r.t.s)}</td><td class="pos">${fmt(r.t.o)}</td><td class="${cls(r.t.n)}">${fmt(r.t.n)}</td></tr>`).join(''):'<tr><td class="muted">Add accounts to see the ranking.</td></tr>';
+ $('tTopAccts').innerHTML=rk.length?'<tr><th>#</th><th>Name</th><th>Firm</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>'+rk.map((r,i)=>`<tr><td>${i+1}</td><td><b class="lnk" onclick="openAcct(${r.a.id})">${esc(r.a.name)}</b></td><td>${r.a.firm}</td><td>${r.a.size}</td><td><span class="pill ${outKey(r.a)}">${OUTCOMES[outKey(r.a)]}</span></td><td class="neg">${fmt(r.t.s)}</td><td class="pos">${fmt(r.t.o)}</td><td class="${cls(r.t.n)}">${fmt(r.t.n)}</td></tr>`).join(''):'<tr><td class="muted">Add accounts to see the ranking.</td></tr>';
 
  /* trading day stats come from the daily P&L you enter, and show a dash when it is empty */
  const dv=Object.values(days),w=dv.filter(v=>v>0),l=dv.filter(v=>v<0);
@@ -1180,7 +1242,7 @@ function renderAnalytics(T){
 
  $('tAcctMath').innerHTML=accts.length?'<tr><th>Name</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th><th>Return</th><th>Logged P&L</th></tr>'+accts.map(a=>{
   const t=acctTot(a);
-  return `<tr><td><b>${esc(a.name)}</b></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${OUTCOMES[outKey(a)]}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td class="${cls(t.n)}">${t.s?Math.round(t.n/t.s*100)+'%':'-'}</td><td class="${cls(t.t)}">${fmt(t.t)}</td></tr>`;
+  return `<tr><td><b class="lnk" onclick="openAcct(${a.id})">${esc(a.name)}</b></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${OUTCOMES[outKey(a)]}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td class="${cls(t.n)}">${t.s?Math.round(t.n/t.s*100)+'%':'-'}</td><td class="${cls(t.t)}">${fmt(t.t)}</td></tr>`;
  }).join(''):'<tr><td class="muted">No accounts yet.</td></tr>';
 
  $('tFirmMath').innerHTML=groupMath(x=>x.firm);
@@ -1225,13 +1287,7 @@ function renderAnalytics(T){
  $('unlinkedNote').textContent=(um+up)?um+' cost(s) and '+up+' payout(s) are not linked to a specific account. They still count in the consolidated numbers and by firm, but not in the per account table.':'Every cost and payout is linked to an account.';
 }
 
-function renderTicker(T){
- const todayPnl=sum(dayRecs().filter(j=>j.date===todayS).map(j=>j.amt));
- const c=outCount;
- const items=[['TRUE NET',fmt(T.net),cls(T.net)],['PAYOUTS',fmt(T.out),'pos'],['SPENT',fmt(T.spent),'neg'],['WITHDRAWN',fmt(T.wd),'gold'],['TODAY',fmt(todayPnl),cls(todayPnl)],['EVAL',c('eval'),'gold'],['FUNDED',c('funded'),'pos'],['LIVE',c('live'),''],['BLOWN IN EVAL',c('evalfail'),'neg'],['BLOWN AFTER PASS',c('fundedfail'),'neg'],['PASS RATE',pct(passedN(),passedN()+evalFailN()),'']];
- const html=items.map(i=>`<span class="ti"><b>${i[0]}</b><i class="${i[2]}">${i[1]}</i></span>`).join('');
- $('tk').innerHTML=html+html;
-}
+/* the ticker is now live GC, NQ and ES prices (Part 6) */
 
 /* ===== CHARTS (plain SVG, nothing to install) ===== */
 function lineChart(el,pts){
@@ -1332,7 +1388,6 @@ function renderCharts(T){
 
 
 
-
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#3ddc97','#ff6b81','#ffc857','#5ec8ff','#b48cff','#ff9f68'];
@@ -1361,6 +1416,7 @@ function accCard(a,stage){
  const k=outKey(a);
  const opts=Object.keys(OUTCOMES).map(o=>`<option value="${o}" ${k===o?'selected':''}>${OUTCOMES[o]}</option>`).join('');
  const cushion=Math.max(0,tot+dd);
+ const cum=[0];[...pe].reverse().forEach(x=>cum.push(cum[cum.length-1]+x.amt));
  const apays=payouts.filter(p=>String(p.acct)===String(a.id));
  const got=sum(apays.filter(isRecd).map(p=>p.amt)),pend=sum(apays.filter(p=>!isRecd(p)).map(p=>p.amt));
  const mini=(l,v,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b></div>`;
@@ -1388,10 +1444,11 @@ function accCard(a,stage){
  }
  const limRow=`<div class="lim"><label>Drawdown $<input type="number" value="${dd}" onchange="setLim(${a.id},'dd',this.value)"></label>${isEv?`<label>Target $<input type="number" value="${a.target||0}" onchange="setLim(${a.id},'target',this.value)"></label><label>Consistency<select onchange="setCons(${a.id},this.value)">${CONS.map(c=>`<option value="${c}" ${(a.cons||0)===c?'selected':''}>${c?c+'%':'None'}</option>`).join('')}</select></label>`:''}</div>`;
  return `<div class="pc">
-  <div class="top"><div><b style="font-size:15px">${esc(a.name)}</b><div class="muted">${a.firm} · ${a.type} · ${a.size} · ${timeInfo(a)}</div></div><select class="osel" onchange="setOutcome(${a.id},this.value)">${opts}</select></div>
+  <div class="top"><div><b class="lnk" style="font-size:15px" onclick="openAcct(${a.id})">${esc(a.name)}</b><div class="muted">${fbadge(a.firm)} · ${a.type} · ${a.size} · ${timeInfo(a)}</div></div><select class="osel" onchange="setOutcome(${a.id},this.value)">${opts}</select></div>
   <div class="trk">${fill}<span class="z" style="left:${Z}%"></span><b class="hd" style="left:${P}%"></b></div>
   <div class="sl-l"><span class="neg">${fmt0(lo)} blown</span><span>$0 start</span><span class="pos">+${fmt0(hi)} ${isEv?'target':'(slider max)'}</span></div>
   ${tot>hi?'<div class="muted">Past the slider end. The handle stays at the right edge.</div>':''}
+  <div class="spk" title="P&L trend for this account">${spark(cum,tot>=0?GREEN:RED)}</div>
   <div class="mini">${minis}</div>
   ${consHtml}
   <form class="inl" onsubmit="addPnl(event,${a.id},'${stage}')"><input type="date" id="pdt${a.id}" value="${todayS}"><input type="number" step="0.01" id="pam${a.id}" placeholder="P&L, like 250 or -120" required><button class="btn" type="submit">Add P&L</button></form>
@@ -1558,7 +1615,7 @@ function confetti(){
 
 /* ---------- settings: theme, accent, dashboard sections ---------- */
 const ACCENTS=[['Emerald','#3ddc97'],['Sky','#5ec8ff'],['Violet','#b48cff'],['Gold','#ffc857'],['Rose','#ff6b81'],['Orange','#ff9f68'],['Aqua','#2ee6d6']];
-const SECS=[['kpi','Money cards (today, week, month, payouts, spent...)'],['counts','Account counts'],['goal','Monthly goal and forecast'],['equity','Equity curve and recent activity'],['advisor','What to buy next'],['firm','Firm table and profit calendar']];
+const SECS=[['kpi','Money cards (today, week, month, payouts, spent...)'],['counts','Account counts'],['goal','Monthly goal and forecast'],['equity','Equity curve and recent activity'],['advisor','What to buy next'],['insights','Plain English insights'],['firm','Firm table and profit calendar']];
 function hueShift(hex,deg){
  let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
@@ -1604,16 +1661,543 @@ function printReport(){
  setTimeout(()=>window.print(),80);
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+/* ===== PART 6: live GC/NQ/ES ticker, market clocks (Eastern and Central), plain English insights, firm badges, sparklines, account pages, share card ===== */
+
+/* ---------- firm badges (initials in the firm's color; works in every table) ---------- */
+const FIRMC={'Lucid Trading':['LT','#7c5cff','#fff'],'Topstep':['TS','#2f80ed','#fff'],'Tradeify':['TF','#ff7a45','#fff'],'Alpha Futures':['AF','#f2c94c','#1b1b1b'],'MyFundedFutures':['MF','#27ae60','#fff'],'MyFundedPerps':['MP','#eb5aa0','#fff'],'Vest Markets':['VM','#17b6cf','#04262b'],'FTMO Futures':['FT','#e0463d','#fff']};
+function fbadge(f){const c=FIRMC[f];if(!c)return esc(f);return `<span class="fb" style="--c:${c[1]};--t:${c[2]}">${c[0]}</span>${esc(f)}`}
+function decorateFirms(){
+ const names=Object.keys(FIRMC).sort((a,b)=>b.length-a.length);
+ document.querySelectorAll('main td').forEach(td=>{
+  if(td.querySelector('.fb,input,select,button,textarea'))return;
+  let b=td;
+  if(td.children.length===1&&td.children[0].tagName==='B'&&!td.children[0].children.length)b=td.children[0];
+  else if(td.children.length)return;
+  const t=b.textContent.trim();
+  const f=names.find(n=>t===n||t.startsWith(n+' '));
+  if(!f)return;
+  const c=FIRMC[f],sp=document.createElement('span');
+  sp.className='fb';sp.style.setProperty('--c',c[1]);sp.style.setProperty('--t',c[2]);sp.textContent=c[0];
+  b.insertBefore(sp,b.firstChild);
+ });
+}
+
+/* ---------- sparklines ---------- */
+function spark(vals,col,h){
+ h=h||28;const w=120;
+ if(!vals||vals.length<2)return '';
+ const mn=Math.min(...vals),mx=Math.max(...vals),rg=(mx-mn)||1;
+ const pts=vals.map((v,i)=>[2+i*(w-4)/(vals.length-1),h-3-(v-mn)/rg*(h-6)]);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px;display:block"><path d="${d} L${w-2} ${h} L2 ${h} Z" fill="${col}" opacity=".14"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function lastMonths(n){const r=[],t=new Date();for(let i=n-1;i>=0;i--){const x=new Date(t.getFullYear(),t.getMonth()-i,1);r.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return r}
+function lastDays(n){const r=[];for(let i=n-1;i>=0;i--)r.push(iso(new Date(Date.now()-i*864e5)));return r}
+const cumMonthly=(items,mk)=>mk.map(k=>sum(items.filter(x=>(x.date||'').slice(0,7)<=k).map(x=>x.amt)));
+const perMonth=(list,mk,fn)=>mk.map(k=>list.filter(a=>(fn(a)||'').slice(0,7)===k).length);
+function putSpark(id,vals,col,tip){
+ const el=$(id);if(!el)return;const host=el.parentElement;
+ let s=host.querySelector('.spk');
+ if(!s){s=document.createElement('div');s.className='spk';host.appendChild(s)}
+ s.title=tip||'';s.innerHTML=spark(vals,col);
+}
+function renderSparks(){
+ const dm={};dayRecs().forEach(r=>{dm[r.date]=(dm[r.date]||0)+r.amt});
+ const days=lastDays(60),dv=days.map(d=>dm[d]||0);
+ const roll=(n,from)=>{const o=[];for(let i=from;i<60;i++)o.push(sum(dv.slice(Math.max(0,i-n+1),i+1)));return o};
+ const colSign=a=>a[a.length-1]>=0?GREEN:RED;
+ const t14=dv.slice(-14),w=roll(7,39),m=roll(30,30);
+ putSpark('kToday',t14,colSign(t14),'Daily P&L, last 14 days');
+ putSpark('kWeek',w,colSign(w),'7 day total, rolling');
+ putSpark('kMonth',m,colSign(m),'30 day total, rolling');
+ const mk=lastMonths(8),cp=cumMonthly(PAY,mk),cs=cumMonthly(money,mk),cw=cumMonthly(personal,mk);
+ const tr=cp.map((v,i)=>v-cs[i]),nt=tr.map((v,i)=>v-cw[i]);
+ putSpark('kPayouts',cp,GREEN,'Total received over the last 8 months');
+ putSpark('kSpent',cs,RED,'Total spent over the last 8 months');
+ putSpark('kWith',cw,GOLD,'Total withdrawn over the last 8 months');
+ putSpark('kTrade',tr,colSign(tr),'Net before withdrawals, last 8 months');
+ putSpark('kNet',nt,colSign(nt),'True net, last 8 months');
+ putSpark('kEval',perMonth(accts,mk,a=>a.date),GOLD,'Accounts bought per month');
+ putSpark('kFunded',perMonth(accts.filter(a=>outKey(a)==='funded'),mk,a=>a.passedDate||a.date),GREEN,'Funded accounts by the month they passed');
+ putSpark('kLive',perMonth(accts.filter(a=>outKey(a)==='live'),mk,a=>a.passedDate||a.date),BLUE,'Live accounts by the month they passed');
+ putSpark('kEvalFail',perMonth(accts.filter(a=>outKey(a)==='evalfail'),mk,a=>a.blownDate||a.date),RED,'Blown in eval per month');
+ putSpark('kFundedFail',perMonth(accts.filter(a=>outKey(a)==='fundedfail'),mk,a=>a.blownDate||a.date),'#ff9f68','Blown after passing per month');
+}
+
+/* ---------- plain English insights ---------- */
+function buildInsights(){
+ const out=[];const add=(c,t)=>out.push({c,t});
+ const money$=n=>fmt0(n);
+ const T=totals();
+ /* pass rate by firm */
+ const byF=groupBy(accts,a=>a.firm),rows=[];
+ Object.keys(byF).forEach(f=>{const l=byF[f],ps=l.filter(a=>a.passed).length,bl=l.filter(a=>outKey(a)==='evalfail').length,res=ps+bl;if(res>=3)rows.push({f,rate:ps/res*100,res})});
+ if(rows.length>=2){
+  rows.sort((a,b)=>b.rate-a.rate);const hi=rows[0],lo=rows[rows.length-1];
+  if(hi.rate-lo.rate>=15)add('pos',`You pass ${Math.round(hi.rate)}% of your evaluations at ${hi.f}, but only ${Math.round(lo.rate)}% at ${lo.f} (${hi.res} and ${lo.res} finished evals).`);
+  else add('',`Your pass rate is about the same across firms: ${Math.round(lo.rate)}% to ${Math.round(hi.rate)}%.`);
+ }
+ /* money in vs out */
+ if(T.spent>0){const r=T.out/T.spent;add(r>=1?'pos':'neg',`For every $1 you spend on accounts you have received $${r.toFixed(2)} in payouts${r>=1?'. You are ahead.':'. You are not back to even yet.'}`)}
+ /* best and worst firm by net */
+ const mf=groupBy(money,m=>m.firm),pf=groupBy(PAY,p=>p.firm),nets=[];
+ Object.keys(FIRMS).forEach(f=>{const s=sum((mf[f]||[]).map(m=>m.amt)),o=sum((pf[f]||[]).map(p=>p.amt));if(s>0||o>0)nets.push({f,n:o-s})});
+ if(nets.length>=2){
+  nets.sort((a,b)=>b.n-a.n);const b=nets[0],w=nets[nets.length-1];
+  if(b.n>0)add('pos',`${b.f} is your best earner so far: ${money$(b.n)} after costs.`);
+  if(w.n<0&&w.f!==b.f)add('neg',`${w.f} has cost you ${money$(-w.n)} more than it has paid back.`);
+ }
+ /* blown reasons */
+ const rs={};accts.filter(a=>a.stage==='failed'&&a.reason).forEach(a=>{rs[a.reason]=(rs[a.reason]||0)+1});
+ const rk=Object.entries(rs).sort((a,b)=>b[1]-a[1]),rt=sum(rk.map(x=>x[1]));
+ if(rk.length&&rt>=2)add('neg',`Your most common reason for blowing an account is "${rk[0][0]}": ${rk[0][1]} of ${rt} blown accounts that have a reason.`);
+ /* how long things take */
+ const toPass=accts.filter(a=>a.passedDate&&a.date).map(a=>daysBetween(a.date,a.passedDate)).filter(d=>d!==null&&d>=0);
+ if(toPass.length>=2)add('',`When you pass an evaluation it takes about ${Math.round(sum(toPass)/toPass.length)} days on average.`);
+ const lasted=accts.filter(a=>outKey(a)==='evalfail'&&a.blownDate&&a.date).map(a=>daysBetween(a.date,a.blownDate)).filter(d=>d!==null&&d>=0);
+ if(lasted.length>=2)add('',`Evaluations you blow last about ${Math.round(sum(lasted)/lasted.length)} days on average.`);
+ /* after passing */
+ const pn=passedN(),ff=fundedFailN();
+ if(pn>=3)add(ff/pn>=.3?'neg':'',`Of ${pn} accounts that passed, ${ff} were blown later (${Math.round(ff/pn*100)}%).`);
+ /* payout trend */
+ const mk=lastMonths(6),pm=mk.map(k=>sum(PAY.filter(p=>(p.date||'').slice(0,7)===k).map(p=>p.amt)));
+ const a3=sum(pm.slice(3)),b3=sum(pm.slice(0,3));
+ if(a3>0||b3>0){
+  if(b3>0){const ch=(a3-b3)/b3*100;add(ch>=0?'pos':'neg',`Payouts over the last 3 months are ${money$(a3)}, compared with ${money$(b3)} in the 3 months before (${ch>=0?'up':'down'} ${Math.abs(Math.round(ch))}%).`)}
+  else add('pos',`You received ${money$(a3)} in payouts over the last 3 months and nothing in the 3 months before.`);
+ }
+ /* waiting payouts */
+ const wait=payouts.filter(p=>!isRecd(p));
+ if(wait.length){const old=Math.max(...wait.map(p=>daysBetween(p.date,todayS)||0));add('gold',`${money$(sum(wait.map(p=>p.amt)))} in payouts is still waiting (${wait.length} payout${wait.length>1?'s':''}, the oldest ${old} day${old===1?'':'s'} old).`)}
+ /* best and worst weekday */
+ const dd={};dayRecs().forEach(r=>{if(!r.date)return;const w=new Date(r.date+'T00:00:00').getDay();(dd[w]=dd[w]||[]).push(r.amt)});
+ const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],all=sum(Object.values(dd).map(v=>v.length));
+ if(all>=12){
+  const av=Object.keys(dd).filter(k=>dd[k].length>=3).map(k=>({k,v:sum(dd[k])/dd[k].length}));
+  if(av.length>=2){av.sort((a,b)=>b.v-a.v);const b=av[0],w=av[av.length-1];add('',`Your best weekday is ${names[b.k]} (about ${fmt0(b.v)} per entry) and your weakest is ${names[w.k]} (about ${fmt0(w.v)}).`)}
+ }
+ /* closest to blowing */
+ const live=accts.filter(a=>['eval','funded','live'].includes(a.stage));
+ const near=live.map(a=>{const ph=a.stage,tot=sum(pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase===ph).map(x=>x.amt)),dd0=Math.abs(a.dd||0);return {a,left:tot+dd0,dd:dd0}}).filter(r=>r.dd>0).sort((x,y)=>x.left/x.dd-y.left/y.dd)[0];
+ if(near&&near.left/near.dd<.4)add('neg',`${near.a.name} is the closest to blowing, with ${money$(Math.max(0,near.left))} of cushion left.`);
+ /* quiet accounts */
+ const quiet=live.filter(a=>{const ds=pnl.filter(x=>String(x.acct)===String(a.id)).map(x=>x.date).filter(Boolean).sort();const last=ds.length?ds[ds.length-1]:a.date;const d=daysBetween(last,todayS);return d!==null&&d>=5}).map(a=>a.name);
+ if(quiet.length)add('gold',`No P&L logged for 5 days or more on: ${quiet.slice(0,3).map(esc).join(', ')}${quiet.length>3?' and '+(quiet.length-3)+' more':''}.`);
+ /* consistency */
+ const brk=accts.filter(a=>a.stage==='eval'&&a.cons).filter(a=>{const pe=pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase==='eval'),days={};pe.forEach(x=>{days[x.date]=(days[x.date]||0)+x.amt});const tot=sum(pe.map(x=>x.amt)),best=Math.max(0,...Object.values(days));return tot>0&&best/tot*100>a.cons});
+ if(brk.length)add('neg',`${brk.length} evaluation${brk.length>1?'s are':' is'} over the consistency limit right now: ${brk.slice(0,3).map(a=>esc(a.name)).join(', ')}.`);
+ return out;
+}
+function renderInsights(){
+ const el=$('insList');if(!el)return;
+ const list=buildInsights();
+ const ic={pos:'▲',neg:'▼',gold:'●','':'•'};
+ el.innerHTML=list.length?list.slice(0,9).map(i=>`<div class="ins"><span class="ii ${i.c}">${ic[i.c]||'•'}</span><span>${i.t}</span></div>`).join(''):'<p class="muted">Add accounts, costs, payouts and daily P&L and this box starts telling you what it sees, in plain English.</p>';
+}
+
+/* ---------- time zones: Eastern and Central ---------- */
+const ET='America/New_York',CT='America/Chicago';
+const _fm={},_ff={};
+function tzp(ms,tz){let f=_fm[tz];if(!f)f=_fm[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});const o={};f.formatToParts(new Date(ms)).forEach(p=>{o[p.type]=p.value});return o}
+function wallMs(ms,tz){const p=tzp(ms,tz);return Date.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second)}
+function wallToUtc(tz,y,m,d,h,mi){const t=Date.UTC(y,m-1,d,h,mi);let u=t;for(let i=0;i<3;i++)u=t-(wallMs(u,tz)-u);return u}
+function fm(tz,opt){const k=tz+JSON.stringify(opt);return _ff[k]||(_ff[k]=new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},opt)))}
+const tClock=(ms,tz)=>fm(tz,{hour:'numeric',minute:'2-digit',second:'2-digit'}).format(ms);
+const tShort=(ms,tz)=>fm(tz,{hour:'numeric',minute:'2-digit'}).format(ms);
+const tDay=(ms,tz)=>fm(tz,{weekday:'short',hour:'numeric',minute:'2-digit'}).format(ms);
+const tDate=(ms,tz)=>fm(tz,{weekday:'long',month:'long',day:'numeric'}).format(ms);
+const tAbbr=(ms,tz)=>{const p=fm(tz,{timeZoneName:'short'}).formatToParts(ms).find(x=>x.type==='timeZoneName');return p?p.value:''};
+function fmtDur(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60,p=n=>String(n).padStart(2,'0');return d>0?d+'d '+h+'h '+p(m)+'m':p(h)+':'+p(m)+':'+p(sc)}
+function fmtDurShort(ms){ms=Math.max(0,ms);const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d>0?d+'d '+h+'h':h>0?h+'h '+(m%60)+'m':(m%60)+'m'}
+function minTxt(m){m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM',h12=h%12===0?12:h%12;return h12+':'+String(mm).padStart(2,'0')+' '+ap}
+const both=m=>minTxt(m)+' ET / '+minTxt(m-60)+' CT';
+
+/* ---------- CME holidays and early closes (Eastern minutes after midnight). Source: CME Group holiday calendar. CME confirms each one about 2 weeks ahead, so check cmegroup.com before a holiday. ---------- */
+const HOL={
+ '2026-12-24':{n:'Christmas Eve',k:'close',eq:735,gc:810,cash:780,tbc:1},
+ '2026-12-25':{n:'Christmas Day',k:'closed'},
+ '2027-01-01':{n:"New Year's Day",k:'closed'},
+ '2027-01-18':{n:'Martin Luther King Jr. Day',k:'halt',eq:780,gc:870},
+ '2027-02-15':{n:'Presidents Day',k:'halt',eq:780,gc:870},
+ '2027-03-26':{n:'Good Friday',k:'closed'},
+ '2027-05-31':{n:'Memorial Day',k:'halt',eq:780,gc:870},
+ '2027-06-18':{n:'Juneteenth (observed)',k:'close',eq:780,gc:780},
+ '2027-07-05':{n:'Independence Day (observed)',k:'halt',eq:780,gc:870},
+ '2027-09-06':{n:'Labor Day',k:'halt',eq:780,gc:870},
+ '2027-11-25':{n:'Thanksgiving',k:'halt',eq:780,gc:870},
+ '2027-11-26':{n:'Day after Thanksgiving',k:'close',eq:795,gc:885,cash:780},
+ '2027-12-24':{n:'Christmas Day (observed)',k:'closed'}
+};
+const dkey=dt=>dt.toISOString().slice(0,10);
+function dayWin(dt){
+ const dow=dt.getUTCDay(),h=HOL[dkey(dt)],nx=HOL[dkey(new Date(dt.getTime()+864e5))];
+ if(dow===6)return [];
+ if(dow===0)return [[1080,1440]];
+ const w=[];let end=1020;
+ if(h)end=h.k==='closed'?0:h.eq;
+ if(end>0)w.push([0,end]);
+ if(dow<=4&&!(nx&&nx.k==='closed'))w.push([1080,1440]);
+ return w;
+}
+let _ivc={};
+function cmeIv(ms){
+ const p=tzp(ms,ET),key=p.year+p.month+p.day;
+ if(_ivc.k===key)return _ivc.v;
+ const y=+p.year,m=+p.month,d=+p.day,out=[];
+ for(let k=-3;k<=24;k++){
+  const dt=new Date(Date.UTC(y,m-1,d+k)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate();
+  dayWin(dt).forEach(w=>out.push([wallToUtc(ET,Y,M,D,Math.floor(w[0]/60),w[0]%60),wallToUtc(ET,Y,M,D,Math.floor(w[1]/60),w[1]%60)]));
+ }
+ out.sort((a,b)=>a[0]-b[0]);
+ const mg=[];out.forEach(x=>{const l=mg[mg.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else mg.push([x[0],x[1]])});
+ _ivc={k:key,v:mg};return mg;
+}
+function closedWhy(ms){
+ const p=tzp(ms,ET),key=p.year+'-'+p.month+'-'+p.day,h=HOL[key],mins=(+p.hour)*60+(+p.minute);
+ if(h)return h.n+(h.k==='closed'?' (closed)':' (holiday hours)');
+ if(p.weekday==='Sat'||p.weekday==='Sun'||(p.weekday==='Fri'&&mins>=1020))return 'Weekend';
+ return 'Daily break';
+}
+function cmeStatus(ms){
+ const iv=cmeIv(ms),cur=iv.find(x=>ms>=x[0]&&ms<x[1]);
+ if(cur){const nx=iv.find(x=>x[0]>=cur[1]);return {open:true,until:cur[1],nextOpen:nx?nx[0]:null,gap:nx?nx[0]-cur[1]:0}}
+ const nx=iv.find(x=>x[0]>ms);
+ return {open:false,until:nx?nx[0]:null,why:closedWhy(ms)};
+}
+function nextBreak(ms){const iv=cmeIv(ms);for(let i=0;i<iv.length-1;i++){const e=iv[i][1],n=iv[i+1][0];if(e>ms&&n-e<=3600e3+1000)return {at:e,back:n}}return null}
+function nextLongClose(ms){const iv=cmeIv(ms);for(let i=0;i<iv.length-1;i++){const e=iv[i][1],n=iv[i+1][0];if(e>ms&&n-e>6*3600e3)return {at:e,back:n}}return null}
+function cashStatus(ms){
+ const p=tzp(ms,ET),y=+p.year,m=+p.month,d=+p.day,w=[];
+ for(let k=-1;k<=12;k++){
+  const dt=new Date(Date.UTC(y,m-1,d+k)),dow=dt.getUTCDay();if(dow===0||dow===6)continue;
+  const h=HOL[dkey(dt)];let c=960;if(h)c=h.cash!=null?h.cash:null;if(c==null)continue;
+  const Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate();
+  w.push([wallToUtc(ET,Y,M,D,9,30),wallToUtc(ET,Y,M,D,Math.floor(c/60),c%60)]);
+ }
+ const cur=w.find(x=>ms>=x[0]&&ms<x[1]);
+ if(cur)return {open:true,at:cur[1]};
+ const nx=w.find(x=>x[0]>ms);return {open:false,at:nx?nx[0]:null};
+}
+const SESS=[
+ {n:'Asia (Tokyo)',tz:'Asia/Tokyo',o:[9,0],c:[15,30],lbl:'9:00 AM - 3:30 PM Tokyo'},
+ {n:'London',tz:'Europe/London',o:[8,0],c:[16,30],lbl:'8:00 AM - 4:30 PM London'},
+ {n:'New York',tz:ET,o:[9,30],c:[16,0],lbl:'9:30 AM - 4:00 PM New York'}
+];
+function sessWin(s,ms){
+ const p=tzp(ms,s.tz),base=Date.UTC(+p.year,+p.month-1,+p.day);
+ for(let k=-1;k<=8;k++){
+  const dt=new Date(base+k*864e5),dow=dt.getUTCDay();if(dow===0||dow===6)continue;
+  const Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate();
+  const o=wallToUtc(s.tz,Y,M,D,s.o[0],s.o[1]),c=wallToUtc(s.tz,Y,M,D,s.c[0],s.c[1]);
+  if(c>ms)return [o,c];
+ }
+ return null;
+}
+function rangeTxt(a,b,tz){const x=tDay(a,tz),y=tDay(b,tz);const wd=s=>s.split(/[ ,]/)[0];return x+' - '+(wd(x)===wd(y)?y.replace(/^\w+,?\s*/,''):y)}
+
+/* ---------- live quotes: GC, NQ and ES only ---------- */
+const MKT=[{s:'NQ',y:'NQ=F',n:'Nasdaq-100 E-mini'},{s:'ES',y:'ES=F',n:'S&P 500 E-mini'},{s:'GC',y:'GC=F',n:'Gold'}];
+const Q={};let qSrc=0,qStat={ok:false,t:0,msg:'Connecting...',via:''};
+try{const c=JSON.parse(localStorage.getItem('pd_quotes')||'{}');Object.keys(c).forEach(k=>{Q[k]=Object.assign({stale:true},c[k])})}catch(e){}
+function qUrls(sym){
+ const base='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?interval=1m&range=1d';
+ const b2=base.replace('query1','query2');
+ return [[base,'direct'],[b2,'direct'],['https://corsproxy.io/?'+encodeURIComponent(base),'proxy 1'],['https://api.allorigins.win/raw?url='+encodeURIComponent(base),'proxy 2']];
+}
+async function getJ(url){
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
+ try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+ finally{clearTimeout(to)}
+}
+function parseQ(j){
+ const r=j&&j.chart&&j.chart.result&&j.chart.result[0];if(!r)throw new Error('no data');
+ const m=r.meta||{},q=(r.indicators&&r.indicators.quote&&r.indicators.quote[0])||{};
+ const closes=(q.close||[]).filter(v=>v!=null),ts=r.timestamp||[];
+ let px=m.regularMarketPrice;if(px==null&&closes.length)px=closes[closes.length-1];
+ if(px==null)throw new Error('no price');
+ const prev=m.chartPreviousClose!=null?m.chartPreviousClose:m.previousClose;
+ const t=(m.regularMarketTime||ts[ts.length-1]||0)*1000;
+ return {px,prev:prev!=null?prev:null,t,closes:closes.slice(-120)};
+}
+async function fetchOne(m){
+ const order=[];for(let i=0;i<4;i++)order.push((qSrc+i)%4);
+ let lastErr;
+ for(const i of order){
+  const u=qUrls(m.y)[i];
+  try{const d=parseQ(await getJ(u[0]));qSrc=i;qStat.via=u[1];return d}catch(e){lastErr=e}
+ }
+ throw lastErr||new Error('failed');
+}
+let _qBusy=false;
+async function refreshQuotes(){
+ if(_qBusy)return;_qBusy=true;
+ try{
+  const res=await Promise.allSettled(MKT.map(fetchOne));
+  let ok=0;
+  res.forEach((r,i)=>{
+   const s=MKT[i].s;
+   if(r.status==='fulfilled'){
+    ok++;const old=Q[s]&&Q[s].px;
+    Q[s]=Object.assign(r.value,{prevPx:old!=null?old:null,fetched:Date.now(),stale:false,name:MKT[i].n});
+   }
+  });
+  if(ok){qStat.ok=true;qStat.t=Date.now();qStat.msg=ok===3?'Connected':'Partly connected ('+ok+' of 3)';try{localStorage.setItem('pd_quotes',JSON.stringify(Q))}catch(e){}}
+  else{qStat.ok=false;qStat.msg='Could not reach the price feed. Showing the last prices seen. Retrying...'}
+ }catch(e){qStat.ok=false;qStat.msg='Price feed error. Retrying...'}
+ _qBusy=false;paintQuotes();
+}
+const px2=n=>n==null?'-':n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function qCalc(s){
+ const q=Q[s];if(!q||q.px==null)return null;
+ const ch=q.prev!=null?q.px-q.prev:null,pc=ch!=null&&q.prev?ch/q.prev*100:null;
+ return {q,ch,pc};
+}
+function buildTicker(){
+ const tk=$('tk');if(!tk||tk.dataset.built)return;tk.dataset.built='1';
+ const one=MKT.map(m=>`<span class="qi" data-s="${m.s}"><b>${m.s}</b><span class="qpx">-</span><i class="qch">-</i><em class="qtm"></em></span>`).join('');
+ const half=one+one;
+ tk.innerHTML=half+half;
+}
+function paintQuotes(){
+ buildTicker();
+ MKT.forEach(m=>{
+  const c=qCalc(m.s);
+  document.querySelectorAll('.qi[data-s="'+m.s+'"]').forEach(el=>{
+   const px=el.querySelector('.qpx'),ch=el.querySelector('.qch'),tm=el.querySelector('.qtm');
+   if(!c){px.textContent='-';ch.textContent=qStat.ok?'':'offline';ch.className='qch';tm.textContent='';return}
+   const nt=px2(c.q.px);
+   if(px.textContent!==nt){
+    const up=c.q.prevPx!=null?c.q.px>c.q.prevPx:null;
+    px.textContent=nt;
+    if(up!==null&&c.q.px!==c.q.prevPx){px.classList.remove('fu','fd');void px.offsetWidth;px.classList.add(up?'fu':'fd')}
+   }
+   if(c.ch!=null){ch.textContent=(c.ch>=0?'▲ +':'▼ ')+px2(c.ch)+' ('+(c.pc>=0?'+':'')+c.pc.toFixed(2)+'%)';ch.className='qch '+(c.ch>=0?'pos':'neg')}
+   else{ch.textContent='';ch.className='qch'}
+   tm.textContent=(c.q.stale?'last seen ':'')+tShort(c.q.t||c.q.fetched||Date.now(),ET)+' ET';
+  });
+ });
+ const mb=$('mktQuotes');
+ if(mb){
+  mb.innerHTML=MKT.map(m=>{
+   const c=qCalc(m.s);
+   if(!c)return `<div class="card qcard"><div class="label">${m.s} · ${m.n}</div><div class="value">-</div><div class="muted">No price yet.</div></div>`;
+   const cls2=c.ch==null?'':c.ch>=0?'pos':'neg',age=Date.now()-(c.q.t||0);
+   const col=c.ch==null||c.ch>=0?GREEN:RED;
+   return `<div class="card qcard"><div class="label">${m.s} · ${m.n}</div><div class="value ${cls2}">${px2(c.q.px)}</div>
+    <div class="${cls2}" style="font-weight:700;font-size:13px">${c.ch==null?'':(c.ch>=0?'+':'')+px2(c.ch)+' ('+(c.pc>=0?'+':'')+c.pc.toFixed(2)+'%) today'}</div>
+    <div class="spk">${spark(c.q.closes,col,46)}</div>
+    <div class="muted" style="font-size:11px">Last trade ${tClock(c.q.t,ET)} ET / ${tClock(c.q.t,CT)} CT${c.q.t?' · '+fmtDurShort(age)+' ago':''}${c.q.stale?' · saved price':''}</div></div>`;
+  }).join('');
+ }
+ const st=$('qStatus');
+ if(st)st.innerHTML=`<span class="livedot ${qStat.ok?'':'off'}" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>${esc(qStat.msg)}${qStat.ok&&qStat.via?' (via '+qStat.via+')':''}${qStat.t?' · checked '+tClock(qStat.t,ET)+' ET':''}`;
+}
+function renderTicker(T){buildTicker();paintQuotes()}
+
+/* ---------- Market page: clocks, status, countdowns, sessions, holidays ---------- */
+function tile(l,v,s,c){return `<div class="ct"><div class="label">${l}</div><b class="${c||''}">${v}</b><div class="muted">${s||''}</div></div>`}
+function fillLive(){
+ const now=Date.now(),el=$('mktLive');if(!el)return;
+ const st=cmeStatus(now),nb=nextBreak(now),lc=nextLongClose(now),cs=cashStatus(now);
+ const both2=ms=>ms?tDay(ms,ET)+' ET / '+tDay(ms,CT)+' CT':'';
+ let main;
+ if(st.open){
+  const brk=st.gap<=3600e3+1000;
+  main=`<div class="mstat"><span class="livedot"></span><b class="pos">OPEN</b> <span class="muted">${brk?'next daily break':'closes'} in</span> <b>${fmtDur(st.until-now)}</b></div><div class="muted">${brk?'Daily break':'Closes'} at ${both2(st.until)}${brk?'':', reopens '+both2(st.nextOpen)}</div>`;
+ }else{
+  main=`<div class="mstat"><span class="livedot off"></span><b class="neg">CLOSED</b> <span class="muted">${esc(st.why)} · opens in</span> <b>${st.until?fmtDur(st.until-now):'-'}</b></div><div class="muted">Opens ${both2(st.until)}</div>`;
+ }
+ el.innerHTML=`<div class="clocks">
+  <div class="clk"><div class="label">Eastern · ${tAbbr(now,ET)}</div><div class="cbig">${tClock(now,ET)}</div><div class="muted">${tDate(now,ET)}</div></div>
+  <div class="clk"><div class="label">Central · ${tAbbr(now,CT)}</div><div class="cbig">${tClock(now,CT)}</div><div class="muted">${tDate(now,CT)}</div></div>
+ </div>
+ <div class="mainstat">${main}</div>
+ <div class="ctiles">
+  ${tile('Next daily break',nb?fmtDur(nb.at-now):'-',nb?'5:00 PM ET / 4:00 PM CT back at 6:00 PM ET / 5:00 PM CT':'')}
+  ${tile('Closes for the weekend',lc?fmtDur(lc.at-now):'-',lc?both2(lc.at)+' · back '+both2(lc.back):'')}
+  ${tile(cs.open?'NY cash market closes in':'NY cash market opens in',cs.at?fmtDur(cs.at-now):'-','Cash hours 9:30 AM - 4:00 PM ET / 8:30 AM - 3:00 PM CT',cs.open?'pos':'')}
+ </div>`;
+ const chip=$('mktTxt');
+ if(chip){$('mktDot').className='livedot'+(st.open?'':' off');chip.textContent='CME '+(st.open?'open · '+(st.gap<=3600e3+1000?'break':'closes')+' '+fmtDurShort(st.until-now):'closed · opens '+(st.until?fmtDurShort(st.until-now):'-'))}
+}
+function fillTables(){
+ const now=Date.now(),se=$('mktSess'),ho=$('mktHol');
+ if(se){
+  se.innerHTML='<tr><th>Session</th><th>Local hours</th><th>Eastern</th><th>Central</th><th>Status</th></tr>'+SESS.map(s=>{
+   const w=sessWin(s,now);if(!w)return '';
+   const open=now>=w[0]&&now<w[1];
+   return `<tr><td><b>${s.n}</b></td><td class="muted">${s.lbl}</td><td>${rangeTxt(w[0],w[1],ET)}</td><td>${rangeTxt(w[0],w[1],CT)}</td><td>${open?'<b class="pos">Open</b> · closes in '+fmtDurShort(w[1]-now):'<span class="muted">Closed · opens in '+fmtDurShort(w[0]-now)+'</span>'}</td></tr>`;
+  }).join('');
+ }
+ if(ho){
+  const keys=Object.keys(HOL).filter(k=>k>=dkey(new Date(wallMs(now,ET)))).sort().slice(0,9);
+  const txt=(h,f)=>h.k==='closed'?'Closed all day':(h.k==='halt'?'Halts at ':'Closes at ')+both(h[f])+(h.k==='halt'?', reopens '+both(1080):'');
+  ho.innerHTML='<tr><th>Date</th><th>Holiday</th><th>ES and NQ</th><th>Gold (GC)</th><th>In</th></tr>'+keys.map(k=>{
+   const h=HOL[k],dt=new Date(k+'T00:00:00Z'),days=Math.round((dt-new Date(todayS+'T00:00:00Z'))/864e5);
+   return `<tr class="${days<=7?'hot':''}"><td>${dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</td><td><b>${h.n}</b>${h.tbc?' <span class="muted">(not confirmed yet)</span>':''}</td><td>${txt(h,'eq')}</td><td>${h.k==='closed'?'Closed all day':txt(h,'gc')}</td><td>${days<=0?'today':days+' day'+(days===1?'':'s')}</td></tr>`;
+  }).join('')||'<tr><td class="muted">No more holidays on the list. Check cmegroup.com for the latest.</td></tr>';
+ }
+}
+let _mt=0;
+function mktTick(){
+ const on=$('p-mkt')&&$('p-mkt').classList.contains('active');
+ if(on||_mt%5===0)fillLive();
+ if(on&&_mt%20===0)fillTables();
+ _mt++;
+}
+function renderMarket(){fillLive();fillTables();paintQuotes()}
+function startMarket(){
+ paintQuotes();refreshQuotes();
+ setInterval(()=>{if(document.visibilityState==='visible')refreshQuotes()},10000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshQuotes()});
+ setInterval(mktTick,1000);
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p==='mkt'){renderMarket()}}));
+}
+
+/* ---------- account page (#137) ---------- */
+function openAcct(id){const a=acctById(id);if(!a)return;buildAcct(a);$('acctModal').classList.add('on')}
+function closeAcct(){$('acctModal').classList.remove('on')}
+function buildAcct(a){
+ const id=String(a.id),k=outKey(a),t=acctTot(a);
+ const costs=money.filter(m=>String(m.acct)===id).sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+ const pays=payouts.filter(p=>String(p.acct)===id).sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+ const pe=pnl.filter(x=>String(x.acct)===id).map(x=>({date:x.date,amt:x.amt,phase:x.phase})).concat(journal.filter(j=>String(j.acct)===id).map(j=>({date:j.date,amt:j.pnl,phase:'journal'})));
+ const byDay={};pe.forEach(x=>{if(x.date)byDay[x.date]=(byDay[x.date]||0)+x.amt});
+ const dks=Object.keys(byDay).sort(),dvals=dks.map(d=>byDay[d]);
+ let run=0;const pts=dks.map(d=>{run+=byDay[d];return {d,v:run}});
+ const ev={};pays.filter(isRecd).forEach(p=>{if(p.date)ev[p.date]=(ev[p.date]||0)+p.amt});costs.forEach(m=>{if(m.date)ev[m.date]=(ev[m.date]||0)-m.amt});
+ let r2=0;const mpts=Object.keys(ev).sort().map(d=>{r2+=ev[d];return {d,v:r2}});
+ if(pts.length===1)pts.unshift({d:'start',v:0});if(mpts.length===1)mpts.unshift({d:'start',v:0});
+ const pend=sum(pays.filter(p=>!isRecd(p)).map(p=>p.amt)),totP=sum(dvals);
+ const wins=dvals.filter(v=>v>0).length,best=dvals.length?Math.max(...dvals):0,worst=dvals.length?Math.min(...dvals):0;
+ const alive=daysBetween(a.date,a.blownDate||todayS);
+ const kp=(l,v,c)=>`<div class="kp"><div class="label">${l}</div><b class="${c||''}">${v}</b></div>`;
+ const tl=[];
+ (a.history||[]).forEach(h=>tl.push({d:h.date||'',t:h.text,c:''}));
+ if(a.passedDate)tl.push({d:a.passedDate,t:'Passed the evaluation',c:'pos'});
+ if(a.blownDate)tl.push({d:a.blownDate,t:'Blown'+(a.reason?': '+a.reason:''),c:'neg'});
+ costs.forEach(m=>tl.push({d:m.date||'',t:'Paid '+fmt(m.amt)+' ('+(KINDS[m.kind]||m.kind)+')'+(m.note?' · '+m.note:''),c:'neg'}));
+ pays.forEach(p=>tl.push({d:p.date||'',t:'Payout '+fmt(p.amt)+' ('+(PAYST[p.status||'received']||'Received')+')',c:isRecd(p)?'pos':'gold'}));
+ dks.forEach(d=>tl.push({d,t:'Trading P&L '+fmt(byDay[d]),c:cls(byDay[d])}));
+ tl.sort((x,y)=>(x.d||'').localeCompare(y.d||''));
+ const tlh=tl.map(e=>`<div class="tlr"><span class="tld ${e.c}"></span><span class="tdt">${e.d||'no date'}</span><span class="${e.c}">${esc(e.t)}</span></div>`).join('')||'<p class="muted">Nothing logged yet.</p>';
+ const lim=`Drawdown ${fmt0(a.dd||0)}${a.target?' · target '+fmt0(a.target):''}${a.cons?' · consistency '+a.cons+'%':''}${a.limEst?' (limits are an estimate)':''}`;
+ const phaseTab=k==='eval'||k==='evalfail'?'evals':k==='live'?'live':'funded';
+ $('acctBody').innerHTML=`<div class="ahead"><div><h2 style="margin:0 0 4px;font-size:20px">${esc(a.name)}</h2><div class="muted">${fbadge(a.firm)} · ${esc(a.type)} · ${esc(a.size)} · ${OUTCOMES[k]} · ${timeInfo(a)}</div><div class="muted" style="margin-top:3px">${lim}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="closeAcct();document.querySelector('.tab[data-p=${phaseTab}]').click()">Go to ${phaseTab==='evals'?'Evals':phaseTab==='live'?'Live':'Funded'} tab</button><button class="btn" style="padding:9px 16px" onclick="closeAcct()">Close</button></div></div>
+ <div class="kps">${kp('Spent',fmt(t.s),'neg')}${kp('Payouts received',fmt(t.o),'pos')}${kp('Payouts waiting',fmt(pend),'gold')}${kp('Net after costs',fmt(t.n),cls(t.n))}${kp('Logged P&L',fmt(totP),cls(totP))}${kp('Days alive',alive===null?'-':alive)}${kp('Trading days',dvals.length)}${kp('Winning days',dvals.length?Math.round(wins/dvals.length*100)+'%':'-')}${kp('Best day',fmt(best),'pos')}${kp('Worst day',fmt(worst),'neg')}</div>
+ <div class="row2"><div class="card"><h2>P&L curve</h2><div id="acP"></div></div><div class="card"><h2>Money curve (payouts minus costs)</h2><div id="acM"></div></div></div>
+ <div class="row2"><div class="card"><h2>Timeline</h2><div class="tlbox">${tlh}</div></div>
+ <div class="card"><h2>Costs (${costs.length}) and payouts (${pays.length})</h2><div class="scroll"><table>${costs.length||pays.length?'<tr><th>Date</th><th>What</th><th>Amount</th></tr>'+costs.map(m=>`<tr><td>${m.date||'-'}</td><td>${esc(KINDS[m.kind]||m.kind)}</td><td class="neg">${fmt(m.amt)}</td></tr>`).join('')+pays.map(p=>`<tr><td>${p.date||'-'}</td><td>Payout · ${PAYST[p.status||'received']||'Received'}</td><td class="${isRecd(p)?'pos':'gold'}">${fmt(p.amt)}</td></tr>`).join(''):'<tr><td class="muted">No costs or payouts linked to this account.</td></tr>'}</table></div></div></div>`;
+ lineChart($('acP'),pts);lineChart($('acM'),mpts);
+}
+
+/* ---------- monthly share card (#177) ---------- */
+let shareMonth='';
+function monthList(){
+ const s=new Set([todayS.slice(0,7)]);
+ [].concat(money,payouts,personal,pnl,journal).forEach(x=>{if(x.date)s.add(x.date.slice(0,7))});
+ accts.forEach(a=>{if(a.date)s.add(a.date.slice(0,7))});
+ return [...s].sort().reverse();
+}
+function monthStats(mk){
+ const inM=d=>(d||'').slice(0,7)===mk;
+ const pay=PAY.filter(p=>inM(p.date)),sp=money.filter(m=>inM(m.date)),wd=personal.filter(x=>inM(x.date)),dr=dayRecs().filter(r=>inM(r.date));
+ const o=sum(pay.map(p=>p.amt)),s=sum(sp.map(m=>m.amt)),w=sum(wd.map(x=>x.amt));
+ const byD={};dr.forEach(r=>{byD[r.date]=(byD[r.date]||0)+r.amt});
+ const dl=Object.keys(byD).sort(),bd=dl.length?dl.reduce((b,d)=>byD[d]>byD[b]?d:b,dl[0]):null;
+ const pf={};pay.forEach(p=>{pf[p.firm]=(pf[p.firm]||0)+p.amt});
+ const tf=Object.entries(pf).sort((a,b)=>b[1]-a[1])[0];
+ return {o,s,w,net:o-s-w,pnl:sum(dr.map(r=>r.amt)),bought:accts.filter(a=>inM(a.date)).length,passed:accts.filter(a=>a.passed&&inM(a.passedDate)).length,blown:accts.filter(a=>a.stage==='failed'&&inM(a.blownDate)).length,bestDay:bd?{d:bd,v:byD[bd]}:null,topFirm:tf?{f:tf[0],v:tf[1]}:null};
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function drawShare(){
+ const cv=$('shareCv');if(!cv)return;
+ try{await document.fonts.load('900 40px "DM Sans"');await document.fonts.load('500 24px "DM Sans"')}catch(e){}
+ const c=cv.getContext('2d'),W=1080,H=1350,mk=shareMonth,hide=$('shareHide').checked,st=monthStats(mk);
+ const acc=(getComputedStyle(document.documentElement).getPropertyValue('--accent')||GREEN).trim()||GREEN;
+ const F='"DM Sans",system-ui,sans-serif';
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#05100c');g.addColorStop(1,'#0d211a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const rg=c.createRadialGradient(W*.85,0,10,W*.85,0,720);rg.addColorStop(0,acc+'55');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,W,H);
+ /* candles logo */
+ const cd=[[10,30,64,RED],[38,16,58,acc],[66,36,70,acc]];
+ c.lineWidth=4;cd.forEach(x=>{c.strokeStyle=x[3];c.beginPath();c.moveTo(78+x[0],70+x[1]-14);c.lineTo(78+x[0],70+x[1]+x[2]*.7);c.stroke();rr(c,78+x[0]-9,70+x[1],18,x[2]*.5,4);c.stroke()});
+ c.fillStyle='#f2f5f3';c.font='800 46px '+F;c.textBaseline='alphabetic';c.fillText('Prop Desk',178,128);
+ const ml=new Date(mk+'-01T00:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ c.textAlign='right';c.fillStyle='#9fb0a8';c.font='500 38px '+F;c.fillText(ml,W-78,128);c.textAlign='left';
+ /* big number */
+ c.fillStyle='#9fb0a8';c.font='700 26px '+F;
+ const ls=(t,x,y)=>{c.fillText(t.split('').join(' '),x,y)};
+ let big,bigCol,cap;
+ if(hide){const r=st.s>0?st.o/st.s:null;big=r==null?'-':r.toFixed(2)+'x';bigCol=r!=null&&r>=1?acc:RED;cap='RETURN ON WHAT I SPENT'}
+ else{big=(st.net<0?'-$':'+$')+Math.abs(Math.round(st.net)).toLocaleString();bigCol=st.net>=0?acc:RED;cap='TRUE NET THIS MONTH'}
+ ls(cap,78,290);
+ c.fillStyle=bigCol;c.font='900 170px '+F;c.fillText(big,70,450);
+ c.fillStyle='#9fb0a8';c.font='500 28px '+F;c.fillText(hide?'payouts received divided by account costs':'payouts received minus account costs minus withdrawals',78,502);
+ /* tiles */
+ const tiles=hide?[['ACCOUNTS BOUGHT',st.bought,'#f2f5f3'],['PASSED',st.passed,acc],['BLOWN',st.blown,RED],['PASS RATE (ALL TIME)',passedN()+evalFailN()?Math.round(passedN()/(passedN()+evalFailN())*100)+'%':'-',GOLD]]
+  :[['PAYOUTS RECEIVED','$'+Math.round(st.o).toLocaleString(),acc],['SPENT ON ACCOUNTS','$'+Math.round(st.s).toLocaleString(),RED],['WITHDRAWN','$'+Math.round(st.w).toLocaleString(),GOLD],['TRADING P&L LOGGED',(st.pnl<0?'-$':'$')+Math.abs(Math.round(st.pnl)).toLocaleString(),st.pnl>=0?acc:RED]];
+ tiles.forEach((t,i)=>{
+  const x=78+(i%2)*448,y=560+Math.floor(i/2)*200;
+  rr(c,x,y,436,176,26);c.fillStyle='rgba(255,255,255,.06)';c.fill();c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=2;c.stroke();
+  c.fillStyle='#9fb0a8';c.font='700 22px '+F;ls(t[0],x+30,y+52);
+  c.fillStyle=t[2];c.font='900 66px '+F;c.fillText(String(t[1]),x+28,y+134);
+ });
+ /* accounts row */
+ const ar=[['BOUGHT',st.bought,'#f2f5f3'],['PASSED',st.passed,acc],['BLOWN',st.blown,RED]];
+ if(!hide){
+  ar.forEach((t,i)=>{const x=78+i*296;rr(c,x,970,280,140,26);c.fillStyle='rgba(255,255,255,.05)';c.fill();c.fillStyle='#9fb0a8';c.font='700 22px '+F;ls('ACCOUNTS '+t[0],x+24,1016);c.fillStyle=t[2];c.font='900 60px '+F;c.fillText(String(t[1]),x+24,1084)});
+ }
+ /* highlights */
+ let hy=hide?1000:1170;c.font='500 30px '+F;
+ if(st.bestDay&&!hide){c.fillStyle='#f2f5f3';c.fillText('Best day: '+(st.bestDay.v<0?'-$':'+$')+Math.abs(Math.round(st.bestDay.v)).toLocaleString()+' on '+st.bestDay.d,78,hy);hy+=48}
+ if(st.topFirm&&!hide){c.fillStyle='#f2f5f3';c.fillText('Top payout firm: '+st.topFirm.f+' ($'+Math.round(st.topFirm.v).toLocaleString()+')',78,hy);hy+=48}
+ if(hide&&st.topFirm){c.fillStyle='#f2f5f3';c.fillText('Top payout firm: '+st.topFirm.f,78,hy)}
+ /* footer */
+ c.fillStyle='#6f8077';c.font='500 26px '+F;c.fillText('Prop Desk · Soumik Kundu',78,1290);
+ c.textAlign='right';c.fillText('made '+todayS,W-78,1290);c.textAlign='left';
+ c.fillStyle=acc;c.fillRect(0,H-12,W,12);
+}
+function openShare(){
+ const ml=monthList();if(!shareMonth||!ml.includes(shareMonth))shareMonth=ml[0];
+ $('shareSel').innerHTML=ml.map(m=>`<option value="${m}" ${m===shareMonth?'selected':''}>${new Date(m+'-01T00:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`).join('');
+ $('shareModal').classList.add('on');$('shareMsg').textContent='';drawShare();
+}
+function closeShare(){$('shareModal').classList.remove('on')}
+function shareChange(){shareMonth=$('shareSel').value;drawShare()}
+function shareBlob(){return new Promise(r=>$('shareCv').toBlob(r,'image/png'))}
+async function shareDownload(){
+ await drawShare();const b=await shareBlob();if(!b){$('shareMsg').textContent='Could not make the image.';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='prop-desk-'+shareMonth+($('shareHide').checked?'-no-amounts':'')+'.png';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('shareMsg').textContent='Saved as '+a.download+'.';
+}
+async function shareCopy(){
+ await drawShare();const b=await shareBlob();
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('shareMsg').textContent='Image copied. Paste it into a chat or post.'}
+ catch(e){$('shareMsg').textContent='Your browser would not copy the image. Use Download instead.'}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeShare();closeSettings()}});
+
 /* ---------- start up ---------- */
 ['aFirm','aType','aSize'].forEach(id=>$(id).addEventListener('change',updateLim));
 updateLim();
 applySettings();
 render();
+startMarket();
 </script>
 </body>
 </html>
-
-
-
-
-

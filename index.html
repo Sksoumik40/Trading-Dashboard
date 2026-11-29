@@ -38,7 +38,7 @@ html[data-theme=light] tr:hover td{background:rgba(0,0,0,.04)}
 @keyframes dash{to{stroke-dashoffset:-48}}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
 @keyframes scroll{to{transform:translateX(-50%)}}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateX(var(--sx,34px))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cd,.bub,.drift,.trend,.tk,.page.active,.livedot{animation:none!important}}
 
 /* layout and sidebar */
@@ -179,6 +179,8 @@ button.ghost.sel{border-color:var(--accent);color:var(--accent)}
 button.sm,button.ghost.sm{padding:5px 10px;font-size:11px;border-radius:8px}
 .spk{margin-top:8px;min-height:0}
 .pc .spk{margin:0}
+.qt{font-size:13px;font-weight:600;color:var(--text);font-style:italic}
+.qsep{margin:0 30px;color:var(--accent);font-style:normal}
 .qi{display:inline-flex;align-items:baseline;gap:9px;margin-right:52px;font-size:13px}
 .qi b{letter-spacing:.8px;font-weight:900;color:var(--text)}
 .qpx{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;padding:0 3px;border-radius:5px}
@@ -217,6 +219,63 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .tdt{flex:0 0 82px;color:var(--muted);font-size:11.5px}
 #shareCv{width:100%;max-width:460px;height:auto;border-radius:14px;border:1px solid var(--line);display:block;margin:10px auto}
 @media (max-width:640px){.clocks{grid-template-columns:1fr}.qi{margin-right:30px}}
+/* v9: effects */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spinAng{to{--ang:360deg}}
+.pc{position:relative}
+.glowcard{border:2px solid transparent!important;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,conic-gradient(from var(--ang),var(--accent),var(--accent2),transparent 28%,transparent 62%,var(--accent)) border-box!important;animation:spinAng 5s linear infinite;box-shadow:0 0 26px color-mix(in srgb,var(--accent) 28%,transparent)}
+.card::after,.pc::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.10) 50%,transparent 62%) -160% 0/260% 100% no-repeat;transition:background-position .9s ease}
+.card:hover::after,.pc:hover::after{background-position:160% 0}
+html[data-theme=light] .card::after,html[data-theme=light] .pc::after{background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%)}
+.pc.near{border-color:var(--green);animation:nearPulse 2.2s ease-in-out infinite}
+@keyframes nearPulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,0),0 0 14px rgba(61,220,151,.18)}50%{box-shadow:0 0 0 3px rgba(61,220,151,.14),0 0 30px rgba(61,220,151,.4)}}
+.nearb{display:inline-block;font-size:10.5px;font-weight:800;color:#02110a;background:var(--green);padding:3px 10px;border-radius:99px;letter-spacing:.3px;align-self:flex-start}
+body.loading .card,body.loading .pc,body.loading .hero{background:linear-gradient(100deg,var(--panel) 30%,rgba(255,255,255,.11) 50%,var(--panel) 70%) 0 0/220% 100%!important;animation:shimmer 1.1s linear infinite!important;border-color:transparent!important}
+body.loading .card>*,body.loading .pc>*,body.loading .hero>*{opacity:0!important}
+.card>*,.pc>*,.hero>*{transition:opacity .5s ease}
+@keyframes shimmer{to{background-position:-220% 0}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 1.5s ease-out forwards}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.fadein{opacity:0;animation:fadeA 1.2s .5s ease forwards}
+@keyframes fadeA{to{opacity:.14}}
+.dot{opacity:0;animation:fadeB .3s 1.4s forwards}
+@keyframes fadeB{to{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:growY .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ticker{transition:background .6s,border-color .6s}
+.ticker[data-mood=up]{border-bottom-color:var(--green);background:linear-gradient(90deg,rgba(61,220,151,.24),rgba(0,0,0,.55) 65%)}
+.ticker[data-mood=down]{border-bottom-color:var(--red);background:linear-gradient(90deg,rgba(255,107,129,.24),rgba(0,0,0,.55) 65%)}
+.ticker[data-mood=up] .qt{color:var(--green)}.ticker[data-mood=down] .qt{color:var(--red)}
+html[data-theme=light] .ticker[data-mood=up]{background:linear-gradient(90deg,rgba(61,220,151,.38),rgba(255,255,255,.78) 65%)}
+html[data-theme=light] .ticker[data-mood=down]{background:linear-gradient(90deg,rgba(255,107,129,.34),rgba(255,255,255,.78) 65%)}
+.cdl{stroke:var(--cc,#3ddc97);transform-box:fill-box;transform-origin:50% 100%}
+.cdl.c1{--cc:#ff6b81}
+.logo[data-mood=up] .cdl{--cc:#3ddc97;animation:candleUp 1.7s ease-in-out infinite alternate}
+.logo[data-mood=up] .cdl.c2{animation-delay:.25s}.logo[data-mood=up] .cdl.c3{animation-delay:.5s}
+.logo[data-mood=down] .cdl{--cc:#ff6b81;transform-origin:50% 0;animation:candleDown 1.9s ease-in-out infinite alternate}
+.logo[data-mood=down] .cdl.c2{animation-delay:.3s}.logo[data-mood=down] .cdl.c3{animation-delay:.6s}
+@keyframes candleUp{from{transform:scaleY(.72)}to{transform:scaleY(1.12)}}
+@keyframes candleDown{from{transform:scaleY(1.05)}to{transform:scaleY(.7)}}
+#bgp{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bgp i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;will-change:transform}
+#bgp .o1{width:540px;height:540px;left:60%;top:-140px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 40%,transparent),transparent 70%)}
+#bgp .o2{width:480px;height:480px;left:-140px;top:56%;background:radial-gradient(circle,rgba(255,107,129,.3),transparent 70%)}
+#bgp .o3{width:360px;height:360px;left:38%;top:40%;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 28%,transparent),transparent 70%)}
+#bgp b{position:absolute;border-radius:50%;background:var(--accent);opacity:.4;box-shadow:0 0 10px var(--accent);will-change:transform}
+html[data-theme=light] #bgp i{opacity:.35}
+html[data-theme=light] #bgp b{opacity:.5}
+.passfx{position:fixed;inset:0;z-index:70;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:pfOut .5s 2.7s forwards}
+.passfx .pbox{background:rgba(6,14,11,.88);border:1px solid var(--accent);padding:22px 44px;border-radius:26px;text-align:center;box-shadow:0 0 60px color-mix(in srgb,var(--accent) 45%,transparent);animation:pbIn .55s cubic-bezier(.2,1.5,.4,1) both}
+.passfx .tr{font-size:84px;line-height:1.05;animation:trophy 1s cubic-bezier(.2,1.7,.4,1) both}
+.passfx .pt{font-size:28px;font-weight:900;color:#fff}
+.passfx .pn{font-size:14px;color:#9fb0a8;margin-top:3px}
+.passfx .rk{position:absolute;font-size:70px;left:-8%;bottom:-8%;animation:rocket 1.6s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes rocket{to{left:104%;bottom:104%}}
+@keyframes trophy{0%{transform:scale(0) rotate(-25deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes pbIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pfOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.draw,.fadein,.dot,.grow,.glowcard,.pc.near,.cdl,.passfx,body.loading .card,body.loading .pc{animation:none!important}.draw{stroke-dashoffset:0}.fadein{opacity:.14}.dot{opacity:1}}
+
 
 /* printing: soft pastel report on a pale sage page */
 @media print{
@@ -256,12 +315,14 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 }
 </style>
 </head>
-<body>
+<body class="loading">
+<script>setTimeout(function(){document.body.classList.remove("loading")},2500)</script>
 <div id="bg"></div>
+<div id="bgp"></div>
 <div class="layout">
 <nav class="side">
   <div class="logo">
-    <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><g stroke-width="2"><line x1="7" y1="3" x2="7" y2="31" stroke="#ff6b81"/><rect x="3.5" y="10" width="7" height="13" rx="1.5" stroke="#ff6b81"/><line x1="17" y1="1" x2="17" y2="28" stroke="#3ddc97"/><rect x="13.5" y="6" width="7" height="14" rx="1.5" stroke="#3ddc97"/><line x1="27" y1="5" x2="27" y2="33" stroke="#3ddc97"/><rect x="23.5" y="11" width="7" height="15" rx="1.5" stroke="#3ddc97"/></g></svg>
+    <svg class="lg" width="34" height="34" viewBox="0 0 34 34" fill="none"><g stroke-width="2"><g class="cdl c1"><line x1="7" y1="3" x2="7" y2="31"/><rect x="3.5" y="10" width="7" height="13" rx="1.5"/></g><g class="cdl c2"><line x1="17" y1="1" x2="17" y2="28"/><rect x="13.5" y="6" width="7" height="14" rx="1.5"/></g><g class="cdl c3"><line x1="27" y1="5" x2="27" y2="33"/><rect x="23.5" y="11" width="7" height="15" rx="1.5"/></g></g></svg>
     <div class="brand">Prop Desk</div>
   </div>
   <div class="owner">Soumik Kundu</div>
@@ -303,9 +364,6 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
     <div style="text-align:right"><div class="label">True Net Profit</div><div class="big" id="heroNet">$0</div></div>
   </div>
   <div class="grid" data-sec="kpi">
-    <div class="card"><div class="label">Today's P&L</div><div class="value" id="kToday">$0</div></div>
-    <div class="card"><div class="label">This Week</div><div class="value" id="kWeek">$0</div></div>
-    <div class="card"><div class="label">This Month</div><div class="value" id="kMonth">$0</div></div>
     <div class="card"><div class="label">Total Payouts</div><div class="value pos" id="kPayouts">$0</div></div>
     <div class="card"><div class="label">Total Spent</div><div class="value neg" id="kSpent">$0</div></div>
     <div class="card"><div class="label">Withdrawals Taken</div><div class="value gold" id="kWith">$0</div></div>
@@ -319,7 +377,14 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
     <div class="card"><div class="label">Blown in Eval</div><div class="value neg" id="kEvalFail">0</div></div>
     <div class="card"><div class="label">Blown After Passing</div><div class="value" id="kFundedFail" style="color:#ff9f68">0</div></div>
   </div>
-  <div class="card" data-sec="insights" style="margin-bottom:16px"><h2>In plain English</h2><div id="insList"></div></div>
+  <div class="row2" data-sec="firm">
+    <div class="card"><h2>Accounts by Firm</h2><div class="scroll"><table id="tFirmAccts"></table></div></div>
+    <div class="card"><h2>Profit Calendar</h2>
+      <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center"><button class="ghost" onclick="calMove(-1)">Prev</button><b id="calTitle" style="flex:1;text-align:center"></b><button class="ghost" onclick="calMove(1)">Next</button></div>
+      <div class="cal" id="cal"></div>
+      <p class="muted" style="margin-top:10px">Each day shows trading P&L from the Journal plus payouts withdrawn that day. Green is up, red is down.</p>
+    </div>
+  </div>
   <div class="row2" data-sec="goal">
     <div class="card"><h2>Monthly payout goal</h2>
       <div class="goalwrap"><div id="goalRing"></div><div>
@@ -335,14 +400,8 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
     <div class="card"><h2>Recent activity</h2><div class="feed" id="feed"></div></div>
   </div>
   <div class="card" data-sec="advisor" style="margin-bottom:16px"><h2>What to buy next: your top 3</h2><div id="advList"></div></div>
-  <div class="row2" data-sec="firm">
-    <div class="card"><h2>Accounts by Firm</h2><div class="scroll"><table id="tFirmAccts"></table></div></div>
-    <div class="card"><h2>Profit Calendar</h2>
-      <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center"><button class="ghost" onclick="calMove(-1)">Prev</button><b id="calTitle" style="flex:1;text-align:center"></b><button class="ghost" onclick="calMove(1)">Next</button></div>
-      <div class="cal" id="cal"></div>
-      <p class="muted" style="margin-top:10px">Each day shows trading P&L from the Journal plus payouts withdrawn that day. Green is up, red is down.</p>
-    </div>
-  </div>
+
+  <div class="card" data-sec="insights" style="margin-bottom:16px"><h2>In plain English</h2><div id="insList"></div></div>
 </div>
 
 <!-- ACCOUNTS -->
@@ -602,6 +661,7 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 <div class="page" id="p-charts">
   <div class="ptitle"><h1>Charts</h1><p>Everything in visual form.</p></div>
   <div class="card" style="margin-bottom:16px"><h2>Equity curve: cumulative cash after costs and withdrawals</h2><div id="chEquity"></div></div>
+  <div class="card" style="margin-bottom:16px"><h2>Waterfall: from payouts to your true net</h2><div id="chWater"></div></div>
   <div class="row2">
     <div class="card"><h2>Spent, payouts and withdrawals by month</h2><div id="chMonthly"></div></div>
     <div class="card"><h2>Daily trading P&L (all accounts)</h2><div id="chDaily"></div></div>
@@ -637,7 +697,7 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 <div class="modal" id="modal" onclick="if(event.target===this)closeSettings()"><div class="card mbox">
   <h2>Settings</h2>
   <div class="label">Theme</div>
-  <div class="swrow"><button class="ghost" id="thDark" onclick="setTheme('dark')">🌙 Dark</button><button class="ghost" id="thLight" onclick="setTheme('light')">☀ Light</button></div>
+  <div class="swrow"><button class="ghost" id="thDark" onclick="setTheme('dark')">🌙 Dark</button><button class="ghost" id="thLight" onclick="setTheme('light')">☀ Light</button><button class="ghost" id="thAuto" onclick="setTheme('auto')">🌗 Auto: sun by day, moon at night</button></div>
   <div class="label">Accent color</div>
   <div class="swrow" id="swatches"></div>
   <div class="swrow"><label class="f" style="margin:0">Pick your own</label><input type="color" id="accCustom" onchange="setAccent(this.value)" style="width:56px;height:34px;padding:2px"></div>
@@ -669,9 +729,6 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 </div></div>
 <div id="rep"></div>
 <canvas id="cfx"></canvas>
-
-
-
 
 
 
@@ -737,7 +794,8 @@ let accts=load('pd_accts'),money=load('pd_money'),journal=load('pd_journal'),pay
 function loadObj(k,def){try{const o=JSON.parse(localStorage.getItem(k));return Object.assign({},def,(o&&typeof o==='object'&&!Array.isArray(o))?o:{})}catch(e){return Object.assign({},def)}}
 let S=loadObj('pd_settings',{theme:'dark',accent:'#3ddc97',goal:3000,hide:{}});
 if(!S.hide||typeof S.hide!=='object')S.hide={};
-document.documentElement.setAttribute('data-theme',S.theme==='light'?'light':'dark');
+function themeNow(){if(S.theme==='auto'){const h=new Date().getHours();return h>=7&&h<19?'light':'dark'}return S.theme==='light'?'light':'dark'}
+document.documentElement.setAttribute('data-theme',themeNow());
 function migrate(){
  const op=money.filter(m=>m.kind==='payout');
  if(op.length){payouts=payouts.concat(op);money=money.filter(m=>m.kind!=='payout')}
@@ -860,7 +918,7 @@ $('fPay').onsubmit=e=>{
  e.preventDefault();
  payouts.push({id:Date.now(),firm:$('pFirm').value,type:$('pType').value,size:$('pSize').value,acct:$('pAcct').value,amt:Math.abs(parseFloat($('pAmt').value)),date:$('pDate').value,note:$('pNote').value,status:$('pStatus').value});
  $('pAmt').value='';$('pNote').value='';
- confetti();
+ if($('pStatus').value==='received')coinRain();
  saveAll();
 };
 $('fPers').onsubmit=e=>{
@@ -896,6 +954,7 @@ function setOutcome(id,key){
  if(a.stage==='failed'&&!wasFailed)a.blownDate=todayS;
  if(a.stage!=='failed'){a.blownDate='';a.reason=''}
  a.history.push({date:todayS,text:'Outcome changed from '+OUTCOMES[old]+' to '+OUTCOMES[key]});
+ if(a.passed&&!wasPassed)passCelebrate(a.name);
  saveAll();
 }
 function renameAcct(id,name){
@@ -978,10 +1037,9 @@ $('importFile').addEventListener('change',e=>{
 /* live clock and CME futures open/closed light */
 function tick(){
  const now=new Date();
- $('today').textContent=now.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
+ $('today').textContent=(document.documentElement.getAttribute('data-theme')==='light'?'☀ ':'🌙 ')+now.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
 }
 tick();setInterval(tick,1000);
-
 
 
 
@@ -1068,7 +1126,7 @@ function render(){
  renderCharts(T);
  renderTicker(T);
  renderGoal();renderForecast(T);renderAdvice();
- renderInsights();renderSparks();renderMarket();decorateFirms();
+ renderInsights();renderSparks();renderMarket();renderWaterfall(T);decorateFirms();
 }
 
 function renderDashboard(T){
@@ -1078,9 +1136,6 @@ function renderDashboard(T){
  $('greetSub').textContent=active+' active account'+(active===1?'':'s')+' · '+nowFundedN()+' funded now · '+passedN()+' ever passed · '+fmt(T.wd)+' withdrawn';
  $('heroNet').textContent=fmt(T.net);$('heroNet').className='big '+cls(T.net);
  const dr=dayRecs();
- setM('kToday',sum(dr.filter(j=>j.date===todayS).map(j=>j.amt)));
- setM('kWeek',sum(dr.filter(j=>inRange(j.date,7)).map(j=>j.amt)));
- setM('kMonth',sum(dr.filter(j=>inRange(j.date,30)).map(j=>j.amt)));
  $('kPayouts').textContent=fmt(T.out);$('kSpent').textContent=fmt(T.spent);$('kWith').textContent=fmt(T.wd);
  setM('kTrade',T.trade);setM('kNet',T.net);
  $('kEval').textContent=outCount('eval');$('kFunded').textContent=outCount('funded');$('kLive').textContent=outCount('live');$('kEvalFail').textContent=outCount('evalfail');$('kFundedFail').textContent=outCount('fundedfail');
@@ -1307,7 +1362,7 @@ function lineChart(el,pts){
  for(let i=0;i<=4;i++){const v=mn+rg*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="${LINE}"/><text x="${P.l-6}" y="${y(v)+4}" fill="${GREY}" font-size="10" text-anchor="end">${short(v)}</text>`}
  g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="${GREY}" stroke-dasharray="4"/>`;
  g+=`<text x="${P.l}" y="${H-6}" fill="${GREY}" font-size="10">${pts[0].d}</text><text x="${W-P.r}" y="${H-6}" fill="${GREY}" font-size="10" text-anchor="end">${pts[pts.length-1].d}</text>`;
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}<path d="${area}" fill="${col}" opacity=".14"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${x(pts.length-1)}" cy="${y(last)}" r="4" fill="${col}"/></svg><p class="muted">Now: <b class="${cls(last)}">${fmt(last)}</b></p>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}<path class="fadein" d="${area}" fill="${col}"/><path class="draw" pathLength="1" d="${path}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="dot" cx="${x(pts.length-1)}" cy="${y(last)}" r="4" fill="${col}"/></svg><p class="muted">Now: <b class="${cls(last)}">${fmt(last)}</b></p>`;
 }
 
 function barChart(el,items,opt){
@@ -1322,7 +1377,7 @@ function barChart(el,items,opt){
   const n=it.vals.length,bw=Math.min(34,gw*.7/n),x0=P.l+i*gw+gw/2-bw*n/2;
   it.vals.forEach((v,k)=>{
    const top=y(Math.max(v.v,0)),h=Math.abs(y(v.v)-y(0))||1;
-   g+=`<rect x="${x0+k*bw}" y="${top}" width="${bw-2}" height="${h}" rx="3" fill="${v.c||(v.v>=0?GREEN:RED)}"/>`;
+   g+=`<rect class="grow" style="animation-delay:${i*45}ms;transform-origin:50% ${v.v>=0?'100%':'0%'}" x="${x0+k*bw}" y="${top}" width="${bw-2}" height="${h}" rx="3" fill="${v.c||(v.v>=0?GREEN:RED)}"/>`;
   });
   const lbl=it.label.length>11?it.label.slice(0,10)+'..':it.label;
   g+=`<text x="${P.l+i*gw+gw/2}" y="${H-24}" fill="${GREY}" font-size="9.5" text-anchor="middle">${lbl}</text>`;
@@ -1389,6 +1444,7 @@ function renderCharts(T){
 
 
 
+
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#3ddc97','#ff6b81','#ffc857','#5ec8ff','#b48cff','#ff9f68'];
@@ -1417,6 +1473,7 @@ function accCard(a,stage){
  const k=outKey(a);
  const opts=Object.keys(OUTCOMES).map(o=>`<option value="${o}" ${k===o?'selected':''}>${OUTCOMES[o]}</option>`).join('');
  const cushion=Math.max(0,tot+dd);
+ const near=isEv&&hi>0&&tot/hi>=0.7;
  const cum=[0];[...pe].reverse().forEach(x=>cum.push(cum[cum.length-1]+x.amt));
  const apays=payouts.filter(p=>String(p.acct)===String(a.id));
  const got=sum(apays.filter(isRecd).map(p=>p.amt)),pend=sum(apays.filter(p=>!isRecd(p)).map(p=>p.amt));
@@ -1435,7 +1492,7 @@ function accCard(a,stage){
    const share=best/tot*100,ok=share<=lim,need=Math.max(0,best/(lim/100)-tot);
    msg=ok?`<span class="pos">Consistent: best day ${fmt(best)} is ${share.toFixed(0)}% of profit (limit ${lim}%).</span>`:`<span class="neg">Over the limit: best day ${fmt(best)} is ${share.toFixed(0)}% of profit (limit ${lim}%). About ${fmt(need)} more profit on other days fixes it.</span>`;
   }
-  consHtml=`<div class="cons">${msg}</div>`;
+  consHtml='';
  }
  const entries=pe.map(x=>`<div class="rowp"><span>${x.date||'-'}</span><b class="${cls(x.amt)}">${fmt(x.amt)}</b><span></span><button class="x" onclick="delItem('n',${x.id})">✕</button></div>`).join('')||'<p class="muted">No entries yet.</p>';
  let payBlock='';
@@ -1444,8 +1501,9 @@ function accCard(a,stage){
   payBlock=`<details ${detAttr('pp'+a.id)}><summary>Payouts (${apays.length})</summary>${rows}<form class="inl" onsubmit="logCardPayout(event,${a.id})"><input type="number" step="0.01" id="pyam${a.id}" placeholder="Payout amount" required><select id="pyst${a.id}">${Object.keys(PAYST).map(s=>`<option value="${s}">${PAYST[s]}</option>`).join('')}</select><input type="date" id="pydt${a.id}" value="${todayS}"><button class="btn" type="submit">Log payout</button></form></details>`;
  }
  const limRow=`<div class="lim"><label>Drawdown $<input type="number" value="${dd}" onchange="setLim(${a.id},'dd',this.value)"></label>${isEv?`<label>Target $<input type="number" value="${a.target||0}" onchange="setLim(${a.id},'target',this.value)"></label><label>Consistency<select onchange="setCons(${a.id},this.value)">${CONS.map(c=>`<option value="${c}" ${(a.cons||0)===c?'selected':''}>${c?c+'%':'None'}</option>`).join('')}</select></label>`:''}</div>`;
- return `<div class="pc">
+ return `<div class="pc${near?' near':''}">
   <div class="top"><div><b class="lnk" style="font-size:15px" onclick="openAcct(${a.id})">${esc(a.name)}</b><div class="muted">${fbadge(a.firm)} · ${a.type} · ${a.size} · ${timeInfo(a)}</div></div><select class="osel" onchange="setOutcome(${a.id},this.value)">${opts}</select></div>
+  ${near?'<span class="nearb">'+(tot>=hi?'🎯 Target reached':'🔥 Close to passing: '+Math.round(tot/hi*100)+'% of target')+'</span>':''}
   <div class="trk">${fill}<span class="z" style="left:${Z}%"></span><b class="hd" style="left:${P}%"></b></div>
   <div class="sl-l"><span class="neg">${fmt0(lo)} blown</span><span>$0 start</span><span class="pos">+${fmt0(hi)} ${isEv?'target':'(slider max)'}</span></div>
   ${tot>hi?'<div class="muted">Past the slider end. The handle stays at the right edge.</div>':''}
@@ -1592,12 +1650,12 @@ function addPnl(e,id,phase){
 function setLim(id,f,v){const a=acctById(id);if(!a)return;a[f]=Math.abs(parseFloat(v))||0;a.limEst=false;saveAll()}
 function setCons(id,v){const a=acctById(id);if(!a)return;a.cons=parseInt(v)||0;saveAll()}
 function setReason(id,v){const a=acctById(id);if(!a)return;a.reason=v;a.history.push({date:todayS,text:'Blown reason: '+(v||'not set')});saveAll()}
-function setPayStatus(id,s){const p=payouts.find(x=>x.id===id);if(!p)return;p.status=s;saveAll();if(s==='received')confetti()}
+function setPayStatus(id,s){const p=payouts.find(x=>x.id===id);if(!p)return;p.status=s;saveAll();if(s==='received')coinRain()}
 function logCardPayout(e,id){
  e.preventDefault();
  const a=acctById(id),v=Math.abs(parseFloat($('pyam'+id).value));if(!a||isNaN(v))return false;
  payouts.push({id:Date.now(),firm:a.firm,type:a.type,size:a.size,acct:String(a.id),amt:v,date:$('pydt'+id).value||todayS,note:'',status:$('pyst'+id).value});
- confetti();saveAll();return false;
+ if($('pyst'+id).value==='received')coinRain();saveAll();return false;
 }
 
 /* ---------- confetti ---------- */
@@ -1616,7 +1674,7 @@ function confetti(){
 
 /* ---------- settings: theme, accent, dashboard sections ---------- */
 const ACCENTS=[['Emerald','#3ddc97'],['Sky','#5ec8ff'],['Violet','#b48cff'],['Gold','#ffc857'],['Rose','#ff6b81'],['Orange','#ff9f68'],['Aqua','#2ee6d6']];
-const SECS=[['kpi','Money cards (today, week, month, payouts, spent...)'],['counts','Account counts'],['goal','Monthly goal and forecast'],['equity','Equity curve and recent activity'],['advisor','What to buy next'],['insights','Plain English insights'],['firm','Firm table and profit calendar']];
+const SECS=[['kpi','Money cards (payouts, spent, withdrawn, net)'],['counts','Account counts'],['goal','Monthly goal and forecast'],['equity','Equity curve and recent activity'],['advisor','What to buy next'],['insights','Plain English insights'],['firm','Firm table and profit calendar']];
 function hueShift(hex,deg){
  let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
@@ -1627,7 +1685,7 @@ function hueShift(hex,deg){
 }
 function applySettings(){
  const r=document.documentElement;
- r.setAttribute('data-theme',S.theme==='light'?'light':'dark');
+ r.setAttribute('data-theme',themeNow());
  r.style.setProperty('--accent',S.accent);
  r.style.setProperty('--accent2',S.accent==='#3ddc97'?'#5ec8ff':hueShift(S.accent,45));
  document.querySelectorAll('[data-sec]').forEach(el=>{el.style.display=(S.hide&&S.hide[el.dataset.sec])?'none':''});
@@ -1637,7 +1695,7 @@ function setTheme(t){S.theme=t;saveSettings()}
 function setAccent(c){S.accent=c;saveSettings()}
 function toggleSec(k,on){S.hide=S.hide||{};S.hide[k]=!on;saveSettings()}
 function buildSettings(){
- $('thDark').classList.toggle('sel',S.theme!=='light');$('thLight').classList.toggle('sel',S.theme==='light');
+ $('thDark').classList.toggle('sel',S.theme!=='light'&&S.theme!=='auto');$('thLight').classList.toggle('sel',S.theme==='light');$('thAuto').classList.toggle('sel',S.theme==='auto');
  $('swatches').innerHTML=ACCENTS.map(a=>`<button type="button" class="sw ${S.accent===a[1]?'sel':''}" title="${a[0]}" style="background:${a[1]}" onclick="setAccent('${a[1]}')"></button>`).join('');
  $('accCustom').value=S.accent;
  $('secChecks').innerHTML=SECS.map(s=>`<label class="chk"><input type="checkbox" ${(S.hide&&S.hide[s[0]])?'':'checked'} onchange="toggleSec('${s[0]}',this.checked)"> ${s[1]}</label>`).join('');
@@ -1661,6 +1719,7 @@ function printReport(){
  $('rep').innerHTML=`<div class="rp"><div class="rp-head"><div><h1>Prop Desk report</h1><p>Soumik Kundu · ${new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div></div><div class="rp-tiles">${tiles}</div><h2>By firm</h2><table><tr><th>Firm</th><th>Accts</th><th>Passed</th><th>Pass rate</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${firmRows}</table><h2>Active accounts</h2><table><tr><th>Name</th><th>Type</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${accRows}</table><h2>Month by month</h2><table><tr><th>Month</th><th>Spent</th><th>Payouts</th><th>Withdrawn</th><th>True net</th></tr>${monRows}</table><p class="rp-foot">True net profit = payouts received minus account costs minus personal withdrawals.</p></div>`;
  setTimeout(()=>window.print(),80);
 }
+
 
 
 
@@ -1720,9 +1779,6 @@ function renderSparks(){
  const roll=(n,from)=>{const o=[];for(let i=from;i<60;i++)o.push(sum(dv.slice(Math.max(0,i-n+1),i+1)));return o};
  const colSign=a=>a[a.length-1]>=0?GREEN:RED;
  const t14=dv.slice(-14),w=roll(7,39),m=roll(30,30);
- putSpark('kToday',t14,colSign(t14),'Daily P&L, last 14 days');
- putSpark('kWeek',w,colSign(w),'7 day total, rolling');
- putSpark('kMonth',m,colSign(m),'30 day total, rolling');
  const mk=lastMonths(8),cp=cumMonthly(PAY,mk),cs=cumMonthly(money,mk),cw=cumMonthly(personal,mk);
  const tr=cp.map((v,i)=>v-cs[i]),nt=tr.map((v,i)=>v-cw[i]);
  putSpark('kPayouts',cp,GREEN,'Total received over the last 8 months');
@@ -1796,9 +1852,6 @@ function buildInsights(){
  /* quiet accounts */
  const quiet=live.filter(a=>{const ds=pnl.filter(x=>String(x.acct)===String(a.id)).map(x=>x.date).filter(Boolean).sort();const last=ds.length?ds[ds.length-1]:a.date;const d=daysBetween(last,todayS);return d!==null&&d>=5}).map(a=>a.name);
  if(quiet.length)add('gold',`No P&L logged for 5 days or more on: ${quiet.slice(0,3).map(esc).join(', ')}${quiet.length>3?' and '+(quiet.length-3)+' more':''}.`);
- /* consistency */
- const brk=accts.filter(a=>a.stage==='eval'&&a.cons).filter(a=>{const pe=pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase==='eval'),days={};pe.forEach(x=>{days[x.date]=(days[x.date]||0)+x.amt});const tot=sum(pe.map(x=>x.amt)),best=Math.max(0,...Object.values(days));return tot>0&&best/tot*100>a.cons});
- if(brk.length)add('neg',`${brk.length} evaluation${brk.length>1?'s are':' is'} over the consistency limit right now: ${brk.slice(0,3).map(a=>esc(a.name)).join(', ')}.`);
  return out;
 }
 function renderInsights(){
@@ -1965,12 +2018,6 @@ function qCalc(s){
  const ch=q.prev!=null?q.px-q.prev:null,pc=ch!=null&&q.prev?ch/q.prev*100:null;
  return {q,ch,pc};
 }
-function buildTicker(){
- const tk=$('tk');if(!tk||tk.dataset.built)return;tk.dataset.built='1';
- const one=MKT.map(m=>`<span class="qi" data-s="${m.s}"><b>${m.s}</b><span class="qpx">-</span><i class="qch">-</i><em class="qtm"></em></span>`).join('');
- const half=one+one;
- tk.innerHTML=half+half;
-}
 function paintQuotes(){
  buildTicker();
  MKT.forEach(m=>{
@@ -2005,7 +2052,6 @@ function paintQuotes(){
  const st=$('qStatus');
  if(st)st.innerHTML=`<span class="livedot ${qStat.ok?'':'off'}" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>${esc(qStat.msg)}${qStat.ok&&qStat.via?' (via '+qStat.via+')':''}${qStat.t?' · checked '+tClock(qStat.t,ET)+' ET':''}`;
 }
-function renderTicker(T){buildTicker();paintQuotes()}
 
 /* ---------- Market page: clocks, status, countdowns, sessions, holidays ---------- */
 function tile(l,v,s,c){return `<div class="ct"><div class="label">${l}</div><b class="${c||''}">${v}</b><div class="muted">${s||''}</div></div>`}
@@ -2201,8 +2247,167 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeSh
 
 
 
+
+
+
+
   
-/* ===== PART 7: cloud sync (Supabase). Same data on every computer, private to your login. ===== */
+/* ===== PART 7: effects. Day mood, banner quotes, animated logo, parallax background, waterfall chart, coin rain, pass celebration, auto theme ===== */
+const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* your banner quotes (picks 1, 4, 11, 17, 20, 37) */
+const QUOTES=["Trade the plan, not the feeling.", "Protect the account first. Profit is the reward for staying alive.", "Missing a trade costs nothing. Forcing one can cost everything.", "You don't need to win today. You need to still be trading tomorrow.", "Pay yourself from payouts, not from hope.", "You are one disciplined month away from a different year."];
+const QUOTES_UP=[
+ "Green day. Lock in the discipline that made it.",
+ "Don't give today's profit back with one impatient trade.",
+ "A winning day is a reason to stay calm, not to size up.",
+ "Bank the win, log the day, protect the streak.",
+ "Good process got you here. Keep it boring.",
+ "Stop while the plan is still working.",
+ "Nice work. Now protect it.",
+ "Green is nice. Consistent green is a business.",
+ "Let the win be quiet. Let the habits be loud."
+];
+const QUOTES_DOWN=[
+ "Red day. Stop, breathe, review, come back tomorrow.",
+ "One bad day is data. Don't turn it into a bad week.",
+ "The goal now is not to win it back. It is to stop the bleeding.",
+ "Close the platform. The market will be here tomorrow.",
+ "Losses are tuition. Write down the lesson.",
+ "No revenge trades. Your plan is bigger than one day.",
+ "Small loss, clear head, next day. That is the job.",
+ "A day you stopped on time is a day you won.",
+ "Reset the size, trust the process."
+];
+/* today's mood from the P&L you logged today: up, down or flat */
+function dayMood(){
+ const r=dayRecs().filter(j=>j.date===todayS);
+ if(!r.length)return 'flat';
+ const t=sum(r.map(j=>j.amt));
+ return t>0?'up':t<0?'down':'flat';
+}
+function applyMood(){
+ const m=dayMood();
+ document.body.dataset.mood=m;
+ const t=document.querySelector('.ticker');if(t)t.dataset.mood=m;
+ const l=document.querySelector('.logo');if(l)l.dataset.mood=m;
+ const c=$('kNet');if(c&&c.parentElement)c.parentElement.classList.add('glowcard');
+}
+function buildTicker(){
+ const tk=$('tk');if(!tk)return;
+ const m=dayMood();if(tk.dataset.built===m)return;tk.dataset.built=m;
+ const list=m==='up'?QUOTES_UP.concat(QUOTES):m==='down'?QUOTES_DOWN.concat(QUOTES):QUOTES;
+ const one=list.map(q=>`<span class="qt">${esc(q)}</span><span class="qsep">✦</span>`).join('');
+ tk.innerHTML=one+one;
+ tk.style.animationDuration=Math.max(60,list.length*11)+'s';
+}
+function renderTicker(T){applyMood();buildTicker();paintQuotes()}
+
+/* ---------- waterfall: payouts to true net ---------- */
+function renderWaterfall(T){
+ const el=$('chWater');if(!el)return;
+ if(!T.out&&!T.spent&&!T.wd){el.innerHTML=empty('Add payouts, costs and withdrawals and the waterfall will appear.');return}
+ const st=[
+  {l:'Payouts received',a:0,b:T.out,c:GREEN,v:T.out},
+  {l:'Account costs',a:T.out,b:T.out-T.spent,c:RED,v:-T.spent},
+  {l:'Withdrawals',a:T.out-T.spent,b:T.out-T.spent-T.wd,c:GOLD,v:-T.wd},
+  {l:'True net',a:0,b:T.net,c:T.net>=0?BLUE:RED,v:T.net,tot:true}
+ ];
+ const W=640,H=260,P={l:56,r:14,t:30,b:44};
+ const all=st.flatMap(s=>[s.a,s.b]),lo=Math.min(0,...all),hi=Math.max(0,...all),rg=(hi-lo)||1;
+ const y=v=>P.t+(hi-v)*(H-P.t-P.b)/rg,gw=(W-P.l-P.r)/st.length,bw=Math.min(96,gw*.6);
+ let g='';
+ for(let i=0;i<=4;i++){const v=lo+rg*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="${LINE}"/><text x="${P.l-6}" y="${y(v)+4}" fill="${GREY}" font-size="10" text-anchor="end">${short(v)}</text>`}
+ g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="${GREY}"/>`;
+ st.forEach((s,i)=>{
+  const x=P.l+i*gw+(gw-bw)/2,top=y(Math.max(s.a,s.b)),h=Math.max(2,Math.abs(y(s.a)-y(s.b))),up=s.b>=s.a;
+  g+=`<rect class="grow" style="animation-delay:${i*170}ms;transform-origin:50% ${up?'100%':'0%'}" x="${x}" y="${top}" width="${bw}" height="${h}" rx="6" fill="${s.c}"/>`;
+  if(i<st.length-1)g+=`<line x1="${x+bw}" x2="${P.l+(i+1)*gw+(gw-bw)/2}" y1="${y(s.b)}" y2="${y(s.b)}" stroke="${GREY}" stroke-dasharray="3 3"/>`;
+  const lbl=(s.tot?'':(s.v>=0?'+':''))+fmt0(s.v);
+  g+=`<text x="${x+bw/2}" y="${top-7}" fill="${s.c}" font-size="12" font-weight="800" text-anchor="middle">${lbl}</text>`;
+  g+=`<text x="${x+bw/2}" y="${H-20}" fill="${GREY}" font-size="10.5" text-anchor="middle">${s.l}</text>`;
+ });
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg><p class="muted">Payouts received, minus what the accounts cost, minus withdrawals, gives your true net.</p>`;
+}
+
+/* ---------- coin rain when a received payout is logged ---------- */
+function coinRain(){
+ if(REDUCED)return;
+ const c=$('cfx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cs=Array.from({length:90},()=>({x:Math.random()*c.width,y:-30-Math.random()*c.height*.8,vy:3+Math.random()*4,r:10+Math.random()*9,ph:Math.random()*6.28,sp:.08+Math.random()*.1}));
+ let t=0;
+ (function f(){
+  t++;x.clearRect(0,0,c.width,c.height);let alive=false;
+  cs.forEach(p=>{
+   p.y+=p.vy;p.vy+=.04;p.ph+=p.sp;if(p.y<c.height+30)alive=true;
+   const w=Math.abs(Math.cos(p.ph))*p.r+2;
+   x.save();x.translate(p.x,p.y);
+   const gr=x.createLinearGradient(-p.r,-p.r,p.r,p.r);gr.addColorStop(0,'#ffe27a');gr.addColorStop(1,'#d9a21b');
+   x.fillStyle=gr;x.beginPath();x.ellipse(0,0,w,p.r,0,0,6.283);x.fill();x.strokeStyle='#a87b0c';x.lineWidth=1.5;x.stroke();
+   if(w>p.r*.55){x.fillStyle='#8a6208';x.font='bold '+Math.round(p.r*1.1)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('$',0,1)}
+   x.restore();
+  });
+  if(alive&&t<420)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);
+ })();
+}
+
+/* ---------- rocket and trophy when an account passes ---------- */
+function passCelebrate(name){
+ confetti();
+ if(REDUCED)return;
+ const d=document.createElement('div');d.className='passfx';
+ d.innerHTML=`<div class="rk">🚀</div><div class="pbox"><div class="tr">🏆</div><div class="pt">Account passed!</div><div class="pn">${esc(name)}</div></div>`;
+ document.body.appendChild(d);
+ setTimeout(()=>d.remove(),3300);
+}
+
+/* ---------- mouse parallax: floating glows and dots move at different depths, the candles shift a little ---------- */
+function initParallax(){
+ const bg=$('bg'),layer=$('bgp');
+ if(!layer)return;
+ let dots='';
+ for(let i=0;i<16;i++){dots+=`<b data-d="${(0.3+Math.random()*1.1).toFixed(2)}" style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px"></b>`}
+ layer.innerHTML='<i class="o1" data-d="0.7"></i><i class="o2" data-d="1.2"></i><i class="o3" data-d="0.4"></i>'+dots;
+ if(REDUCED)return;
+ const items=[...layer.children].map(e=>({e,d:parseFloat(e.dataset.d)}));
+ let tx=0,ty=0,cx=0,cy=0,run=false;
+ const step=()=>{
+  cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
+  items.forEach(o=>{o.e.style.transform=`translate3d(${(-cx*40*o.d).toFixed(1)}px,${(-cy*40*o.d).toFixed(1)}px,0)`});
+  const sv=bg.querySelector('svg');if(sv)sv.style.transform=`translate3d(${(cx*14).toFixed(1)}px,${(cy*14).toFixed(1)}px,0) scale(1.06)`;
+  if(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)requestAnimationFrame(step);else run=false;
+ };
+ addEventListener('pointermove',e=>{
+  tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;
+  if(!run){run=true;requestAnimationFrame(step)}
+ },{passive:true});
+}
+
+/* ---------- tab slide direction, auto theme, start ---------- */
+function initFx(){
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  const tabs=[...document.querySelectorAll('.tab')],cur=tabs.findIndex(t=>t.classList.contains('active')),nx=tabs.indexOf(b);
+  document.documentElement.style.setProperty('--sx',(nx>=cur?34:-34)+'px');
+ },true));
+ initParallax();
+ setInterval(()=>{
+  if(S.theme==='auto'&&document.documentElement.getAttribute('data-theme')!==themeNow()){applySettings();render()}
+ },60000);
+ setTimeout(()=>document.body.classList.remove('loading'),900);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+  
+/* ===== PART 8: cloud sync (Supabase). Same data on every computer, private to your login. ===== */
 const CLOUD_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
 const CLOUD_SQL=`create table if not exists pd_store (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -2371,9 +2576,11 @@ applySettings();
 render();
 startMarket();
 cloudInit();
+initFx();
 </script>
 </body>
 </html>
+
 
 
 

@@ -280,6 +280,7 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
   <button class="tab" data-p="charts"><span class="ic">🖼️</span>Charts</button>
   <button class="tab" data-p="mkt"><span class="ic">🕒</span>Market</button>
   <div class="spacer"></div>
+  <button class="ghost" id="cloudBtn" onclick="openCloud()">☁ Cloud sync: set up</button>
   <button class="ghost" onclick="openSettings()">⚙ Settings: theme, color, sections</button>
   <button class="ghost" onclick="printReport()">🖨 Print report</button>
   <button class="ghost" onclick="openShare()">🖼 Monthly share card</button>
@@ -289,9 +290,6 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 </nav>
 <main class="main">
 <div class="ticker"><div class="tk" id="tk"></div></div>
-
-
-
 
 
 
@@ -656,10 +654,21 @@ tr.hot td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="flex:1" onclick="shareDownload()">Download image</button><button class="ghost" style="flex:1" onclick="shareCopy()">Copy image</button><button class="ghost" onclick="closeShare()">Close</button></div>
   <p class="muted" id="shareMsg" style="margin-top:8px"></p>
 </div></div>
+<div class="modal" id="cloudModal" onclick="if(event.target===this)closeCloud()"><div class="card mbox">
+  <h2>Cloud sync</h2>
+  <p class="muted" style="margin:0 0 10px">Keeps the same data on every computer. It is private to your login. Nothing you entered is ever deleted by a sync: if two computers differ, both sets of entries are kept.</p>
+  <div id="cloudState" class="mstat"></div>
+  <label class="f">Project URL</label><input id="clUrl" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
+  <label class="f" style="margin-top:8px">Anon public key</label><input id="clKey" placeholder="eyJ..." autocomplete="off">
+  <label class="f" style="margin-top:8px">Your email</label><input id="clEmail" type="email" autocomplete="username">
+  <label class="f" style="margin-top:8px">Password</label><input id="clPass" type="password" autocomplete="current-password">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" style="flex:1" onclick="cloudConnect('in')">Sign in</button><button class="ghost" onclick="cloudConnect('up')">Create account</button><button class="ghost" onclick="cloudNow()">Sync now</button><button class="ghost" onclick="cloudOut()">Sign out</button></div>
+  <details style="margin-top:12px"><summary>One-time setup SQL</summary><pre id="clSql" style="white-space:pre-wrap;font-size:11px;background:var(--panel2);padding:10px;border-radius:10px;border:1px solid var(--line);user-select:all"></pre><button class="ghost sm" onclick="copySql()">Copy SQL</button></details>
+  <p class="muted" id="cloudMsg" style="margin-top:10px"></p>
+  <button class="ghost" style="width:100%;margin-top:6px" onclick="closeCloud()">Close</button>
+</div></div>
 <div id="rep"></div>
 <canvas id="cfx"></canvas>
-
-
 
 
 
@@ -770,6 +779,7 @@ function saveAll(){
   localStorage.setItem('pd_personal',JSON.stringify(personal));
   localStorage.setItem('pd_pnl',JSON.stringify(pnl));
  }catch(e){alert('Could not save in this browser. Use Backup data to keep a copy.')}
+ if(typeof cloudDirty==='function')cloudDirty();
  render();
 }
 
@@ -971,11 +981,6 @@ function tick(){
  $('today').textContent=now.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
 }
 tick();setInterval(tick,1000);
-
-
-
-
-
 
 
 
@@ -1384,10 +1389,6 @@ function renderCharts(T){
 
 
 
-
-
-
-
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#3ddc97','#ff6b81','#ffc857','#5ec8ff','#b48cff','#ff9f68'];
@@ -1631,7 +1632,7 @@ function applySettings(){
  r.style.setProperty('--accent2',S.accent==='#3ddc97'?'#5ec8ff':hueShift(S.accent,45));
  document.querySelectorAll('[data-sec]').forEach(el=>{el.style.display=(S.hide&&S.hide[el.dataset.sec])?'none':''});
 }
-function saveSettings(){try{localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}applySettings();render();buildSettings()}
+function saveSettings(){try{localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}if(typeof cloudDirty==='function')cloudDirty();applySettings();render();buildSettings()}
 function setTheme(t){S.theme=t;saveSettings()}
 function setAccent(c){S.accent=c;saveSettings()}
 function toggleSec(k,on){S.hide=S.hide||{};S.hide[k]=!on;saveSettings()}
@@ -1660,9 +1661,6 @@ function printReport(){
  $('rep').innerHTML=`<div class="rp"><div class="rp-head"><div><h1>Prop Desk report</h1><p>Soumik Kundu · ${new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div></div><div class="rp-tiles">${tiles}</div><h2>By firm</h2><table><tr><th>Firm</th><th>Accts</th><th>Passed</th><th>Pass rate</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${firmRows}</table><h2>Active accounts</h2><table><tr><th>Name</th><th>Type</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${accRows}</table><h2>Month by month</h2><table><tr><th>Month</th><th>Spent</th><th>Payouts</th><th>Withdrawn</th><th>True net</th></tr>${monRows}</table><p class="rp-foot">True net profit = payouts received minus account costs minus personal withdrawals.</p></div>`;
  setTimeout(()=>window.print(),80);
 }
-
-
-
 
 
 
@@ -2192,12 +2190,190 @@ async function shareCopy(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeShare();closeSettings()}});
 
+
+
+
+
+
+
+
+
+
+
+
+  
+/* ===== PART 7: cloud sync (Supabase). Same data on every computer, private to your login. ===== */
+const CLOUD_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+const CLOUD_SQL=`create table if not exists pd_store (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table pd_store enable row level security;
+create policy "own select" on pd_store for select using (auth.uid() = user_id);
+create policy "own insert" on pd_store for insert with check (auth.uid() = user_id);
+create policy "own update" on pd_store for update using (auth.uid() = user_id);
+alter publication supabase_realtime add table pd_store;`;
+let CC={url:'',key:'',email:'',at:null};
+try{CC=Object.assign(CC,JSON.parse(localStorage.getItem('pd_cloud')||'{}'))}catch(e){}
+const cloud={client:null,sig:'',user:null,busy:false,again:false,status:'off',msg:'',timer:null,last:0,note:'',poll:false};
+const cloudSave=()=>{try{localStorage.setItem('pd_cloud',JSON.stringify(CC))}catch(e){}};
+const isDirty=()=>{try{return localStorage.getItem('pd_cloud_dirty')==='1'}catch(e){return false}};
+const setDirty=v=>{try{if(v)localStorage.setItem('pd_cloud_dirty','1');else localStorage.removeItem('pd_cloud_dirty')}catch(e){}};
+const CKEYS=['accts','money','payouts','personal','journal','pnl'];
+const getArr=k=>({accts,money,payouts,personal,journal,pnl})[k];
+function setArr(k,v){if(k==='accts')accts=v;else if(k==='money')money=v;else if(k==='payouts')payouts=v;else if(k==='personal')personal=v;else if(k==='journal')journal=v;else pnl=v}
+function cloudPayload(){const o={v:7,goal:S.goal};CKEYS.forEach(k=>{o[k]=getArr(k)});return o}
+function persistLocal(){
+ try{CKEYS.forEach(k=>localStorage.setItem('pd_'+k,JSON.stringify(getArr(k))));localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}
+}
+/* safety copies: the last 5 versions of your data, kept in this browser before anything is replaced or merged */
+function backupLocal(why){
+ try{const b=JSON.parse(localStorage.getItem('pd_backups')||'[]');b.unshift({t:new Date().toISOString(),why,d:cloudPayload()});localStorage.setItem('pd_backups',JSON.stringify(b.slice(0,5)))}catch(e){}
+}
+/* union by id: nothing is ever dropped. Entries you have here win when both sides have the same id. */
+function mergeIn(d){
+ let added=0;
+ CKEYS.forEach(k=>{
+  const mine=getArr(k),have=new Set(mine.map(x=>String(x&&x.id)));
+  (Array.isArray(d[k])?d[k]:[]).forEach(x=>{if(x&&x.id!==undefined&&!have.has(String(x.id))){mine.push(x);have.add(String(x.id));added++}});
+ });
+ if(d.goal!=null&&!localStorage.getItem('pd_settings'))S.goal=d.goal;
+ return added;
+}
+function applyRemote(d){
+ backupLocal('before cloud update');
+ CKEYS.forEach(k=>setArr(k,Array.isArray(d[k])?d[k]:[]));
+ if(d.goal!=null)S.goal=d.goal;
+ migrate();persistLocal();render();
+}
+function cloudStatus(st,msg){cloud.status=st;cloud.msg=msg||'';paintCloud()}
+function paintCloud(){
+ const b=$('cloudBtn');
+ if(b)b.textContent={off:'☁ Cloud sync: set up',signedout:'☁ Cloud sync: sign in',ok:'☁ Cloud sync: on',busy:'☁ Syncing...',err:'☁ Sync problem, tap to see'}[cloud.status]||'☁ Cloud sync';
+ const s=$('cloudState');
+ if(s){
+  const dot=`<span class="livedot ${cloud.status==='ok'||cloud.status==='busy'?'':'off'}"></span>`;
+  const t={off:'Not set up yet.',signedout:'Set up, but not signed in on this computer.',ok:'Connected'+(cloud.user?' as '+esc(cloud.user.email||''):'')+(cloud.last?'. Last synced '+new Date(cloud.last).toLocaleTimeString():''),busy:'Syncing...',err:'Problem: '+esc(cloud.msg)}[cloud.status];
+  s.innerHTML=dot+' <span>'+t+'</span>'+(isDirty()?' <span class="muted">(changes waiting to upload)</span>':'');
+ }
+ const m=$('cloudMsg');if(m&&cloud.note)m.textContent=cloud.note;
+}
+function cloudDirty(){
+ setDirty(true);
+ if(!cloud.user){paintCloud();return}
+ clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudSync,1200);
+}
+async function cloudSync(){
+ if(!cloud.client||!cloud.user)return;
+ if(cloud.busy){cloud.again=true;return}
+ cloud.busy=true;cloudStatus('busy');
+ try{
+  const r=await cloud.client.from('pd_store').select('data,updated_at').eq('user_id',cloud.user.id).maybeSingle();
+  if(r.error)throw r.error;
+  const row=r.data;let push=isDirty();
+  if(row){
+   if(row.updated_at!==CC.at){
+    if(isDirty()||!CC.at){
+     /* both sides may hold changes (or this computer is new here): keep everything from both */
+     backupLocal('before merge');
+     const n=mergeIn(row.data||{});migrate();persistLocal();render();push=true;
+     cloud.note=n?'Merged '+n+' entr'+(n===1?'y':'ies')+' from your other computer.':'Everything on this computer was already in the cloud.';
+    }else{
+     applyRemote(row.data||{});CC.at=row.updated_at;cloudSave();push=false;
+    }
+   }
+  }else push=true;
+  if(push){
+   const w=await cloud.client.from('pd_store').upsert({user_id:cloud.user.id,data:cloudPayload(),updated_at:new Date().toISOString()}).select('updated_at').single();
+   if(w.error)throw w.error;
+   CC.at=w.data.updated_at;cloudSave();setDirty(false);
+  }
+  cloud.last=Date.now();cloudStatus('ok');
+ }catch(e){cloudStatus('err',(e&&e.message)||String(e))}
+ cloud.busy=false;
+ if(cloud.again){cloud.again=false;cloudSync()}
+}
+function cloudLib(){
+ return new Promise((res,rej)=>{
+  if(window.supabase)return res();
+  const s=document.createElement('script');s.src=CLOUD_LIB;s.onload=res;
+  s.onerror=()=>rej(new Error('Could not load the sync library. An ad blocker may be stopping it, or you may be offline.'));
+  document.head.appendChild(s);
+ });
+}
+function makeClient(){
+ const sig=CC.url+'|'+CC.key;
+ if(cloud.client&&cloud.sig===sig)return;
+ cloud.client=window.supabase.createClient(CC.url,CC.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pd_sb_auth'}});
+ cloud.sig=sig;
+ cloud.client.auth.onAuthStateChange((ev,sess)=>{if(!sess&&ev==='SIGNED_OUT'){cloud.user=null;cloudStatus('signedout')}});
+}
+async function cloudBegin(){
+ await cloudSync();
+ try{
+  cloud.client.channel('pd-store-'+cloud.user.id).on('postgres_changes',{event:'*',schema:'public',table:'pd_store',filter:'user_id=eq.'+cloud.user.id},p=>{const u=p&&p.new&&p.new.updated_at;if(u&&u!==CC.at)cloudSync()}).subscribe();
+ }catch(e){}
+ if(!cloud.poll){
+  cloud.poll=true;
+  setInterval(()=>{if(document.visibilityState==='visible'&&cloud.user)cloudSync()},30000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloud.user)cloudSync()});
+ }
+}
+async function cloudInit(){
+ if(!CC.url||!CC.key){cloudStatus('off');return}
+ try{
+  await cloudLib();makeClient();
+  const s=await cloud.client.auth.getSession();
+  if(s.data&&s.data.session){cloud.user=s.data.session.user;await cloudBegin()}else cloudStatus('signedout');
+ }catch(e){cloudStatus('err',e.message)}
+}
+function openCloud(){
+ $('clUrl').value=CC.url||'';$('clKey').value=CC.key||'';$('clEmail').value=CC.email||'';$('clPass').value='';
+ $('clSql').textContent=CLOUD_SQL;$('cloudMsg').textContent=cloud.note||'';
+ $('cloudModal').classList.add('on');paintCloud();
+}
+function closeCloud(){$('cloudModal').classList.remove('on')}
+function copySql(){
+ const m=$('cloudMsg');
+ try{navigator.clipboard.writeText(CLOUD_SQL).then(()=>{m.textContent='SQL copied.'},()=>{m.textContent='Copy did not work. Select the SQL text and press Ctrl+C.'})}catch(e){m.textContent='Copy did not work. Select the SQL text and press Ctrl+C.'}
+}
+async function cloudConnect(mode){
+ const m=$('cloudMsg');
+ CC.url=$('clUrl').value.trim().replace(/\/+$/,'');CC.key=$('clKey').value.trim();CC.email=$('clEmail').value.trim();
+ const pw=$('clPass').value;
+ if(!/^https:\/\/.+/.test(CC.url)){m.textContent='Paste the Project URL, it starts with https://';return}
+ if(!CC.key){m.textContent='Paste the anon public key.';return}
+ if(!CC.email||pw.length<6){m.textContent='Enter your email and a password of at least 6 characters.';return}
+ cloudSave();m.textContent='Connecting...';
+ try{
+  await cloudLib();makeClient();
+  const r=mode==='up'?await cloud.client.auth.signUp({email:CC.email,password:pw}):await cloud.client.auth.signInWithPassword({email:CC.email,password:pw});
+  if(r.error)throw r.error;
+  if(!r.data||!r.data.session){m.textContent='Account created. Open the confirmation email from Supabase, click the link, then come back and press Sign in.';return}
+  cloud.user=r.data.session.user;$('clPass').value='';
+  m.textContent='Signed in. Syncing...';
+  await cloudBegin();
+  m.textContent=cloud.status==='ok'?(cloud.note||'Synced. This computer now shares its data through the cloud.'):'';
+ }catch(e){m.textContent='Could not connect: '+((e&&e.message)||e);cloudStatus('err',(e&&e.message)||String(e))}
+}
+async function cloudOut(){
+ try{if(cloud.client)await cloud.client.auth.signOut()}catch(e){}
+ cloud.user=null;cloudStatus('signedout');$('cloudMsg').textContent='Signed out. Your data stays in this browser.';
+}
+async function cloudNow(){$('cloudMsg').textContent='';await cloudSync();if(cloud.status==='ok')$('cloudMsg').textContent=cloud.note||'Synced.'}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCloud()});
+
 /* ---------- start up ---------- */
 ['aFirm','aType','aSize'].forEach(id=>$(id).addEventListener('change',updateLim));
 updateLim();
 applySettings();
 render();
 startMarket();
+cloudInit();
 </script>
 </body>
 </html>
+
+
+

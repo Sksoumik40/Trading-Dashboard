@@ -698,6 +698,85 @@ tr.bsrc{opacity:.35}
 .taxin{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:8px}
 .taxin input{width:80px;padding:6px}
 .pill2{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10px;font-weight:800;border:1px solid var(--line2);background:var(--panel2)}
+
+/* ===== v13: candles, funnel, race, time machine, flip cards, mood tint, themes, layout drag, coach extras ===== */
+.cbtns{display:flex;gap:6px;flex-wrap:wrap}
+.cbtns .ghost{padding:5px 11px;font-size:11px}
+.trnd{font-size:10.5px;font-weight:800;margin-top:3px;white-space:nowrap}
+.trnd.up{color:var(--green)}.trnd.dn{color:var(--red)}.trnd.flat{color:var(--muted)}
+/* mood tint behind everything */
+#moodTint{position:fixed;inset:0;z-index:0;pointer-events:none}
+#moodTint i{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+#moodTint i.on{opacity:1}
+#moodTint .g{background:radial-gradient(60% 55% at 12% 100%,rgba(61,220,151,.16),transparent 70%),radial-gradient(45% 40% at 100% 0%,rgba(61,220,151,.1),transparent 70%)}
+#moodTint .t{background:radial-gradient(80% 70% at 50% 120%,rgba(255,107,129,.2),transparent 70%),radial-gradient(60% 40% at 0% 0%,rgba(255,107,129,.12),transparent 70%)}
+#moodTint .d{box-shadow:inset 0 0 120px rgba(255,107,129,.28);animation:mdp 2.2s ease-in-out infinite}
+@keyframes mdp{50%{box-shadow:inset 0 0 180px rgba(255,107,129,.42)}}
+/* charts */
+.cwrap svg{width:100%;display:block}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.seg .ghost{padding:6px 13px;font-size:12px}
+.fnl{display:flex;flex-direction:column;gap:6px;align-items:center}
+.fnl .st{height:46px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#02110a;font-weight:800;font-size:13px;transition:width .6s;min-width:150px;max-width:100%;box-sizing:border-box}
+.fnl .dr{font-size:11px;color:var(--muted)}
+.race{position:relative;margin-top:6px}
+.race .rw{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:8px;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.race .rl{width:150px;flex:none;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.race .rb{flex:1;position:relative;height:22px}
+.race .rb i{position:absolute;left:0;top:0;bottom:0;border-radius:0 8px 8px 0;transition:width .7s cubic-bezier(.3,.8,.3,1);min-width:3px}
+.race .rv{position:absolute;top:3px;font-size:11px;font-weight:800;color:var(--text);white-space:nowrap;transition:left .7s cubic-bezier(.3,.8,.3,1)}
+.tmcol{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tmcol>div{background:var(--panel2);border-radius:12px;padding:8px;min-height:90px}
+.tmcol h4{margin:0 0 6px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.tmchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);margin:2px 3px 2px 0;animation:chin .35s}
+@keyframes chin{from{transform:scale(.6);opacity:0}}
+@media(max-width:620px){.tmcol{grid-template-columns:1fr}}
+.tmrange{width:100%;accent-color:var(--accent)}
+/* briefing */
+.brief{margin-bottom:16px;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);position:relative;order:-5}
+.brief h2{margin:0 0 6px}
+.brief ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7}
+.brief .bx{position:absolute;right:12px;top:10px}
+/* one thing */
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.week7 button{padding:8px 0;font-size:11px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font-weight:800;cursor:pointer}
+.week7 button.on{background:var(--green);color:#02110a;border-color:var(--green)}
+.week7 button.today{outline:2px solid var(--accent)}
+.onet{font-size:15px;font-weight:700;line-height:1.5}
+.lrow{display:flex;gap:10px;font-size:12.5px;line-height:1.6;padding:5px 0;border-bottom:1px solid var(--line)}
+.lrow b{flex:none;min-width:130px}
+.bcf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.bcf label{font-size:10.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.bcf input,.bcf select{padding:8px;font-size:12.5px}
+/* flip card */
+.tcw{perspective:1100px;width:min(88vw,330px);aspect-ratio:5/7;margin:0 auto;cursor:pointer}
+.tct{width:100%;height:100%;transition:transform .12s;transform-style:preserve-3d}
+.tci{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.tci.flip{transform:rotateY(180deg)}
+.tcface{position:absolute;inset:0;border-radius:22px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;gap:8px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22)}
+.tcface::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.34),transparent 45%);pointer-events:none;mix-blend-mode:overlay}
+.tcb{transform:rotateY(180deg)}
+.tcface h3{margin:0;font-size:20px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tcface .tl2{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;opacity:.8;font-weight:800}
+.tcface .bg2{font-size:34px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.5);line-height:1.1}
+.tcface .rw2{display:flex;justify-content:space-between;font-size:12.5px;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.tcface .rw2 b{text-align:right}
+.tcface .sp2{margin-top:auto}
+.tcface svg{width:100%;height:46px;display:block}
+.tcbar{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+/* themes and layout drag */
+.thm{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.thm button{display:flex;gap:7px;align-items:center;padding:7px 12px;font-size:12px}
+.thm i{width:14px;height:14px;border-radius:50%;display:inline-block}
+#p-dash.active{display:flex;flex-direction:column}
+#p-dash [data-sec]{position:relative}
+.sgrip{position:absolute;right:8px;top:6px;z-index:6;cursor:grab;font-size:13px;letter-spacing:-2px;color:var(--muted);opacity:0;transition:opacity .2s;padding:4px 7px;border-radius:8px;background:var(--panel2);touch-action:none;user-select:none}
+#p-dash [data-sec]:hover>.sgrip{opacity:.85}
+.sgrip:hover{color:var(--text);opacity:1!important}
+@media(hover:none){.sgrip{opacity:.5}}
+.sdrag{outline:2px dashed var(--accent);outline-offset:4px;opacity:.85}
+body.sdragging{cursor:grabbing;user-select:none}
+.rsp{width:84px}
 </style>
 </head>
 <body class="loading">
@@ -734,11 +813,11 @@ tr.bsrc{opacity:.35}
     <button class="tab" data-p="payouts"><span class="ic">💵</span><span class="tl">Payouts</span><span class="nbadge nz warn" id="nbPayouts"></span></button>
     <button class="tab" data-p="personal"><span class="ic">🏠</span><span class="tl">Withdrawals</span></button>
     <div class="ngl">INSIGHTS</div>
+    <button class="tab" data-p="coach"><span class="ic">🧠</span><span class="tl">AI Coach</span><span class="nbadge nz warn" id="nbCoach"></span></button>
     <button class="tab" data-p="stats"><span class="ic">📈</span><span class="tl">Stats</span></button>
     <button class="tab" data-p="analytics"><span class="ic">🧮</span><span class="tl">Analytics</span></button>
     <button class="tab" data-p="charts"><span class="ic">🖼️</span><span class="tl">Charts</span></button>
     <button class="tab" data-p="mkt"><span class="ic">🕒</span><span class="tl">Market</span></button>
-    <button class="tab" data-p="coach"><span class="ic">🧠</span><span class="tl">AI Coach</span><span class="nbadge nz warn" id="nbCoach"></span></button>
   </div>
   <div class="spacer"></div>
   <button class="cchip" id="cloudBtn" data-st="off" onclick="openCloud()"><span class="cdot"></span><span class="cl-t">Cloud sync: set up</span></button>
@@ -754,6 +833,7 @@ tr.bsrc{opacity:.35}
 </div></nav>
 <main class="main">
 <div class="ticker"><div class="tk" id="tk"></div><div class="orbw" id="orbw"><i class="orb mini" id="orb2"></i><b id="orbT2">NQ…</b></div></div>
+
 
 
 
@@ -1107,7 +1187,7 @@ tr.bsrc{opacity:.35}
 
 <!-- AI COACH -->
 <div class="page" id="p-coach">
-  <div class="ptitle"><h1>AI Coach</h1><p>A coach that lives inside this page. It reads everything you enter, learns your own habits, and writes plain advice with real dollar numbers. Nothing leaves your device.</p></div>
+  <div class="ptitle"><h1>AI Coach</h1><p>A coach that lives inside this page. It reads everything you enter, learns your own habits, and writes plain advice with real dollar numbers. Nothing leaves your device.</p><button class="ghost sm" onclick="briefShow()">Show today's briefing</button></div>
   <div class="row2">
     <div class="card"><h2>Discipline score</h2><div class="cscore"><div id="cRing"></div><div class="csay" id="cSay" style="flex:1;min-width:220px"></div></div><div class="cfocus" id="cFocus"></div></div>
     <div class="card"><h2>Before you trade</h2><div class="cq" id="cQuote"></div><div class="muted" id="cQmeta" style="margin-bottom:6px"></div><ul class="ckl" id="cChk"></ul></div>
@@ -1124,6 +1204,15 @@ tr.bsrc{opacity:.35}
   <div class="row2">
     <div class="card"><h2>Planning: withdrawals, tax, runway</h2><div id="cPlan"></div></div>
     <div class="card"><h2>What changed since your last visit</h2><ul class="chgl" id="cChg"></ul></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>LucidMaxx guide and price watch</h2><div id="cMaxx"></div></div>
+  <div class="row2">
+    <div class="card"><h2>Mistake cost ledger</h2><div id="cLedger"></div></div>
+    <div class="card"><h2>Pattern memory</h2><div id="cMem"></div></div>
+  </div>
+  <div class="row2">
+    <div class="card"><h2>Your one thing this week</h2><div id="cOne"></div></div>
+    <div class="card"><h2>Break-even calculator</h2><div id="cBE"></div></div>
   </div>
   <div class="card" style="margin-bottom:16px"><h2>Ask the coach</h2><div class="askrow"><select id="askSel" onchange="coachAsk()"></select><button class="btn" onclick="coachAsk()">Answer</button></div><div class="askans" id="askAns">Pick a question. The answer is worked out from your own entries.</div></div>
   <div class="card" style="margin-bottom:16px"><h2>Your year, day by day</h2><div class="yh" id="cYear"></div><p class="muted">Green is a profit day, red is a loss day. Brighter means bigger. Hover a square for the day.</p></div>
@@ -1183,10 +1272,9 @@ tr.bsrc{opacity:.35}
 
 
 
-
  <script>
 const FIRMS={
- 'Lucid Trading':{types:['LucidFlex','LucidPro','LucidDaily','LucidDirect'],sizes:['25K','50K','100K','150K']},
+ 'Lucid Trading':{types:['LucidMaxx','LucidFlex','LucidPro','LucidDaily','LucidDirect'],sizes:['25K','50K','100K','150K']},
  'Topstep':{types:['Trading Combine','Express Funded','Live Funded'],sizes:['50K','100K','150K']},
  'Tradeify':{types:['Growth','Select','Lightning Funded'],sizes:['25K','50K','100K','150K']},
  'Alpha Futures':{types:['Zero','Standard / Premium','Advanced','Direct'],sizes:['25K','50K','100K','150K']},
@@ -1334,16 +1422,17 @@ function acctLabel(a){return a.name+' | '+a.firm+' '+a.type+' '+a.size}
 function acctById(id){return accts.find(a=>String(a.id)===String(id))}
 function fillAcctSelects(){
  const opts=accts.map(a=>`<option value="${a.id}">${esc(acctLabel(a))}</option>`).join('');
+ const popts=accts.filter(a=>a.stage==='funded'||a.stage==='live'||String($('pAcct').value)===String(a.id)).map(a=>`<option value="${a.id}">${esc(acctLabel(a))}</option>`).join('');
  [['mAcct','None'],['pAcct','None']].forEach(([id,first])=>{
   const cur=$(id).value;
-  $(id).innerHTML=`<option value="">${first}</option>`+opts;
+  $(id).innerHTML=`<option value="">${first}</option>`+(id==='pAcct'?popts:opts);
   $(id).value=cur;
  });
 }
 function priceHint(){
  const f=$('mFirm').value,t=$('mType').value,s=$('mSize').value;
  const p=PRICES[f]&&PRICES[f][t]&&PRICES[f][t][s];
- $('mHint').textContent=p?'FTMO list price: $'+p[0]+' per month, reset $'+p[1]+'. No activation fee. Confirm the final price at FTMO checkout.':'';
+ $('mHint').textContent=p?'FTMO list price: $'+p[0]+' per month, reset $'+p[1]+'. No activation fee. Confirm the final price at FTMO checkout.':(window.maxxHint?window.maxxHint(f,t,s):'');
 }
 ['mFirm','mType','mSize'].forEach(id=>$(id).addEventListener('change',priceHint));
 priceHint();
@@ -1500,6 +1589,7 @@ tick();setInterval(tick,1000);
 
 
 
+
   /* ===== SHARED HELPERS ===== */
 const GREEN='#3ddc97',RED='#ff6b81',GOLD='#ffc857',BLUE='#5ec8ff',VIOLET='#b48cff';
 let WHITE='#f2f5f3',GREY='#8d9a94',LINE='#1c2924';
@@ -1628,15 +1718,15 @@ function passFilter(a){
 function renderAccounts(){
  const act=accts.filter(a=>a.stage!=='failed'&&passFilter(a)),arc=accts.filter(a=>a.stage==='failed'&&passFilter(a));
  const outSel=a=>`<select onchange="setOutcome(${a.id},this.value)">${Object.keys(OUTCOMES).map(o=>`<option value="${o}" ${outKey(a)===o?'selected':''}>${OUTCOMES[o]}</option>`).join('')}</select>`;
- $('tAccts').innerHTML=act.length?'<tr><th>Name (editable)</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome</th><th>Time</th><th>Path</th><th>Spent</th><th>Payouts</th><th>Net</th><th></th></tr>'+acctOrder(act).map(a=>{
+ $('tAccts').innerHTML=act.length?'<tr><th>Name (editable)</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome</th><th>Time</th><th>Path</th><th>Spent</th><th>Payouts</th><th>Net</th><th>Trend</th><th></th></tr>'+acctOrder(act).map(a=>{
   const t=acctTot(a);
-  return `<tr><td><div class="rgw"><span class="rgrip" data-id="${a.id}" data-name="${esc(a.name)}" title="Drag onto an outcome">⋮⋮</span><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></div></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="openAcct(${a.id})">Open</button> <button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
+  return `<tr><td><div class="rgw"><span class="rgrip" data-id="${a.id}" data-name="${esc(a.name)}" title="Drag onto an outcome">⋮⋮</span><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></div></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td>${window.rowSpark?window.rowSpark(a):''}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="openAcct(${a.id})">Open</button> <button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
  }).join(''):'<tr><td class="muted">'+(accts.some(a=>a.stage!=='failed')?'No accounts match your search.':'No active accounts. Add one above.')+'</td></tr>';
 
  $('archTitle').textContent='Archived accounts (blown): '+accts.filter(a=>a.stage==='failed').length;
- $('tArchive').innerHTML=arc.length?'<tr><th>Name</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome (change to restore)</th><th>Blown reason</th><th>Lasted</th><th>Path</th><th>Spent</th><th>Payouts</th><th>Net</th><th></th></tr>'+acctOrder(arc).map(a=>{
+ $('tArchive').innerHTML=arc.length?'<tr><th>Name</th><th>Firm</th><th>Type</th><th>Size</th><th>Outcome (change to restore)</th><th>Blown reason</th><th>Lasted</th><th>Path</th><th>Spent</th><th>Payouts</th><th>Net</th><th>Trend</th><th></th></tr>'+acctOrder(arc).map(a=>{
   const t=acctTot(a);
-  return `<tr><td><div class="rgw"><span class="rgrip" data-id="${a.id}" data-name="${esc(a.name)}" title="Drag onto an outcome">⋮⋮</span><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></div></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td><select onchange="setReason(${a.id},this.value)"><option value="">Not set</option>${REASONS.map(r=>`<option ${a.reason===r?'selected':''}>${r}</option>`).join('')}</select></td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="openAcct(${a.id})">Open</button> <button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
+  return `<tr><td><div class="rgw"><span class="rgrip" data-id="${a.id}" data-name="${esc(a.name)}" title="Drag onto an outcome">⋮⋮</span><input value="${esc(a.name)}" onchange="renameAcct(${a.id},this.value)"></div></td><td>${a.firm}</td><td>${a.type}</td><td>${a.size}</td><td>${outSel(a)}</td><td><select onchange="setReason(${a.id},this.value)"><option value="">Not set</option>${REASONS.map(r=>`<option ${a.reason===r?'selected':''}>${r}</option>`).join('')}</select></td><td class="muted">${timeInfo(a)}</td><td>${journeyHtml(a)}</td><td class="neg">${fmt(t.s)}</td><td class="pos">${fmt(t.o)}</td><td class="${cls(t.n)}">${fmt(t.n)}</td><td>${window.rowSpark?window.rowSpark(a):''}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="openAcct(${a.id})">Open</button> <button class="x" onclick="delItem('a',${a.id})">✕</button></td></tr>`;
  }).join(''):'<tr><td class="muted">'+(accts.some(a=>a.stage==='failed')?'No blown accounts match your search.':'Nothing here yet. Accounts you mark as blown move down to this list by themselves.')+'</td></tr>';
 
  $('acctHistory').innerHTML=accts.length?acctOrder(accts).map(a=>{
@@ -1895,6 +1985,7 @@ function renderCharts(T){
 
 
 
+
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#3ddc97','#ff6b81','#ffc857','#5ec8ff','#b48cff','#ff9f68'];
@@ -2048,7 +2139,8 @@ function renderForecast(T){
 }
 
 /* ---------- what to buy next (ranked top 3 from your own results) ---------- */
-function adviceList(){
+function adviceList(){return adviceAll().slice(0,3)}
+function adviceAll(){
  const passedAll=accts.filter(a=>a.passed),efAll=accts.filter(a=>a.stage==='failed'&&!a.passed);
  const gd=passedAll.length+efAll.length;
  const p0=gd>=3?passedAll.length/gd:0.3;
@@ -2058,6 +2150,7 @@ function adviceList(){
  const out=[];
  Object.keys(FIRMS).forEach(f=>FIRMS[f].types.forEach(t=>{
   if(/Express Funded|Live Funded/.test(t))return;
+  if(f==='Vest Markets'||f==='Lucid Trading')return;
   const l=accts.filter(a=>a.firm===f&&a.type===t);
   const pass=l.filter(a=>a.passed).length,ef=l.filter(a=>a.stage==='failed'&&!a.passed).length,dec=pass+ef;
   const pays=sum(PAY.filter(p=>p.firm===f&&p.type===t).map(p=>p.amt));
@@ -2068,13 +2161,14 @@ function adviceList(){
   const bySize={};l.forEach(a=>{bySize[a.size]=(bySize[a.size]||0)+sum(PAY.filter(p=>String(p.acct)===String(a.id)).map(p=>p.amt))-sum(money.filter(m=>String(m.acct)===String(a.id)).map(m=>m.amt))});
   const sizes=Object.keys(bySize).sort((x,y)=>bySize[y]-bySize[x]);
   const size=sizes.length?sizes[0]:(FIRMS[f].sizes.includes('50K')?'50K':FIRMS[f].sizes[0]);
-  out.push({f,t,size,ev,pr,ppf,fee,n:l.length,dec,pass,conf:dec>=6?'Strong data':dec>=3?'Some data':'Little data'});
+  out.push({f,t,size,ev,pr,ppf,ppp:ppf,fee,n:l.length,dec,pass,conf:dec>=6?'Strong data':dec>=3?'Some data':'Little data'});
  }));
- return out.sort((a,b)=>b.ev-a.ev).slice(0,3);
+ const mx=window.maxxAdvice?window.maxxAdvice():null;if(mx)out.push(mx);
+ return out.sort((a,b)=>b.ev-a.ev);
 }
 function advHtml(){
  if(!accts.length)return '<p class="muted">Add a few accounts and costs and this will rank what to buy next from your own results.</p>';
- return adviceList().map((r,i)=>`<div class="adv"><div class="rank">${i+1}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.f+' '+r.t)}, ${r.size}</b><span class="${cls(r.ev)}"><b>${r.ev>=0?'+':''}${fmt(r.ev)}</b> expected per attempt</span></div><div class="muted">${r.n} tried${r.dec?', '+pct(r.pass,r.dec)+' pass rate':', no results yet'} · fee about ${fmt(r.fee)} · about ${fmt(r.ppf)} paid per passed account · <span class="pill">${r.conf}</span></div></div></div>`).join('')+'<p class="muted" style="margin-top:8px">Ranked by expected value: pass rate times payout per passed account, minus the fee, using your own results and leaning on your overall averages when a type has few tries. Treat it as a guide, since small samples are noisy.</p>';
+ return adviceList().map((r,i)=>`<div class="adv"><div class="rank">${i+1}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.f+' '+r.t)}, ${r.size}</b><span class="${cls(r.ev)}"><b>${r.ev>=0?'+':''}${fmt(r.ev)}</b> expected per attempt</span></div><div class="muted">${r.n} tried${r.dec?', '+pct(r.pass,r.dec)+' pass rate':', no results yet'} · fee about ${fmt(r.fee)} · about ${fmt(r.ppf)} paid per passed account · <span class="pill">${r.conf}</span></div>${r.note?'<div class="muted" style="margin-top:3px;font-size:11px">'+esc(r.note)+'</div>':''}</div></div>`).join('')+'<p class="muted" style="margin-top:8px">Ranked by expected value: pass rate times payout per passed account, minus the fee, using your own results and leaning on your overall averages when a type has few tries. Treat it as a guide, since small samples are noisy.</p>';
 }
 function renderAdvice(){const h=advHtml();['advList','advList2'].forEach(id=>{if($(id))$(id).innerHTML=h})}
 
@@ -2137,12 +2231,12 @@ function applySettings(){
  const r=document.documentElement;
  r.setAttribute('data-theme',themeNow());
  r.style.setProperty('--accent',S.accent);
- r.style.setProperty('--accent2',S.accent==='#3ddc97'?'#5ec8ff':hueShift(S.accent,45));
+ r.style.setProperty('--accent2',S.accent2||(S.accent==='#3ddc97'?'#5ec8ff':hueShift(S.accent,45)));
  document.querySelectorAll('[data-sec]').forEach(el=>{el.style.display=(S.hide&&S.hide[el.dataset.sec])?'none':''});
 }
 function saveSettings(){try{localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}if(typeof cloudDirty==='function')cloudDirty();applySettings();render();buildSettings()}
 function setTheme(t){S.theme=t;saveSettings()}
-function setAccent(c){S.accent=c;saveSettings()}
+function setAccent(c){S.accent=c;delete S.accent2;saveSettings()}
 function toggleSec(k,on){S.hide=S.hide||{};S.hide[k]=!on;saveSettings()}
 function buildSettings(){
  $('thDark').classList.toggle('sel',S.theme!=='light'&&S.theme!=='auto');$('thLight').classList.toggle('sel',S.theme==='light');$('thAuto').classList.toggle('sel',S.theme==='auto');
@@ -2171,8 +2265,6 @@ function printReport(){
  $('rep').innerHTML=`<div class="rp"><div class="rp-head"><div><h1>Prop Desk report</h1><p>Soumik Kundu · ${new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div></div><div class="rp-tiles">${tiles}</div><h2>By firm</h2><table><tr><th>Firm</th><th>Accts</th><th>Passed</th><th>Pass rate</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${firmRows}</table><h2>Active accounts</h2><table><tr><th>Name</th><th>Type</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${accRows}</table><h2>Month by month</h2><table><tr><th>Month</th><th>Spent</th><th>Payouts</th><th>Withdrawn</th><th>True net</th></tr>${monRows}</table><p class="rp-foot">True net profit = payouts received minus account costs minus personal withdrawals.</p></div>`;
  setTimeout(()=>window.print(),80);
 }
-
-
 
 
 
@@ -2699,7 +2791,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeSh
 
 
 
-
   
 /* ===== PART 7: effects. Day mood, banner quotes, animated logo, parallax background, waterfall chart, coin rain, pass celebration, auto theme ===== */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2843,6 +2934,7 @@ function initFx(){
  },60000);
  setTimeout(()=>document.body.classList.remove('loading'),900);
 }
+
 
 
 
@@ -3385,9 +3477,6 @@ window.bdrop=bdrop;
 
 
 
-
-
-
   
 /* ===== PART 9: v10 extras. Styled dropdowns, smart defaults, firm sorting, row flash, add tick, card tilt, drag rows between outcomes ===== */
 (function(){
@@ -3646,8 +3735,6 @@ window.initV10b=function(){
 
 
 
-
-
   
 /* ===== PART 11: v12 drawdown engine, two-way slider, danger meter, dials, clocks, treemap, count-up, logos, money flow, install ===== */
 (function(){
@@ -3663,13 +3750,14 @@ const RULES={
  static:{n:'Static: the floor never moves',cap:null}
 };
 const FIRMRULE={'Topstep':'eod0','Alpha Futures':'eod0','Lucid Trading':'eod100','Tradeify':'eod100','MyFundedFutures':'eod100'};
-const ruleKey=a=>(a.ddRule&&RULES[a.ddRule])?a.ddRule:(FIRMRULE[a.firm]||'static');
+const isMaxx=a=>a.firm==='Lucid Trading'&&a.type==='LucidMaxx';
+const ruleKey=(a,stage)=>(a.ddRule&&RULES[a.ddRule])?a.ddRule:((isMaxx(a)&&stage&&stage!=='eval')?'static':(FIRMRULE[a.firm]||'static'));
 const ruleEst=a=>!a.ddRule&&!FIRMRULE[a.firm];
-const entriesFor=(a,stage)=>pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase===stage);
+const entriesFor=(a,stage)=>pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase===stage&&(stage!=='eval'||!a.s2||(x.date||'')>=a.s2));
 
 /* each day's total counts as that day's close. The floor only rises on a new closing high, never falls, and stops at the lock point. */
 function ddCalc(a,stage,xAmt,xDate){
- const dd=Math.abs(a.dd||0),key=ruleKey(a),cap=RULES[key].cap;
+ const dd=Math.abs(a.dd||0),key=ruleKey(a,stage),cap=RULES[key].cap;
  const byD={};
  entriesFor(a,stage).forEach(x=>{const d=x.date||'0000';byD[d]=(byD[d]||0)+x.amt});
  if(xAmt){const d=xDate||todayS;byD[d]=(byD[d]||0)+xAmt}
@@ -3697,6 +3785,10 @@ window.ddCalc=ddCalc;window.ddAll=ddAll;window.ddRules=RULES;
 
 function setDdRule(id,v){const a=acctById(id);if(!a)return;a.ddRule=v;saveAll()}
 window.setDdRule=setDdRule;
+window.isMaxx=isMaxx;
+const PRE={'25K':1000,'50K':2000,'100K':3000,'150K':4500},STEP1={'25K':1250,'50K':3000,'100K':6000,'150K':9000};
+window.maxxStep2=function(id){const a=acctById(id);if(!a)return;const t=entriesFor(a,'eval').some(x=>x.date===todayS);const d=new Date(todayS+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(t?1:0));a.s2=d.toISOString().slice(0,10);a.target=PRE[a.size]||a.target;a.cons=0;a.history.push({date:todayS,text:'Passed Step 1, Pre-live starts '+a.s2});saveAll()};
+window.maxxStep1=function(id){const a=acctById(id);if(!a)return;delete a.s2;a.target=STEP1[a.size]||a.target;a.cons=40;a.history.push({date:todayS,text:'Moved back to Step 1'});saveAll()};
 
 /* ---------- floor chart: your closes against the drawdown floor ---------- */
 function ddChart(I){
@@ -3740,12 +3832,14 @@ window.accCard=function(a,stage){
  }
  const ruleOpts=`<option value="" ${!a.ddRule?'selected':''}>Auto (${RULES[FIRMRULE[a.firm]||'static'].n.split(',')[0]})</option>`+Object.keys(RULES).map(r=>`<option value="${r}" ${a.ddRule===r?'selected':''}>${RULES[r].n}</option>`).join('');
  const limRow=`<div class="lim"><label>Drawdown $<input type="number" value="${dd}" onchange="setLim(${a.id},'dd',this.value)"></label>${isEv?`<label>Target $<input type="number" value="${a.target||0}" onchange="setLim(${a.id},'target',this.value)"></label><label>Consistency<select onchange="setCons(${a.id},this.value)">${CONS.map(c=>`<option value="${c}" ${(a.cons||0)===c?'selected':''}>${c?c+'%':'None'}</option>`).join('')}</select></label>`:''}<label style="flex-basis:100%">Drawdown rule<select onchange="setDdRule(${a.id},this.value)">${ruleOpts}</select></label></div>`;
- const note=`Rule: ${RULES[I.key].n}. ${I.key==='static'?'':'The floor only goes up when a day closes at a new high, and never comes back down. Each day\'s total counts as that day\'s close. '}${I.est?'This firm\'s rule is a guess (static), please check it and pick the right rule above. ':''}${a.limEst?'The limits are an estimate, please check them with the firm.':''}`;
+ const maxxNote=isMaxx(a)?(stage==='eval'?`LucidMaxx ${a.s2?'Step 2 (Pre-live): no consistency rule, same drawdown.':'Step 1: 40% consistency rule, minimum 3 trading days.'} Next is the live account: static $100 loss limit, and the starting balance is withdrawable at 90/10. `:`LucidMaxx live: a static $100 max loss limit, and the starting balance is withdrawable at 90/10. Set Drawdown $ to 100 if you want the floor to match. `):'';
+ const note=maxxNote+`Rule: ${RULES[I.key].n}. ${I.key==='static'?'':'The floor only goes up when a day closes at a new high, and never comes back down. Each day\'s total counts as that day\'s close. '}${I.est?'This firm\'s rule is a guess (static), please check it and pick the right rule above. ':''}${a.limEst?'The limits are an estimate, please check them with the firm.':''}`;
  const stp=sliderStep(rg);
  return `<div class="pc${near?' near':''}" data-aid="${a.id}" data-stage="${stage}" data-tot="${tot}">
-  <div class="top"><div><b class="lnk" style="font-size:15px" onclick="openAcct(${a.id})">${esc(a.name)}</b><div class="muted">${fbadge(a.firm)} · ${a.type} · ${a.size} · ${timeInfo(a)}</div></div><select class="osel" onchange="setOutcome(${a.id},this.value)">${opts}</select></div>
+  <div class="top"><div><b class="lnk" style="font-size:15px" onclick="openAcct(${a.id})">${esc(a.name)}</b><div class="muted">${fbadge(a.firm)} · ${a.type} · ${a.size} · ${timeInfo(a)}${isMaxx(a)&&isEv?(a.s2?' · <span class="pill2">Step 2 · Pre-live</span>':' · <span class="pill2">Step 1</span>'):''}</div></div><select class="osel" onchange="setOutcome(${a.id},this.value)">${opts}</select></div>
   ${near?'<span class="nearb">'+(tot>=hi?'🎯 Target reached':'🔥 Close to passing: '+Math.round(tot/hi*100)+'% of target')+'</span>':''}
   ${I.breached?'<span class="atfl">⚠ At or under the drawdown floor</span>':''}
+  <div class="cbtns"><button class="ghost sm" onclick="openTCard(${a.id})">🂠 Card</button>${isMaxx(a)&&isEv?(a.s2?`<button class="ghost sm" onclick="maxxStep1(${a.id})">Back to Step 1</button>`:`<button class="ghost sm" onclick="maxxStep2(${a.id})">Passed Step 1: start Pre-live</button>`):''}</div>
   <div class="trk" data-lo="${lo}" data-rg="${rg}" data-z="${Z}"><i class="dz" style="width:${FP}%"></i><i class="f p" style="left:${Z}%;width:${tot>=0?Math.max(0,P-Z):0}%"></i><i class="f n" style="left:${tot<0?P:Z}%;width:${tot<0?Math.max(0,Z-P):0}%"></i><span class="z" style="left:${Z}%"></span><span class="fl" style="left:${FP}%" title="Drawdown floor ${fmt0(floor)}"></span><span class="cm" style="left:${P}%"></span><b class="hd" style="left:${P}%"></b><input class="rng" type="range" min="${lo}" max="${hi}" step="${stp}" value="${clamp(tot,lo,hi)}" aria-label="Slide to preview a P&L"></div>
   <div class="sl-l"><span class="neg">${fmt0(lo)} start floor</span><span>$0 start</span><span class="pos">+${fmt0(hi)} ${isEv?'target':'(slider max)'}</span></div>
   <div class="pv" id="pv${a.id}">Floor ${fmt0(floor)}${I.locked?' 🔒 locked':''}. Drag the handle or type a P&L below and they move together. Press Add P&L to save it.</div>
@@ -3753,7 +3847,7 @@ window.accCard=function(a,stage){
   <div class="spk" title="Your totals against the drawdown floor">${pe.length?ddChart(I):spark(cum,tot>=0?GREEN:RED)}</div>
   <div class="mini">${minis}</div>
   <form class="inl" onsubmit="addPnl(event,${a.id},'${stage}')"><input type="date" id="pdt${a.id}" value="${todayS}"><input type="number" step="0.01" id="pam${a.id}" placeholder="P&L, like 250 or -120" required><button class="btn" type="submit">Add P&L</button></form>
-  <details ${detAttr('pe'+a.id)}><summary>P&L entries (${pe.length})</summary>${entries}</details>
+  <details ${detAttr('pe'+a.id)}><summary>P&L entries (${pe.length})</summary>${entries}${(isEv&&a.s2)?`<p class="muted">${pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase==='eval'&&(x.date||'')<a.s2).length} earlier entries belong to Step 1 and are kept.</p>`:''}</details>
   ${payBlock}
   ${limRow}
   <div class="muted">${note}</div>
@@ -4068,8 +4162,6 @@ window.initV12=function(){
 
 
 
-
-
   
 /* ===== PART 12: AI Coach (runs only on your device, from the data you enter) ===== */
 (function(){
@@ -4125,7 +4217,8 @@ function gather(){
  const kinds={};money.forEach(m=>{kinds[m.kind]=(kinds[m.kind]||0)+m.amt});
  const act=ddAll();
  const days14=dk.filter(d=>d>d14).length;
- return {T,days,dk,firms,passed,ef,ff,pr,sp30,po30,sp60,po60,buys30,mm,mk,pace,wdMo,saruMo,spMo,last,red,green,bestGreen,gShare,wd,fails,rs,tagged,rev,lastBlown,ttp,kinds,act,days14};
+ const adv=typeof adviceAll==='function'?adviceAll():[];
+ return {adv,T,days,dk,firms,passed,ef,ff,pr,sp30,po30,sp60,po60,buys30,mm,mk,pace,wdMo,saruMo,spMo,last,red,green,bestGreen,gShare,wd,fails,rs,tagged,rev,lastBlown,ttp,kinds,act,days14};
 }
 
 /* ---------- discipline score from five parts ---------- */
@@ -4165,10 +4258,10 @@ function insights(G,SC){
   const sp=T.spent,cpp=sp/G.passed,ppp=T.out/G.passed;
   add(ppp>=cpp?'good':'warn','Cost of one pass',`Each pass has cost you about ${f0(cpp)} (all spend divided by ${G.passed} pass${G.passed>1?'es':''}), and each passed account has paid out about ${f0(ppp)} so far. ${ppp>=cpp?'Passing is paying for itself.':'Passed accounts are not paying back their cost yet, so reach payouts faster.'}`);
  }
- const ev=G.firms.filter(f=>f.ev!==null&&f.n>=3).sort((a,b)=>b.ev-a.ev);
- if(ev.length){
-  const e=ev[0];
-  add(e.ev>0?'good':'warn','Expected value of one more eval',`${e.f}: pass rate ${pc(e.pr)} × typical payout ${f0(e.ppp)} − typical cost ${f0(e.ec)} = ${e.ev>=0?'+':''}${f0(e.ev)} per account (${conf(e.n)}).${ev.length>1&&ev[ev.length-1].ev<0?` The weakest is ${ev[ev.length-1].f} at ${f0(ev[ev.length-1].ev)}.`:''}`);
+ const adv=G.adv;
+ if(adv.length){
+  const e=adv[0];
+  add(e.ev>0?'good':'warn','Best next buy by expected value',`${e.f} ${e.t} ${e.size}: pass rate ${pc(e.pr)} × typical payout ${f0(e.ppp)} − price ${f0(e.fee)} = ${e.ev>=0?'+':''}${f0(e.ev)} per attempt (${e.conf.toLowerCase()}).${e.note?' '+e.note:''}${adv.length>1?` Runner-up: ${adv[1].f} ${adv[1].t} at ${adv[1].ev>=0?'+':''}${f0(adv[1].ev)}.`:''}`);
  }
  /* fees */
  const buyT=(G.kinds.buy||0),other=T.spent-buyT;
@@ -4326,21 +4419,24 @@ function weekly(G){
 }
 function moneyMath(G){
  const T=G.T,kv=(l,v,s,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b><small>${s}</small></div>`;
- const cpp=G.passed?T.spent/G.passed:null,ev=G.firms.filter(f=>f.ev!==null&&f.n>=3).sort((a,b)=>b.ev-a.ev)[0];
+ const cpp=G.passed?T.spent/G.passed:null,ev=G.adv[0];
  const wd=G.firms.filter(f=>f.sp>0).sort((a,b)=>a.net-b.net)[0];
  const resets=G.kinds.reset||0,other=T.spent-(G.kinds.buy||0);
- return kv('True net',fmt(T.net),'After costs and withdrawals',cls(T.net))+kv('Cost per pass',cpp===null?'-':f0(cpp),'All spend ÷ passes')+kv('Pass rate',G.pr===null?'-':pc(G.pr),`${G.passed} passed, ${G.ef} blown in eval`)+kv('Next eval value',ev?(ev.ev>=0?'+':'')+f0(ev.ev):'n/a',ev?ev.f+', '+conf(ev.n):'Needs 3+ accounts at one firm',ev&&ev.ev>=0?'pos':ev?'neg':'')+kv('Fee drag',T.spent?pc(other/T.spent):'-','Resets, fees and data as a share of spend',T.spent&&other/T.spent>=0.35?'neg':'')+kv('Spend to payout',T.out?pc(T.spent/T.out):'-','Spend as a share of payouts',T.out&&T.spent/T.out>1?'neg':'pos')+kv('Resets',f0(resets),'Your most repeatable extra cost')+kv('Biggest drag',wd&&wd.net<0?wd.f:'None',wd&&wd.net<0?'Net '+f0(wd.net)+' there':'No firm is net negative','neg');
+ return kv('True net',fmt(T.net),'After costs and withdrawals',cls(T.net))+kv('Cost per pass',cpp===null?'-':f0(cpp),'All spend ÷ passes')+kv('Pass rate',G.pr===null?'-':pc(G.pr),`${G.passed} passed, ${G.ef} blown in eval`)+kv('Next buy value',ev?(ev.ev>=0?'+':'')+f0(ev.ev):'n/a',ev?ev.f+' '+ev.t+' '+ev.size+' ('+ev.conf.toLowerCase()+')':'Add accounts and costs',ev&&ev.ev>=0?'pos':ev?'neg':'')+kv('Fee drag',T.spent?pc(other/T.spent):'-','Resets, fees and data as a share of spend',T.spent&&other/T.spent>=0.35?'neg':'')+kv('Spend to payout',T.out?pc(T.spent/T.out):'-','Spend as a share of payouts',T.out&&T.spent/T.out>1?'neg':'pos')+kv('Resets',f0(resets),'Your most repeatable extra cost')+kv('Biggest drag',wd&&wd.net<0?wd.f:'None',wd&&wd.net<0?'Net '+f0(wd.net)+' there':'No firm is net negative','neg');
 }
 function firmTable(G){
  const rows=[...G.firms].sort((a,b)=>b.net-a.net),med=['🥇','🥈','🥉'];
  if(!rows.length)return '<tr><td class="muted">Nothing yet. Add accounts and costs.</td></tr>';
- return '<tr><th></th><th>Firm</th><th>Accts</th><th>Pass rate</th><th>Spent</th><th>Paid out</th><th>Net</th><th>Per pass</th><th>Next eval</th></tr>'+rows.map((o,i)=>`<tr><td>${o.net>0?med[i]||'':''}</td><td>${fbadge(o.f)}</td><td>${o.n}</td><td>${o.pr===null?'-':pc(o.pr)}</td><td class="neg">${fmt0(o.sp)}</td><td class="pos">${fmt0(o.po)}</td><td class="${cls(o.net)}"><b>${fmt0(o.net)}</b></td><td>${o.cpp===null?'-':fmt0(o.cpp)}</td><td class="${o.ev===null?'':cls(o.ev)}">${o.ev===null||o.n<3?'-':fmt0(o.ev)}</td></tr>`).join('');
+ const bf={};G.adv.forEach(e=>{if(!bf[e.f]||e.ev>bf[e.f].ev)bf[e.f]=e});
+ const mk=lastMonths(6);
+ const trend=f=>{const p=cumMonthly(PAY.filter(x=>x.firm===f),mk),m=cumMonthly(money.filter(x=>x.firm===f),mk),v=p.map((x,i)=>x-m[i]);return v.some(x=>x!==0)?'<div style="width:84px">'+spark(v,v[v.length-1]>=0?GREEN:RED,20)+'</div>':'-'};
+ return '<tr><th></th><th>Firm</th><th>Accts</th><th>Pass rate</th><th>Spent</th><th>Paid out</th><th>Net</th><th>6-mo trend</th><th>Per pass</th><th>Next buy</th></tr>'+rows.map((o,i)=>`<tr><td>${o.net>0?med[i]||'':''}</td><td>${fbadge(o.f)}</td><td>${o.n}</td><td>${o.pr===null?'-':pc(o.pr)}</td><td class="neg">${fmt0(o.sp)}</td><td class="pos">${fmt0(o.po)}</td><td class="${cls(o.net)}"><b>${fmt0(o.net)}</b></td><td>${trend(o.f)}</td><td>${o.cpp===null?'-':fmt0(o.cpp)}</td><td class="${bf[o.f]?cls(bf[o.f].ev):''}">${bf[o.f]?fmt0(bf[o.f].ev):'-'}</td></tr>`).join('');
 }
 
 /* ---------- ask the coach (answers from your data) ---------- */
 const QS=[['today','What should I do today?'],['losing','Why am I losing money?'],['drop','Which firm should I drop?'],['next','Which firm should I buy from next?'],['over','Am I overbuying?'],['be','How long until break-even?'],['risk','What is my biggest risk right now?'],['wd','Can I withdraw safely?'],['better','Am I getting better?']];
 function answer(k,G,SC,I){
- const T=G.T,wf=G.firms.filter(f=>f.sp>0).sort((a,b)=>a.net-b.net)[0],ev=G.firms.filter(f=>f.ev!==null&&f.n>=3).sort((a,b)=>b.ev-a.ev)[0];
+ const T=G.T,wf=G.firms.filter(f=>f.sp>0).sort((a,b)=>a.net-b.net)[0],ev=G.adv[0];
  if(k==='today')return focusText(G,SC)+' '+(G.red>=2?'You are on red days, so trade half size. ':'')+'Before you start: '+checklist(G).slice(0,2).join('; ')+'.';
  if(k==='losing'){
   const p=[];
@@ -4352,7 +4448,7 @@ function answer(k,G,SC,I){
   return p.length?'From your data the main drags are: '+p.join('; ')+'. Fix the first one first.':'I do not see a clear drag in your data yet. Add more entries and ask again.';
  }
  if(k==='drop')return wf&&wf.net<0&&G.firms.filter(f=>f.sp>0).length>1?`${wf.f} has cost you ${f0(-wf.net)} net across ${wf.n} account${wf.n===1?'':'s'} (${conf(wf.n)}). Without it your total would be ${f0(T.net-wf.net)}. If its rules do not fit your style, drop it; if the sample is small, give it one more careful try.`:'No firm is clearly dragging you down. Nothing to drop right now.';
- if(k==='next')return ev?`By expected value it is ${ev.f}: ${pc(ev.pr)} pass rate, ${f0(ev.ppp)} typical payout, ${f0(ev.ec)} typical cost, which is ${ev.ev>=0?'+':''}${f0(ev.ev)} per account (${conf(ev.n)}). ${ev.ev<0?'That is still negative, so wait on buying.':''}`:'I need at least 3 accounts at a firm before I rank them. Until then, the firm where you pass fastest is the safest next buy.';
+ if(k==='next')return ev?`By expected value it is ${ev.f} ${ev.t} ${ev.size}: ${pc(ev.pr)} pass rate, ${f0(ev.ppp)} typical payout, ${f0(ev.fee)} price, so ${ev.ev>=0?'+':''}${f0(ev.ev)} per attempt (${ev.conf.toLowerCase()}).${ev.note?' '+ev.note:''} ${ev.ev<0?'That is still negative, so wait on buying.':''}`:'Add some accounts and costs first, then I can rank what to buy.';
  if(k==='over')return G.buys30?`In the last 30 days you bought or reset ${G.buys30} time${G.buys30>1?'s':''}, spending ${f0(G.sp30)} while ${f0(G.po30)} came back. ${G.sp30>2*G.po30?'That is more than double what came back, so pause.':G.sp30>G.po30?'Spending is ahead of payouts, so be selective.':'Payouts are keeping up. You are fine.'}`:'No purchases in the last 30 days.';
  if(k==='be')return T.net>=0?'You are already past break-even by '+f0(T.net)+'.':(G.pace>0?`You are ${f0(-T.net)} below break-even. At about ${f0(G.pace)} a month net of costs, that is about ${Math.ceil(-T.net/G.pace)} month${Math.ceil(-T.net/G.pace)>1?'s':''}.`:`You are ${f0(-T.net)} below break-even and your last months are not positive, so I cannot give a date yet. Fewer purchases would help most.`);
  if(k==='risk'){const w=G.act.length?[...G.act].sort((a,b)=>a.I.cushion/(a.I.dd||1)-b.I.cushion/(b.I.dd||1))[0]:null;const c=I.filter(x=>x.t==='crit')[0];return (w?`${w.a.name} is closest to its floor with ${f0(Math.max(0,w.I.cushion))} left. `:'')+(c?`Also: ${c.h}. ${c.p}`:'No other red flags.')}
@@ -4418,6 +4514,536 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 })();
 
 
+
+
+
+
+
+
+
+
+
+  
+/* ===== PART 13: v13 charts (candles, funnel, race, time machine), flip cards, milestones, mood tint, themes, trends, dashboard layout ===== */
+(function(){
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const DAY=864e5,dn=s=>Math.round(new Date(s+'T00:00:00Z')/DAY),dstr=n=>new Date(n*DAY).toISOString().slice(0,10);
+const saveS=()=>{try{localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}if(typeof cloudDirty==='function')cloudDirty()};
+const kf=n=>(n<0?'-':'')+'$'+(Math.abs(n)>=1000?(Math.abs(n)/1000).toFixed(Math.abs(n)>=10000?0:1)+'k':Math.round(Math.abs(n)));
+
+/* ---------- 595: equity candles (weeks or months) ---------- */
+let candMode='week';
+function dailyEquity(){
+ const pts=equityPts();if(!pts.length)return [];
+ const m={};pts.forEach(p=>m[p.d]=p.v);
+ const a=dn(pts[0].d),b=dn(todayS),out=[];let v=0;
+ for(let d=a;d<=b;d++){const s=dstr(d);if(m[s]!==undefined)v=m[s];out.push({d:s,v})}
+ return out;
+}
+function groupKey(d){
+ if(candMode==='month')return d.slice(0,7);
+ const n=dn(d),dow=(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;return dstr(n-dow);
+}
+function paintCandles(){
+ const el=$('candBox');if(!el)return;
+ const days=dailyEquity();
+ if(days.length<2){el.innerHTML='<p class="muted">Add payouts and costs on a few different days and the candles appear.</p>';return}
+ const groups=[];let cur=null,prev=0;
+ days.forEach(x=>{const k=groupKey(x.d);if(!cur||cur.k!==k){cur={k,o:prev,h:Math.max(prev,x.v),l:Math.min(prev,x.v),c:x.v};groups.push(cur)}else{cur.h=Math.max(cur.h,x.v);cur.l=Math.min(cur.l,x.v);cur.c=x.v}prev=x.v});
+ const G=groups.slice(-30),W=660,H=230,P={l:50,r:10,t:10,b:24};
+ const mn=Math.min(...G.map(g=>g.l)),mx=Math.max(...G.map(g=>g.h)),rg=(mx-mn)||1;
+ const y=v=>P.t+(mx-v)*(H-P.t-P.b)/rg,bw=(W-P.l-P.r)/G.length,x=i=>P.l+bw*i+bw/2;
+ let s='';
+ for(let i=0;i<=3;i++){const v=mn+rg*i/3;s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="${LINE}"/><text x="${P.l-6}" y="${y(v)+4}" fill="${GREY}" font-size="10" text-anchor="end">${kf(v)}</text>`}
+ if(mn<0&&mx>0)s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="${GREY}" stroke-dasharray="4"/>`;
+ G.forEach((g,i)=>{
+  const up=g.c>=g.o,col=up?GREEN:RED,t=y(Math.max(g.o,g.c)),b=y(Math.min(g.o,g.c));
+  s+=`<g><title>${candMode==='month'?g.k:'Week of '+g.k}: open ${fmt0(g.o)}, high ${fmt0(g.h)}, low ${fmt0(g.l)}, close ${fmt0(g.c)}</title><line x1="${x(i)}" x2="${x(i)}" y1="${y(g.h)}" y2="${y(g.l)}" stroke="${col}" stroke-width="1.6"/><rect x="${x(i)-Math.min(10,bw*0.3)}" y="${t}" width="${Math.min(20,bw*0.6)}" height="${Math.max(2,b-t)}" rx="2" fill="${col}" ${up?'':'opacity=".85"'}/></g>`;
+  if(i%Math.ceil(G.length/6)===0)s+=`<text x="${x(i)}" y="${H-6}" fill="${GREY}" font-size="9.5" text-anchor="middle">${candMode==='month'?g.k.slice(2):g.k.slice(5)}</text>`;
+ });
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg><p class="muted">Each candle is a ${candMode}: the body goes from where your true net started to where it ended, and the thin line shows the highest and lowest it got. Green means it finished higher. Hover for exact numbers.</p>`;
+}
+window.setCand=function(m){candMode=m;$$('.candtab').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));paintCandles()};
+
+/* ---------- 596: funnel ---------- */
+function paintFunnel(){
+ const el=$('fnlBox');if(!el)return;
+ const n=accts.length;if(!n){el.innerHTML='<p class="muted">Add accounts and the funnel fills in.</p>';return}
+ const idOf=a=>String(a.id);
+ const passed=accts.filter(a=>a.passed),paid=passed.filter(a=>PAY.some(p=>String(p.acct)===idOf(a)));
+ const prof=accts.filter(a=>{const t=acctTot(a);return t.n>0});
+ const steps=[['Bought',n,BLUE],['Passed the eval',passed.length,GREEN],['Got a payout',paid.length,GOLD],['Paid back more than they cost',prof.length,'#b48cff']];
+ el.innerHTML='<div class="fnl">'+steps.map((s,i)=>{const w=Math.max(28,Math.round(s[1]/n*100));return (i?`<div class="dr">▼ ${steps[i-1][1]?Math.round(s[1]/steps[i-1][1]*100):0}% of the step above (${steps[i-1][1]-s[1]} dropped out)</div>`:'')+`<div class="st" style="width:${w}%;background:${s[2]}"><span>${s[0]}</span><b>${s[1]}</b></div>`}).join('')+'</div><p class="muted" style="margin-top:10px">Of every 100 accounts you buy, about '+Math.round(passed.length/n*100)+' pass, '+Math.round(paid.length/n*100)+' pay out, and '+Math.round(prof.length/n*100)+' earn back more than they cost.</p>';
+}
+
+/* ---------- 597: firm race ---------- */
+let raceIdx=-1,raceTimer=null,raceFirms=[];
+function raceMonths(){
+ const ds=[...money.map(m=>m.date),...PAY.map(p=>p.date)].filter(Boolean).map(d=>d.slice(0,7)).sort();
+ if(!ds.length)return [];
+ let [y,m]=ds[0].split('-').map(Number);const out=[],now=todayS.slice(0,7);
+ for(;;){const k=y+'-'+String(m).padStart(2,'0');out.push(k);if(k>=now)break;m++;if(m>12){m=1;y++}}
+ return out;
+}
+function raceVals(k){
+ const g={};
+ money.forEach(x=>{if((x.date||'').slice(0,7)<=k){const f=x.firm||'Other';g[f]=(g[f]||0)-x.amt}});
+ PAY.forEach(x=>{if((x.date||'').slice(0,7)<=k){const f=x.firm||'Other';g[f]=(g[f]||0)+x.amt}});
+ return g;
+}
+function raceBuild(){
+ const el=$('raceBox');if(!el)return;
+ const ms=raceMonths();
+ if(!ms.length){el.innerHTML='<p class="muted">Add costs and payouts and the race starts.</p>';return}
+ const firms=[...new Set([...money.map(x=>x.firm||'Other'),...PAY.map(x=>x.firm||'Other')])];
+ raceFirms=firms;
+ el.innerHTML=`<div class="seg"><button class="ghost" id="racePlay" onclick="raceToggle()">▶ Play</button><input type="range" class="tmrange" id="raceRng" min="0" max="${ms.length-1}" value="${ms.length-1}" style="flex:1;min-width:160px" oninput="raceGo(+this.value)"><b id="raceLbl"></b></div><div class="race" id="raceRows" style="height:${firms.length*34}px">${firms.map((f,i)=>`<div class="rw" data-f="${esc(f)}" style="transform:translateY(${i*34}px)"><div class="rl">${fbadge(f)}</div><div class="rb"><i style="width:0;background:${(FIRMC[f]&&FIRMC[f][1])||GREEN}"></i><span class="rv"></span></div></div>`).join('')}</div><p class="muted" style="margin-top:6px">Each bar is a firm's running net (payouts minus costs) up to that month. Press Play to watch the ranking change.</p>`;
+ raceGo(ms.length-1);
+}
+function raceGo(i){
+ const ms=raceMonths();if(!ms.length)return;
+ i=Math.max(0,Math.min(ms.length-1,i));raceIdx=i;
+ const vals=raceVals(ms[i]),order=[...raceFirms].sort((a,b)=>(vals[b]||0)-(vals[a]||0)),mxA=Math.max(1,...raceFirms.map(f=>Math.abs(vals[f]||0)));
+ const L=$('raceLbl');if(L)L.textContent=ms[i];const R=$('raceRng');if(R)R.value=i;
+ $$('#raceRows .rw').forEach(r=>{
+  const f=r.dataset.f,v=vals[f]||0,rank=order.indexOf(f),w=Math.abs(v)/mxA*70;
+  r.style.transform=`translateY(${rank*34}px)`;
+  const b=r.querySelector('.rb i'),t=r.querySelector('.rv');
+  b.style.width=w+'%';b.style.background=v<0?RED:((FIRMC[f]&&FIRMC[f][1])||GREEN);
+  t.style.left=`calc(${w}% + 6px)`;t.textContent=fmt0(v);t.style.color=v<0?RED:'';
+ });
+}
+window.raceGo=raceGo;
+window.raceToggle=function(){
+ const b=$('racePlay');
+ if(raceTimer){clearInterval(raceTimer);raceTimer=null;if(b)b.textContent='▶ Play';return}
+ const ms=raceMonths();if(raceIdx>=ms.length-1)raceGo(0);
+ if(b)b.textContent='⏸ Pause';
+ raceTimer=setInterval(()=>{const m=raceMonths();if(raceIdx>=m.length-1){clearInterval(raceTimer);raceTimer=null;const b2=$('racePlay');if(b2)b2.textContent='▶ Play';return}raceGo(raceIdx+1)},1000);
+};
+
+/* ---------- 631: time machine ---------- */
+let tmIdx=null,tmTimer=null;
+function tmRange(){
+ const ds=accts.map(a=>a.date).filter(Boolean).sort();
+ if(!ds.length)return null;
+ return [dn(ds[0]),dn(todayS)];
+}
+const lastAct=a=>{const id=String(a.id),ds=[a.date,a.blownDate,...pnl.filter(x=>String(x.acct)===id).map(x=>x.date),...payouts.filter(p=>String(p.acct)===id).map(p=>p.date)].filter(Boolean).sort();return ds[ds.length-1]||a.date};
+function stageAt(a,d){
+ if(!a.date||d<a.date)return null;
+ if(a.stage==='failed'){const bd=a.blownDate||lastAct(a);if(d>=bd)return 'blown'}
+ if(a.passed){const pd=a.passedDate||a.date;if(d>=pd)return 'funded'}
+ return 'eval';
+}
+function paintTM(){
+ const el=$('tmcBox');if(!el)return;
+ const r=tmRange();if(!r){el.innerHTML='<p class="muted">Add accounts with start dates and you can scrub through time.</p>';return}
+ if(tmIdx===null||tmIdx>r[1]||tmIdx<r[0])tmIdx=r[1];
+ const first=!$('tmcRng');
+ if(first)el.innerHTML=`<div class="seg"><button class="ghost" id="tmPlay" onclick="tmToggle()">▶ Play</button><input type="range" class="tmrange" id="tmcRng" min="${r[0]}" max="${r[1]}" value="${tmIdx}" style="flex:1;min-width:160px" oninput="tmGo(+this.value)"><b id="tmcLbl"></b></div><div id="tmcTot" class="kv" style="margin-bottom:10px"></div><div class="tmcol" id="tmcCols"></div>`;
+ else{const R=$('tmcRng');R.min=r[0];R.max=r[1]}
+ tmGo(tmIdx);
+}
+function tmGo(n){
+ const R=$('tmcRng');if(!R)return;tmIdx=n;R.value=n;
+ const d=dstr(n);$('tmcLbl').textContent=d;
+ const sp=sum(money.filter(m=>m.date&&m.date<=d).map(m=>m.amt)),po=sum(PAY.filter(p=>p.date&&p.date<=d).map(p=>p.amt));
+ const cols={eval:[],funded:[],blown:[]};
+ accts.forEach(a=>{const s=stageAt(a,d);if(s)cols[s].push(a)});
+ const kv=(l,v,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b></div>`;
+ $('tmcTot').innerHTML=kv('Spent so far',fmt0(sp),'neg')+kv('Paid out so far',fmt0(po),'pos')+kv('Net',fmt0(po-sp),cls(po-sp))+kv('Accounts bought',accts.filter(a=>a.date&&a.date<=d).length);
+ const chip=a=>`<span class="tmchip" title="${esc(a.name)}">${fbadge(a.firm).replace(/(<\/span>).*/,'$1')}${esc(a.name)}</span>`;
+ const col=(t,l,c)=>`<div><h4 style="color:${c}">${t} (${l.length})</h4>${l.map(chip).join('')||'<span class="muted">none</span>'}</div>`;
+ $('tmcCols').innerHTML=col('In evaluation',cols.eval,BLUE)+col('Funded or live',cols.funded,GREEN)+col('Blown',cols.blown,RED);
+}
+window.tmGo=tmGo;
+window.tmToggle=function(){
+ const b=$('tmPlay');
+ if(tmTimer){clearInterval(tmTimer);tmTimer=null;if(b)b.textContent='▶ Play';return}
+ const r=tmRange();if(!r)return;if(tmIdx>=r[1])tmGo(r[0]);
+ if(b)b.textContent='⏸ Pause';
+ const step=Math.max(1,Math.ceil((r[1]-r[0])/90));
+ tmTimer=setInterval(()=>{const rr=tmRange();if(tmIdx>=rr[1]){clearInterval(tmTimer);tmTimer=null;const b2=$('tmPlay');if(b2)b2.textContent='▶ Play';return}tmGo(Math.min(rr[1],tmIdx+step))},120);
+};
+
+/* ---------- 603: milestone confetti ---------- */
+const MILES=[500,1000,2500,5000,10000,25000,50000,100000];
+function paintMiles(){
+ try{
+  const T=totals();
+  const hi=v=>MILES.filter(m=>v>=m).pop()||0;
+  const cur={pay:hi(T.out),net:hi(T.net)};
+  if(!S.miles){S.miles=cur;saveS();return}
+  const lab={pay:'in payouts',net:'in true net profit'},hits=[];
+  ['pay','net'].forEach(k=>{if(cur[k]>(S.miles[k]||0)){hits.push('🎉 You passed '+fmt0(cur[k])+' '+lab[k]+'!');S.miles[k]=cur[k]}});
+  if(hits.length){saveS();if(typeof confetti==='function')confetti();if(typeof toast==='function')toast(hits.join('  '))}
+ }catch(e){}
+}
+
+/* ---------- 604: background mood tint ---------- */
+function paintMood(){
+ const t=$('moodTint');if(!t)return;
+ const days=pnlByDate(),dk=Object.keys(days).sort();
+ let red=0,green=0;for(let i=dk.length-1;i>=0&&days[dk[i]]<0;i--)red++;for(let i=dk.length-1;i>=0&&days[dk[i]]>0;i--)green++;
+ const L=window.ddAll?window.ddAll():[],mr=L.length?Math.min(...L.map(x=>x.I.dd>0?Math.max(0,Math.min(1,x.I.cushion/x.I.dd)):1)):1;
+ const last=dk.length?days[dk[dk.length-1]]:0;
+ const st=mr<0.25?'d':red>=2?'t':(green>=2||last>0)?'g':'';
+ ['g','t','d'].forEach(k=>t.querySelector('.'+k).classList.toggle('on',st===k));
+}
+
+/* ---------- 641: themes ---------- */
+const THEMES=[['Matrix','#3ddc97','#5ec8ff'],['Amber terminal','#ffb000','#ff7a1a'],['Ice','#5ec8ff','#b48cff'],['Sunset','#ff7a59','#ff4fa3'],['Violet','#b48cff','#5ec8ff']];
+window.setThemePack=function(i){const t=THEMES[i];S.accent=t[1];S.accent2=t[2];saveSettings()};
+function buildThemeBox(){
+ const el=$('themeBox');if(!el)return;
+ el.innerHTML=THEMES.map((t,i)=>`<button class="ghost ${S.accent===t[1]&&(S.accent2||'')===t[2]?'sel':''}" onclick="setThemePack(${i})"><i style="background:linear-gradient(135deg,${t[1]},${t[2]})"></i>${t[0]}</button>`).join('');
+}
+
+/* ---------- 642: sparkline per account row and trend arrows ---------- */
+window.rowSpark=function(a){
+ const pe=pnl.filter(x=>String(x.acct)===String(a.id)).sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+ if(pe.length<2)return '<span class="muted">-</span>';
+ const c=[0];pe.forEach(x=>c.push(c[c.length-1]+x.amt));
+ return '<div class="rsp">'+spark(c,c[c.length-1]>=0?GREEN:RED,22)+'</div>';
+};
+const TRN={kPayouts:'out',kSpent:'spent',kWith:'wd',kTrade:'trade',kNet:'net'};
+function monthTot(ym){
+ const o=sum(PAY.filter(p=>(p.date||'').slice(0,7)===ym).map(p=>p.amt)),s=sum(money.filter(m=>(m.date||'').slice(0,7)===ym).map(m=>m.amt)),w=sum(personal.filter(x=>(x.date||'').slice(0,7)===ym).map(x=>x.amt));
+ return {out:o,spent:s,wd:w,trade:o-s,net:o-s-w};
+}
+function paintTrends(){
+ const now=todayS.slice(0,7),pd=new Date(todayS+'T12:00:00Z');pd.setUTCDate(1);pd.setUTCMonth(pd.getUTCMonth()-1);
+ const prev=pd.toISOString().slice(0,7),A=monthTot(now),B=monthTot(prev);
+ Object.keys(TRN).forEach(id=>{
+  const v=$(id);if(!v)return;let t=$('tr_'+id);
+  if(!t){t=document.createElement('div');t.id='tr_'+id;t.className='trnd';v.insertAdjacentElement('afterend',t)}
+  const k=TRN[id],a=A[k],b=B[k],d=a-b,bad=(k==='spent'||k==='wd');
+  if(!a&&!b){t.textContent='';return}
+  const up=d>0.005,dn2=d<-0.005,good=bad?dn2:up;
+  t.className='trnd '+(!up&&!dn2?'flat':(good?'up':'dn'));
+  t.textContent=(up?'▲ ':dn2?'▼ ':'● ')+fmt0(a)+' this month'+(b?' ('+(d>=0?'+':'-')+fmt0(Math.abs(d))+' vs last)':'');
+ });
+}
+
+/* ---------- 643: reorder dashboard sections ---------- */
+const DEF=['clocks','kpi','counts','dials','firm','goal','equity','advisor','insights'];
+function secOrder(){const o=(S.order||[]).filter(k=>DEF.includes(k));DEF.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+function applyOrder(o){o=o||secOrder();o.forEach((k,i)=>{const e=document.querySelector('#p-dash [data-sec="'+k+'"]');if(e)e.style.order=10+i*10})}
+let drag=null;
+function initDrag(){
+ $$('#p-dash [data-sec]').forEach(e=>{if(!e.querySelector(':scope>.sgrip')){const g=document.createElement('span');g.className='sgrip';g.title='Drag to move this section';g.textContent='⋮⋮';e.appendChild(g)}});
+ applyOrder();
+ document.addEventListener('pointerdown',e=>{
+  const g=e.target.closest&&e.target.closest('.sgrip');if(!g)return;
+  e.preventDefault();const el=g.closest('[data-sec]');drag={el,o:secOrder()};
+  el.classList.add('sdrag');document.body.classList.add('sdragging');
+ });
+ document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const y=e.clientY;
+  if(y<70)scrollBy(0,-18);else if(y>innerHeight-70)scrollBy(0,18);
+  const secs=drag.o.map(k=>document.querySelector('#p-dash [data-sec="'+k+'"]')).filter(x=>x&&x.offsetParent!==null&&x!==drag.el);
+  let idx=drag.o.indexOf(drag.el.dataset.sec);
+  const base=drag.o.filter(k=>k!==drag.el.dataset.sec);
+  let at=base.length;
+  for(let i=0;i<base.length;i++){const x=document.querySelector('#p-dash [data-sec="'+base[i]+'"]');if(!x||x.offsetParent===null)continue;const r=x.getBoundingClientRect();if(y<r.top+r.height/2){at=i;break}}
+  const next=base.slice();next.splice(at,0,drag.el.dataset.sec);
+  if(next.join()!==drag.o.join()){drag.o=next;applyOrder(next)}
+ });
+ const end=()=>{if(!drag)return;drag.el.classList.remove('sdrag');document.body.classList.remove('sdragging');S.order=drag.o;saveS();drag=null};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+}
+window.resetOrder=function(){delete S.order;saveS();applyOrder(DEF)};
+
+/* ---------- 605: flip trading card ---------- */
+function cardData(a){
+ const stage=a.stage,act=(stage==='eval'||stage==='funded'||stage==='live'),I=act?ddCalc(a,stage):null;
+ const t=acctTot(a),k=outKey(a),fc=FIRMC[a.firm]||['??','#3a4a44','#fff'];
+ const pe=pnl.filter(x=>String(x.acct)===String(a.id)).sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+ const c=[0];pe.forEach(x=>c.push(c[c.length-1]+x.amt));
+ return {a,I,t,k,fc,c,tot:sum(pe.map(x=>x.amt))};
+}
+function tcSpark(c,col){
+ if(c.length<2)return '';
+ const w=200,h=46,mn=Math.min(...c),mx=Math.max(...c),rg=(mx-mn)||1;
+ const d=c.map((v,i)=>(i?'L':'M')+(2+i*(w-4)/(c.length-1)).toFixed(1)+' '+(h-4-(v-mn)/rg*(h-8)).toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+}
+function tcHtml(D){
+ const a=D.a,I=D.I,bg=`linear-gradient(145deg,${D.fc[1]},#0a1210 82%)`;
+ const front=`<div class="tcface tcf" style="background:${bg}"><div class="tl2">${esc(a.firm)} · ${esc(a.type)}</div><h3>${esc(a.name)}</h3><div class="tl2">${esc(a.size)} · ${OUTCOMES[D.k]}</div><div class="sp2"></div><div class="tl2">P&L logged</div><div class="bg2" style="color:${D.tot>=0?'#9dffd0':'#ffb3bf'}">${fmt(D.tot)}</div>${tcSpark(D.c,'#fff')}<div class="rw2"><span>Paid out</span><b>${fmt(D.t.o)}</b></div><div class="rw2"><span>Spent</span><b>${fmt(D.t.s)}</b></div><div class="rw2" style="border:0"><span>Net</span><b>${fmt(D.t.n)}</b></div><div class="tl2" style="text-align:center;opacity:.6">Tap to flip</div></div>`;
+ const rule=I?RULES_TXT(a,D):'No active drawdown (account is blown).';
+ const back=`<div class="tcface tcb" style="background:linear-gradient(145deg,#0a1210,${D.fc[1]} 160%)"><div class="tl2">Rules and risk</div><h3>${esc(a.name)}</h3>${I?`<div class="rw2"><span>Drawdown</span><b>${fmt0(I.dd)}</b></div><div class="rw2"><span>Floor</span><b>${fmt0(I.floor)}${I.locked?' 🔒':''}</b></div><div class="rw2"><span>Cushion</span><b>${fmt0(Math.max(0,I.cushion))}</b></div>`:''}${a.target?`<div class="rw2"><span>Target</span><b>${fmt0(a.target)}</b></div>`:''}<div class="rw2"><span>Consistency</span><b>${a.cons?a.cons+'%':'none'}</b></div><div class="rw2" style="border:0;flex-direction:column;gap:2px;font-size:11.5px;opacity:.9"><span>${esc(rule)}</span></div><div class="sp2 tl2" style="text-align:center;opacity:.6">Tap to flip back</div></div>`;
+ return `<div class="tcw" id="tcw"><div class="tct" id="tct"><div class="tci" id="tci">${front}${back}</div></div></div><div class="tcbar"><button class="ghost" onclick="$('tci').classList.toggle('flip')">Flip</button><button class="btn" onclick="tcSave()">Save image</button><button class="ghost" onclick="tcClose()">Close</button></div>`;
+}
+function RULES_TXT(a,D){const r=window.ddRules&&window.ddRules[D.I.key];return r?r.n:''}
+let tcAcct=null;
+window.openTCard=function(id){
+ const a=acctById(id);if(!a)return;tcAcct=a;
+ let m=$('tcModal');if(!m){m=document.createElement('div');m.id='tcModal';m.className='modal';m.onclick=e=>{if(e.target===m)tcClose()};document.body.appendChild(m)}
+ m.innerHTML='<div class="mbox" style="max-width:420px;background:transparent;box-shadow:none;border:0;padding:0">'+tcHtml(cardData(a))+'</div>';
+ m.classList.add('on');
+ const w=$('tcw'),t=$('tct'),i=$('tci');
+ w.onclick=()=>i.classList.toggle('flip');
+ w.onpointermove=e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`rotateY(${(x-.5)*22}deg) rotateX(${(.5-y)*18}deg)`;w.querySelectorAll('.tcface').forEach(f=>{f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')})};
+ w.onpointerleave=()=>{t.style.transform=''};
+};
+window.tcClose=function(){const m=$('tcModal');if(m)m.classList.remove('on')};
+window.tcSave=function(){
+ if(!tcAcct)return;const D=cardData(tcAcct),W=720,H=1008,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,D.fc[1]);gr.addColorStop(.85,'#0a1210');g.fillStyle=gr;
+ g.beginPath();g.roundRect?g.roundRect(0,0,W,H,48):g.rect(0,0,W,H);g.fill();
+ g.fillStyle='#fff';g.globalAlpha=.8;g.font='700 24px DM Sans,Arial';g.fillText((D.a.firm+' · '+D.a.type).toUpperCase(),48,80);g.globalAlpha=1;
+ g.font='900 56px DM Sans,Arial';g.fillText(D.a.name,48,150);g.font='700 26px DM Sans,Arial';g.globalAlpha=.85;g.fillText(D.a.size+' · '+OUTCOMES[D.k],48,196);g.globalAlpha=1;
+ g.font='700 22px DM Sans,Arial';g.globalAlpha=.8;g.fillText('P&L LOGGED',48,520);g.globalAlpha=1;g.font='900 96px DM Sans,Arial';g.fillStyle=D.tot>=0?'#9dffd0':'#ffb3bf';g.fillText(fmt(D.tot),48,610);
+ if(D.c.length>1){const mn=Math.min(...D.c),mx=Math.max(...D.c),rg=(mx-mn)||1;g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();D.c.forEach((v,i)=>{const x=48+i*(W-96)/(D.c.length-1),y=720-(v-mn)/rg*80;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+ g.fillStyle='#fff';g.font='700 30px DM Sans,Arial';
+ [['Paid out',fmt(D.t.o)],['Spent',fmt(D.t.s)],['Net',fmt(D.t.n)]].forEach((r,i)=>{g.globalAlpha=.85;g.fillText(r[0],48,790+i*62);g.textAlign='right';g.globalAlpha=1;g.fillText(r[1],W-48,790+i*62);g.textAlign='left'});
+ g.globalAlpha=.5;g.font='600 22px DM Sans,Arial';g.fillText('Prop Desk',48,H-40);g.globalAlpha=1;
+ try{const a=document.createElement('a');a.download=D.a.name.replace(/[^\w-]+/g,'_')+'-card.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}catch(e){}
+};
+
+/* ---------- LucidMaxx: consistency default on the add form ---------- */
+function wireMaxx(){
+ const f=$('aFirm'),t=$('aType'),c=$('aCons');if(!f||!t||!c)return;
+ const fn=()=>{const m=f.value==='Lucid Trading'&&t.value==='LucidMaxx';if(m&&c.value==='0')c.value='40';else if(!m&&c.value==='40'&&f._m)c.value='0';f._m=m};
+ f.addEventListener('change',()=>setTimeout(fn,30));t.addEventListener('change',fn);
+}
+
+/* ---------- build, paint, init ---------- */
+function build13(){
+ if(!$('moodTint')){const t=document.createElement('div');t.id='moodTint';t.innerHTML='<i class="g"></i><i class="t"></i><i class="d"></i>';const bg=$('bg');(bg&&bg.parentNode?bg.parentNode:document.body).insertBefore(t,bg?bg.nextSibling:document.body.firstChild)}
+ const ch=$('p-charts');
+ if(ch&&!$('candBox')){
+  const mk=(h,id,extra)=>{const c=document.createElement('div');c.className='card';c.style.marginBottom='16px';c.innerHTML='<h2>'+h+'</h2>'+(extra||'')+'<div class="cwrap" id="'+id+'"></div>';ch.appendChild(c)};
+  mk('Equity candles','candBox','<div class="seg"><button class="ghost candtab sel" data-m="week" onclick="setCand(\'week\')">Weekly</button><button class="ghost candtab" data-m="month" onclick="setCand(\'month\')">Monthly</button></div>');
+  mk('Account funnel','fnlBox');
+  mk('Firm race','raceBox');
+  mk('Time machine','tmcBox','<p class="muted" style="margin:0 0 8px">Drag the slider, or press Play, to see where every account was on any day.</p>');
+ }
+ const st=$('secChecks');
+ if(st&&!$('themeBox')){const h=document.createElement('div');h.innerHTML='<div class="label" style="margin-top:14px">Theme packs</div><div class="thm" id="themeBox"></div><button class="ghost" style="padding:6px 12px;font-size:11px" onclick="resetOrder()">Reset dashboard section order</button><p class="muted" style="margin:4px 0 0">Tip: hover a dashboard section and drag its ⋮⋮ handle to move it.</p>';st.insertAdjacentElement('beforebegin',h)}
+}
+let lastSig='';
+window.paintV13=function(){
+ try{
+  paintTrends();paintMood();buildThemeBox();
+  const sig=[accts.length,money.length,payouts.length,pnl.length,personal.length,candMode].join('|')+JSON.stringify(accts.map(a=>[a.stage,a.passed,a.blownDate,a.passedDate]));
+  if(sig!==lastSig){lastSig=sig;paintCandles();paintFunnel();paintTM();if(!tmTimer&&!raceTimer)raceBuild()}
+  paintMiles();
+ }catch(e){console.error('v13',e)}
+};
+const _p12=window.paintV12;
+window.paintV12=function(){_p12.apply(this,arguments);window.paintV13()};
+const _i12=window.initV12;
+window.initV12=function(){
+ _i12.apply(this,arguments);
+ build13();initDrag();wireMaxx();
+ if(typeof SECS!=='undefined'&&Array.isArray(SECS)){/* sections for hiding are already listed */}
+ lastSig='';window.paintV13();
+ if(typeof applySettings==='function')applySettings();
+};
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+  
+/* ===== PART 14: v13 LucidMaxx, buy list, break-even, mistake ledger, pattern memory, daily briefing, weekly one thing ===== */
+(function(){
+const DAY=864e5,dn=s=>Math.round(new Date(s+'T00:00:00Z')/DAY),dstr=n=>new Date(n*DAY).toISOString().slice(0,10);
+const saveS=()=>{try{localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}if(typeof cloudDirty==='function')cloudDirty()};
+const f0=v=>fmt0(v);
+
+/* ---------- LucidMaxx facts and price ---------- */
+const MP_PROMO={'25K':85,'50K':155,'100K':220,'150K':375};
+const MP_NORM={'25K':110,'50K':180,'100K':270,'150K':425};
+const MP_LIVE={'25K':1000,'50K':2000,'100K':3000,'150K':4500};
+const MSZ=['25K','50K','100K','150K'];
+const mBuys=size=>money.filter(m=>m.firm==='Lucid Trading'&&m.type==='LucidMaxx'&&(m.kind==='buy'||m.kind==='reset')&&(!size||m.size===size)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+window.maxxPrice=function(size){const l=mBuys(size);return l.length?l[l.length-1].amt:(MP_PROMO[size]||0)};
+window.maxxHint=function(f,t,s){
+ if(f!=='Lucid Trading'||t!=='LucidMaxx')return '';
+ return 'LucidMaxx is invite only. Seen price for '+s+': about $'+(MP_PROMO[s]||'?')+' (promo) or $'+(MP_NORM[s]||'?')+' (normal). A reset costs the same as the eval. Enter what you actually paid.';
+};
+function p0fn(){
+ const ps=accts.filter(a=>a.passed).length,ef=accts.filter(a=>a.stage==='failed'&&!a.passed).length,gd=ps+ef;
+ return gd>=3?ps/gd:0.3;
+}
+function maxxCalc(){
+ const p0=p0fn();
+ const L=accts.filter(a=>a.firm==='Lucid Trading'&&a.type==='LucidMaxx');
+ const pass=L.filter(a=>a.passed).length,ef=L.filter(a=>a.stage==='failed'&&!a.passed).length,dec=pass+ef;
+ const pays=sum(PAY.filter(p=>p.firm==='Lucid Trading'&&p.type==='LucidMaxx').map(p=>p.amt));
+ const base=Math.min(0.6,Math.max(0.12,p0*0.85));
+ const pr=(pass+base*3)/(dec+3);
+ return MSZ.map(size=>{
+  const guar=0.9*MP_LIVE[size];
+  const ppp=(pays+guar*2)/(pass+2),fee=window.maxxPrice(size);
+  return {f:'Lucid Trading',t:'LucidMaxx',size,fee,pr,ppf:ppp,ppp,ev:pr*ppp-fee,n:L.length,dec,pass,guar,conf:dec>=6?'Strong data':dec>=3?'Some data':'Little data'};
+ });
+}
+window.maxxAdvice=function(){
+ const used=[...new Set(accts.filter(a=>a.firm==='Lucid Trading').map(a=>a.size))].filter(x=>MP_LIVE[x]);
+ const ok=used.length?used:['50K'];
+ const best=maxxCalc().filter(r=>ok.includes(r.size)).sort((a,b)=>b.ev-a.ev)[0];
+ if(!best||best.ev<=0)return null;
+ best.note='Invite only: buy it only if Lucid has invited you. Counted at about '+f0(best.guar)+' to you if it reaches live (the starting balance is withdrawable at 90/10), and the live account has a static $100 loss limit. Max 5 at once, 2 week wait after a blown live account.';
+ return best;
+};
+
+/* ---------- 593: break-even calculator ---------- */
+function beBuild(){
+ const el=$('cBE');if(!el||$('beFee'))return;
+ const adv=typeof adviceAll==='function'?adviceAll():[],e=adv[0]||{fee:150,pr:0.3,ppf:600};
+ el.innerHTML=`<div class="bcf"><label>Price per attempt $<input type="number" id="beFee" value="${Math.round(e.fee)}" oninput="beCalc()"></label><label>Typical payout per passed account $<input type="number" id="bePay" value="${Math.round(e.ppf||e.ppp||600)}" oninput="beCalc()"></label><label>Your pass rate %<input type="number" id="bePr" value="${Math.round((e.pr||0.3)*100)}" oninput="beCalc()"></label><label>Attempts you can afford<input type="number" id="beN" value="5" oninput="beCalc()"></label></div><div class="kv" id="beOut"></div>`;
+ beCalc();
+}
+window.beCalc=function(){
+ const fee=+$('beFee').value||0,pay=+$('bePay').value||0,pr=Math.max(0,Math.min(100,+$('bePr').value||0))/100,n=Math.max(1,+$('beN').value||1);
+ const be=pay?fee/pay:0,ev=pr*pay-fee,per=pr?fee/pr:0,pAny=1-Math.pow(1-pr,n),kv=(l,v,s,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b><small>${s}</small></div>`;
+ $('beOut').innerHTML=kv('Break-even pass rate',(be*100).toFixed(1)+'%','You need to pass at least this often just to get your money back.',pr>=be?'pos':'neg')
+  +kv('Profit per attempt',(ev>=0?'+':'')+f0(ev),'Pass rate times payout, minus the price.',cls(ev))
+  +kv('Cost to get one pass',pr?f0(per):'never','Price divided by pass rate, on average.')
+  +kv('Chance of at least one pass in '+n,(pAny*100).toFixed(0)+'%','Across '+n+' attempts at this pass rate.');
+};
+
+/* ---------- 619: mistake cost ledger ---------- */
+function ledger(){
+ const fails=accts.filter(a=>a.stage==='failed');
+ if(!fails.length)return '<p class="muted">No blown accounts yet, so nothing to total. Set a reason on each blown account and this fills in.</p>';
+ const g={};
+ fails.forEach(a=>{const r=(a.reason&&a.reason!=='Not set')?a.reason:'No reason set',t=acctTot(a),o=g[r]||(g[r]={n:0,s:0,o:0});o.n++;o.s+=t.s;o.o+=t.o});
+ const rows=Object.entries(g).map(([k,v])=>({k,...v,l:v.s-v.o})).sort((a,b)=>b.l-a.l),mx=Math.max(1,...rows.map(r=>Math.abs(r.l)));
+ const dates=fails.map(a=>a.blownDate).filter(Boolean);
+ const rev=money.filter(m=>(m.kind==='buy'||m.kind==='reset')&&dates.some(b=>m.date===b||m.date===dstr(dn(b)+1)));
+ return '<div class="scroll"><table><tr><th>Reason</th><th>Blown</th><th>Spent on them</th><th>They paid back</th><th>Lost</th><th></th></tr>'+rows.map(r=>`<tr><td><b>${esc(r.k)}</b></td><td>${r.n}</td><td class="neg">${fmt(r.s)}</td><td class="pos">${fmt(r.o)}</td><td class="${cls(-r.l)}"><b>${fmt(r.l)}</b></td><td style="width:26%"><div class="bar"><i style="width:${Math.max(3,Math.abs(r.l)/mx*100)}%;background:${r.l>0?RED:GREEN}"></i></div></td></tr>`).join('')+'</table></div>'
+  +`<p class="muted" style="margin-top:8px">Total lost on blown accounts: <b class="${cls(-sum(rows.map(r=>r.l)))}">${fmt(sum(rows.map(r=>r.l)))}</b>. Buying a replacement the same day or the day after a blow happened ${rev.length} time${rev.length===1?'':'s'}, costing ${fmt(sum(rev.map(m=>m.amt)))}.</p>`;
+}
+
+/* ---------- 623: pattern memory ---------- */
+function patterns(){
+ const L=[],fails=accts.filter(a=>a.stage==='failed');
+ const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ if(fails.length>=2){
+  const w={};fails.filter(a=>a.blownDate).forEach(a=>{const d=new Date(a.blownDate+'T12:00:00Z').getUTCDay();w[d]=(w[d]||0)+1});
+  const t=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];
+  if(t&&t[1]>=2)L.push(['Worst weekday',`${t[1]} of your ${fails.length} blown accounts went on a ${WD[t[0]]}.`]);
+  const life=fails.filter(a=>a.date&&a.blownDate).map(a=>dn(a.blownDate)-dn(a.date)).filter(x=>x>=0);
+  if(life.length){const av=sum(life)/life.length;L.push(['How long they last',`Blown accounts lasted ${av.toFixed(1)} days on average (shortest ${Math.min(...life)}, longest ${Math.max(...life)}).`])}
+  const bs={};fails.forEach(a=>{bs[a.size]=(bs[a.size]||0)+1});const bsz=Object.entries(bs).sort((a,b)=>b[1]-a[1])[0];
+  if(bsz&&bsz[1]>=2)L.push(['Size that blows most',`${bsz[1]} blown accounts were ${bsz[0]}.`]);
+  const rs={};fails.forEach(a=>{if(a.reason&&a.reason!=='Not set')rs[a.reason]=(rs[a.reason]||0)+1});const r0=Object.entries(rs).sort((a,b)=>b[1]-a[1])[0];
+  if(r0)L.push(['Repeat reason',`"${r0[0]}" is your most common reason (${r0[1]} time${r0[1]>1?'s':''}).`]);
+  const ff=fails.filter(a=>a.passed).length;
+  if(ff)L.push(['After passing',`${ff} account${ff>1?'s':''} blew after being funded, so protect funded accounts more than evals.`]);
+ }
+ const days=pnlByDate(),dk=Object.keys(days).sort();
+ if(dk.length>=8){
+  let aft=0,aftN=0;for(let i=1;i<dk.length;i++){if(days[dk[i-1]]<0){aftN++;if(days[dk[i]]<0)aft++}}
+  if(aftN>=4)L.push(['After a red day',`The day after a loss you lose again ${Math.round(aft/aftN*100)}% of the time (${aft} of ${aftN}).`]);
+  const big=Math.min(...dk.map(d=>days[d]));if(big<0)L.push(['Biggest red day',`${fmt(big)} on ${dk.find(d=>days[d]===big)}.`]);
+ }
+ const out=L.length?'<div>'+L.map(x=>`<div class="lrow"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')+'</div>':'<p class="muted">The coach needs a few blown accounts and trading days before it can spot your habits. It keeps learning as you enter data.</p>';
+ return out+`<div class="label" style="margin-top:12px">My own rules (saved, shown in your daily briefing)</div><textarea id="myRules" rows="3" style="width:100%" placeholder="For example: no trading after 2 losses. No new account on the day one blows." onchange="saveRules(this.value)">${esc(S.myRules||'')}</textarea>`;
+}
+window.saveRules=function(v){S.myRules=v;saveS()};
+
+/* ---------- 630: one thing this week ---------- */
+const monday=d=>{const n=dn(d),dow=(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;return dstr(n-dow)};
+const PRESET=['Stop for the day after 2 losing trades','Write a one line plan before every session','No new account on the day one blows','Respect my daily max loss, no exceptions','Request every payout the day it is allowed','Review my journal on Sunday','Trade only my best 2 hours'];
+function oneRoll(){
+ const wk=monday(todayS);
+ if(S.one&&S.one.wk!==wk){S.prevOne={text:S.one.text,kept:(S.one.days||[]).length,wk:S.one.wk};S.one=null;saveS()}
+}
+function paintOne(){
+ const el=$('cOne');if(!el)return;oneRoll();
+ const wk=monday(todayS),prev=S.prevOne;
+ if(!S.one){
+  const sug=(window._G&&window._G.rev>0)?'No new account on the day one blows':PRESET[0];
+  el.innerHTML=(prev?`<p class="muted">Last week: "${esc(prev.text)}", kept ${prev.kept} of 7 days.</p>`:'')+`<p class="muted" style="margin:0 0 8px">Pick one habit for this week. One is enough.</p><div class="askrow"><select id="oneSel">${PRESET.map(p=>`<option ${p===sug?'selected':''}>${esc(p)}</option>`).join('')}<option value="">My own...</option></select><input id="oneOwn" placeholder="Type your own" style="flex:1;min-width:160px"><button class="btn" onclick="oneStart()">Start this week</button></div>`;
+  return;
+ }
+ const days=S.one.days||[],names=['M','T','W','T','F','S','S'];
+ el.innerHTML=`<div class="onet">${esc(S.one.text)}</div><div class="week7">${names.map((n,i)=>{const d=dstr(dn(wk)+i);return `<button class="${days.includes(d)?'on':''} ${d===todayS?'today':''}" onclick="oneDay('${d}')" title="${d}">${n}</button>`}).join('')}</div><p class="muted" style="margin:0">Kept ${days.length} of 7 days. Tap a day when you kept it.${prev?' Last week: '+prev.kept+' of 7.':''} <a href="#" onclick="oneNew();return false" style="color:var(--accent)">Change it</a></p>`;
+}
+window.oneStart=function(){const own=($('oneOwn').value||'').trim(),t=own||$('oneSel').value;if(!t)return;S.one={wk:monday(todayS),text:t,days:[]};saveS();paintOne();briefPaint(true)};
+window.oneDay=function(d){const a=S.one.days=S.one.days||[],i=a.indexOf(d);i>=0?a.splice(i,1):a.push(d);saveS();paintOne();if(a.length===7&&typeof confetti==='function')confetti()};
+window.oneNew=function(){S.one=null;saveS();paintOne()};
+
+/* ---------- Lucid Maxx guide and price watch ---------- */
+function maxxGuide(){
+ const T=maxxCalc(),buys=mBuys(),last=buys[buys.length-1];
+ const h=`<p class="muted" style="margin:0 0 8px">LucidMaxx replaces the old LucidFlex, Pro, Daily and Direct evals for new buyers. It is invite only: Lucid's risk team invites traders by email, you cannot apply. Step 1 has a 40% consistency rule, Step 2 (pre-live) has none, and passing Step 2 goes straight to a live account with a static $100 loss limit and the starting balance withdrawable from day 1, split 90/10.</p>`;
+ const tb='<div class="scroll"><table><tr><th>Size</th><th>Promo price</th><th>Normal price</th><th>Your latest paid</th><th>Counted price</th><th>Pass rate used</th><th>Counted payout</th><th>Expected per attempt</th></tr>'+T.map(r=>{const lp=mBuys(r.size).slice(-1)[0];return `<tr><td><b>${r.size}</b></td><td>${f0(MP_PROMO[r.size])}</td><td>${f0(MP_NORM[r.size])}</td><td>${lp?f0(lp.amt):'-'}</td><td>${f0(r.fee)}</td><td>${(r.pr*100).toFixed(0)}%</td><td>${f0(r.ppp)}</td><td class="${cls(r.ev)}"><b>${r.ev>=0?'+':''}${f0(r.ev)}</b></td></tr>`}).join('')+'</table></div>';
+ let w='';
+ if(last){const n=MP_NORM[last.size];if(n&&last.amt>n)w=`<p class="muted" style="margin-top:8px;color:var(--gold)">Your latest ${last.size} purchase (${f0(last.amt)}) is above the normal list price (${f0(n)}). That may be an old escalating tier, so check the price at checkout before buying again.</p>`}
+ const ul='<ul class="chgl" style="margin-top:10px"><li><span>Invite required</span><b>Yes</b></li><li><span>Max LucidMaxx accounts at once</span><b>5</b></li><li><span>Reset price</span><b>Same as the eval</b></li><li><span>Escalating price after losses</span><b>Retired for evals bought after Oct 5, 2026</b></li><li><span>Wait after a blown live account or full cashout</span><b>2 weeks</b></li><li><span>Wait after a blown Pre-live account</span><b>None</b></li><li><span>Can buy a new one while holding a LucidLive account</span><b>No, but you can reset one</b></li></ul>';
+ const src='<p class="muted" style="margin-top:8px">Prices and rules differ between sources and Lucid changes them often, so your own entered price always wins here. Sources: <a href="https://spicyfutures.com/lucidmaxx-explained/" target="_blank" rel="noopener" style="color:var(--accent)">Spicy Futures</a>, <a href="https://proea.app/en/blog/lucid-trading-rules" target="_blank" rel="noopener" style="color:var(--accent)">ProEA</a>, <a href="https://bestprops.com/lucid-trading-live-account-lucidmaxx/" target="_blank" rel="noopener" style="color:var(--accent)">BestProps</a>.</p>';
+ return h+tb+w+ul+src;
+}
+
+/* ---------- 624: daily briefing ---------- */
+function briefHtml(){
+ const L=[],days=pnlByDate(),dk=Object.keys(days).sort();
+ if(dk.length){const d=dk[dk.length-1];L.push(`Last trading day (${d}): <b class="${cls(days[d])}">${fmt(days[d])}</b>.`)}
+ const dd=window.ddAll?window.ddAll().filter(x=>x.I.dd>0).sort((a,b)=>a.I.cushion/a.I.dd-b.I.cushion/b.I.dd)[0]:null;
+ if(dd)L.push(`Closest to its floor: <b>${esc(dd.a.name)}</b>, ${f0(Math.max(0,dd.I.cushion))} of room left (${Math.round(Math.max(0,dd.I.cushion)/dd.I.dd*100)}% of its drawdown).`);
+ const pend=payouts.filter(p=>!isRecd(p));
+ if(pend.length)L.push(`${pend.length} payout${pend.length>1?'s':''} not received yet, ${f0(sum(pend.map(p=>p.amt)))} waiting.`);
+ const adv=typeof adviceAll==='function'?adviceAll():[];
+ if(adv[0])L.push(`Best next buy by your numbers: <b>${esc(adv[0].f+' '+adv[0].t+' '+adv[0].size)}</b> (${adv[0].ev>=0?'+':''}${f0(adv[0].ev)} expected).`);
+ if(S.one&&S.one.wk===monday(todayS))L.push(`Your one thing this week: <b>${esc(S.one.text)}</b> (${(S.one.days||[]).length} of 7 kept).`);
+ if(S.myRules&&S.myRules.trim())L.push('Your rules: '+esc(S.myRules.trim().split('\n').join(' · ')));
+ if(!L.length)return null;
+ return '<h2>Good '+(new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening')+'. Today\'s briefing</h2><ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="ghost sm bx" onclick="briefHide()">Got it</button>';
+}
+function briefPaint(force){
+ const pd=$('p-dash');if(!pd)return;
+ let el=$('brief');
+ let seen='';try{seen=localStorage.getItem('pd_brief_day')||''}catch(e){}
+ if(!force&&!el&&seen===todayS)return;
+ const h=briefHtml();
+ if(!h){if(el)el.remove();return}
+ if(!el&&!force&&seen===todayS)return;
+ if(!el){el=document.createElement('div');el.id='brief';el.className='brief';pd.insertBefore(el,pd.firstChild)}
+ el.innerHTML=h;
+}
+window.briefHide=function(){try{localStorage.setItem('pd_brief_day',todayS)}catch(e){}const e=$('brief');if(e)e.remove()};
+window.briefShow=function(){briefPaint(true);const t=document.querySelector('.tab[data-p="dash"]');if(t)t.click();scrollTo(0,0)};
+
+/* ---------- paint extras on the coach page ---------- */
+function paintExtras(){
+ try{
+  beBuild();
+  $('cMaxx').innerHTML=maxxGuide();
+  $('cLedger').innerHTML=ledger();
+  $('cMem').innerHTML=patterns();
+  paintOne();
+ }catch(e){console.error('v13b',e)}
+}
+const _pc=window.paintCoach;
+window.paintCoach=function(force){
+ _pc.apply(this,arguments);
+ const pg=$('p-coach');if(!pg||(!pg.classList.contains('active')&&!force))return;
+ paintExtras();
+};
+let started=false;
+const _i13=window.initV12;
+window.initV12=function(){
+ _i13.apply(this,arguments);
+ if(!started){started=true;setTimeout(()=>{try{oneRoll();briefPaint(false)}catch(e){console.error(e)}},400)}
+};
+})();
 
 
 
@@ -4605,6 +5231,9 @@ if(window.initV12)window.initV12();
 </script>
 </body>
 </html>
+
+
+
 
 
 

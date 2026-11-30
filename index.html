@@ -318,9 +318,6 @@ html[data-theme=light] #bgp b{opacity:.5}
 
 
 
-
-
-
  
 /* ===== v10: aurora, rain, floor, board, ghost, undo, left panel ===== */
 @property --ac1{syntax:'<color>';inherits:true;initial-value:#3ddc97}
@@ -592,6 +589,115 @@ tr.bsrc{opacity:.35}
 .odz.over{transform:scale(1.07);background:color-mix(in srgb,var(--cc) 30%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--cc) 55%,transparent);border-style:solid}
 @media(max-width:560px){.odock{flex-wrap:wrap;justify-content:center}.odz{min-width:42%;padding:14px}}
 @media (prefers-reduced-motion:reduce){.addtick,.ddp,.odock,tr.rowflash td,.pc.rowflash{animation:none!important}}
+
+/* ===== v12: drawdown floor, two-way slider, danger meter, dials, clocks, treemap, AI Coach, logos, money flow ===== */
+.trk{overflow:visible}
+.trk .dz{position:absolute;left:0;top:0;bottom:0;display:block;border-radius:99px 0 0 99px;background:repeating-linear-gradient(135deg,rgba(255,107,129,.34) 0 5px,rgba(255,107,129,.12) 5px 10px);border-right:2px solid var(--red);transition:width .5s}
+.trk .fl{position:absolute;top:-7px;bottom:-7px;width:3px;margin-left:-1px;border-radius:2px;background:var(--red);box-shadow:0 0 10px rgba(255,107,129,.8);transition:left .5s}
+.trk .fl::after{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--red);border-radius:2px}
+.trk .cm{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);opacity:.45;border-radius:2px}
+.trk .f{transition:none}
+.trk .hd{z-index:3}
+.trk .rng{position:absolute;left:-11px;width:calc(100% + 22px);top:-10px;height:36px;margin:0;opacity:0;cursor:grab;z-index:5;-webkit-appearance:none;appearance:none;background:transparent;touch-action:pan-y}
+.trk .rng:active{cursor:grabbing}
+.trk .rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:36px}
+.trk .rng::-moz-range-thumb{width:22px;height:36px;border:0}
+.trk:focus-within .hd{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent),0 0 14px color-mix(in srgb,var(--accent) 70%,transparent)}
+.pv{font-size:11.5px;color:var(--muted);min-height:16px;line-height:1.45}
+.pv b{color:var(--text)}
+.pv .up{color:var(--green)}.pv .dn{color:var(--red)}
+.ddch{width:100%;height:64px;display:block}
+.ddlg{display:flex;gap:12px;font-size:10px;color:var(--muted);flex-wrap:wrap}
+.ddlg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.atfl{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;background:rgba(255,107,129,.16);color:var(--red);border:1px solid rgba(255,107,129,.5)}
+/* danger meter */
+.dgr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);cursor:pointer;position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s}
+.dgr .dl{font-size:10px;letter-spacing:.9px;font-weight:900;text-transform:uppercase;color:var(--muted)}
+.dgr .dt{font-size:13px;font-weight:700;flex:1;min-width:200px}
+.dgr .db{flex:1.2;min-width:140px;height:10px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line2)}
+.dgr .db i{display:block;height:100%;border-radius:99px;transition:width .8s,background .4s;background:var(--green)}
+.dgr.warn{border-color:rgba(255,200,87,.6)}.dgr.warn .db i{background:var(--gold)}
+.dgr.crit{border-color:rgba(255,107,129,.8);box-shadow:0 0 24px rgba(255,107,129,.28);animation:dpulse 1.6s infinite}
+.dgr.crit .db i{background:var(--red)}
+@keyframes dpulse{50%{box-shadow:0 0 34px rgba(255,107,129,.5)}}
+.dgr .chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.dgr .chp{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);background:var(--panel2);display:flex;gap:6px;align-items:center}
+.dgr .chp i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dgr.none{opacity:.7}
+/* dials */
+.dials{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dial{background:var(--panel2);border-radius:14px;padding:10px 8px 8px;text-align:center;cursor:pointer;transition:transform .2s}
+.dial:hover{transform:translateY(-3px)}
+.dial svg{width:100%;max-width:150px;display:block;margin:0 auto}
+.dial .dn{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dial .ds{font-size:10.5px;color:var(--muted)}
+/* clocks */
+.mclk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mclk .ck{background:var(--panel2);border-radius:14px;padding:12px 14px}
+.mclk .tz{font-size:10px;letter-spacing:1px;font-weight:900;color:var(--muted);text-transform:uppercase}
+.mclk .tm{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.mclk .dt{font-size:11px;color:var(--muted)}
+.sess{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.sess .sp{font-size:11px;font-weight:800;padding:5px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);transition:all .4s}
+.sess .sp.on{color:var(--text);border-color:var(--green);box-shadow:0 0 16px rgba(61,220,151,.45);background:rgba(61,220,151,.12)}
+.sess .cme{margin-left:auto;font-size:11px;font-weight:800}
+@media(max-width:520px){.mclk .tm{font-size:25px}}
+/* treemap */
+.tmw{position:relative;width:100%;padding-bottom:56%;border-radius:12px;overflow:hidden;background:var(--panel2)}
+.tmg{position:absolute;border:2px solid var(--bg,#05080a);border-radius:8px;overflow:hidden;box-sizing:border-box}
+.tmg>.tl{position:absolute;left:6px;top:4px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:2;white-space:nowrap}
+.tmc{position:absolute;box-sizing:border-box;border:1px solid rgba(0,0,0,.35);padding:3px 5px;font-size:10px;font-weight:700;color:#fff;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.55);line-height:1.25;transition:filter .2s}
+.tmc:hover{filter:brightness(1.25)}
+/* firm logos */
+.fb.lg{padding:0;width:22px;min-width:22px;height:22px;background:#fff;overflow:hidden;border-radius:6px}
+.fb.lg img{width:100%;height:100%;object-fit:contain;display:block}
+.lgrow{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap;font-size:12px}
+.lgrow .nm{flex:1;min-width:120px;display:flex;align-items:center;gap:6px}
+.lgrow input[type=file]{max-width:190px;font-size:11px}
+/* money flow */
+#mfx{position:fixed;inset:0;width:100%;height:100%;z-index:62;pointer-events:none}
+.nbpulse{animation:nbp .9s 2}
+@keyframes nbp{50%{transform:scale(1.35);box-shadow:0 0 14px var(--green)}}
+/* AI Coach */
+.cscore{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cscore .big2{font-size:12px;color:var(--muted)}
+.cfocus{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 16%,transparent));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13px;line-height:1.55}
+.cfocus b{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.csay{font-size:13.5px;line-height:1.7}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.ic2{background:var(--panel2);border-radius:14px;padding:12px 13px;border-left:4px solid var(--line2);font-size:12.5px;line-height:1.55}
+.ic2 h4{margin:0 0 4px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.ic2.good{border-left-color:var(--green)}.ic2.warn{border-left-color:var(--gold)}.ic2.crit{border-left-color:var(--red)}.ic2.info{border-left-color:var(--blue)}
+.tag2{font-size:9.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag2.good{background:rgba(61,220,151,.16);color:var(--green)}.tag2.warn{background:rgba(255,200,87,.16);color:var(--gold)}
+.tag2.crit{background:rgba(255,107,129,.16);color:var(--red)}.tag2.info{background:rgba(94,200,255,.16);color:var(--blue)}
+.ckl{list-style:none;padding:0;margin:0}
+.ckl li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.5;cursor:pointer}
+.ckl li i{flex:none;width:18px;height:18px;border-radius:6px;border:2px solid var(--line2);margin-top:1px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#02110a}
+.ckl li.on i{background:var(--green);border-color:var(--green)}
+.ckl li.on span{opacity:.55;text-decoration:line-through}
+.cq{font-size:16px;font-weight:700;line-height:1.5;font-style:italic;border-left:3px solid var(--accent);padding-left:12px;margin:6px 0 4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kv>div{background:var(--panel2);border-radius:12px;padding:9px 11px}
+.kv .label{font-size:9.5px;margin-bottom:2px}
+.kv b{font-size:15px}
+.kv small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;line-height:1.4}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bdg{background:var(--panel2);border-radius:14px;padding:12px 8px;text-align:center;font-size:11px;line-height:1.35;opacity:.42;filter:grayscale(1);transition:all .3s}
+.bdg .e{font-size:28px;display:block;margin-bottom:4px}
+.bdg b{display:block;font-size:12px}
+.bdg.on{opacity:1;filter:none;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.yh{overflow-x:auto}
+.yh svg{min-width:640px;width:100%;display:block}
+.chgl{list-style:none;padding:0;margin:0;font-size:12.5px}
+.chgl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.askrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.askrow select{flex:1;min-width:220px}
+.askans{background:var(--panel2);border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.65;min-height:60px}
+.cfirm td,.cfirm th{white-space:nowrap}
+.taxin{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:8px}
+.taxin input{width:80px;padding:6px}
+.pill2{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10px;font-weight:800;border:1px solid var(--line2);background:var(--panel2)}
 </style>
 </head>
 <body class="loading">
@@ -632,6 +738,7 @@ tr.bsrc{opacity:.35}
     <button class="tab" data-p="analytics"><span class="ic">🧮</span><span class="tl">Analytics</span></button>
     <button class="tab" data-p="charts"><span class="ic">🖼️</span><span class="tl">Charts</span></button>
     <button class="tab" data-p="mkt"><span class="ic">🕒</span><span class="tl">Market</span></button>
+    <button class="tab" data-p="coach"><span class="ic">🧠</span><span class="tl">AI Coach</span><span class="nbadge nz warn" id="nbCoach"></span></button>
   </div>
   <div class="spacer"></div>
   <button class="cchip" id="cloudBtn" data-st="off" onclick="openCloud()"><span class="cdot"></span><span class="cl-t">Cloud sync: set up</span></button>
@@ -647,11 +754,6 @@ tr.bsrc{opacity:.35}
 </div></nav>
 <main class="main">
 <div class="ticker"><div class="tk" id="tk"></div><div class="orbw" id="orbw"><i class="orb mini" id="orb2"></i><b id="orbT2">NQ…</b></div></div>
-
-
-
-
-
 
 
 
@@ -1002,6 +1104,31 @@ tr.bsrc{opacity:.35}
   <div class="card" style="margin-bottom:16px"><h2>Upcoming CME holidays and early closes</h2><div class="scroll"><table id="mktHol"></table></div>
     <p class="muted" style="margin-top:10px">Times are for the equity index futures (ES, NQ) and gold (GC). Highlighted rows are within 7 days. CME confirms each holiday schedule about 2 weeks ahead, so check cmegroup.com before a holiday.</p></div>
 </div>
+
+<!-- AI COACH -->
+<div class="page" id="p-coach">
+  <div class="ptitle"><h1>AI Coach</h1><p>A coach that lives inside this page. It reads everything you enter, learns your own habits, and writes plain advice with real dollar numbers. Nothing leaves your device.</p></div>
+  <div class="row2">
+    <div class="card"><h2>Discipline score</h2><div class="cscore"><div id="cRing"></div><div class="csay" id="cSay" style="flex:1;min-width:220px"></div></div><div class="cfocus" id="cFocus"></div></div>
+    <div class="card"><h2>Before you trade</h2><div class="cq" id="cQuote"></div><div class="muted" id="cQmeta" style="margin-bottom:6px"></div><ul class="ckl" id="cChk"></ul></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>What the coach noticed</h2><div class="igrid" id="cIns"></div></div>
+  <div class="row2">
+    <div class="card"><h2>Firm scoreboard</h2><div class="scroll"><table class="cfirm" id="cFirm"></table></div></div>
+    <div class="card"><h2>Money math</h2><div class="kv" id="cMath"></div></div>
+  </div>
+  <div class="row2">
+    <div class="card"><h2>Your patterns</h2><div id="cPat"></div></div>
+    <div class="card"><h2>Weekly review</h2><div id="cWeek"></div></div>
+  </div>
+  <div class="row2">
+    <div class="card"><h2>Planning: withdrawals, tax, runway</h2><div id="cPlan"></div></div>
+    <div class="card"><h2>What changed since your last visit</h2><ul class="chgl" id="cChg"></ul></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>Ask the coach</h2><div class="askrow"><select id="askSel" onchange="coachAsk()"></select><button class="btn" onclick="coachAsk()">Answer</button></div><div class="askans" id="askAns">Pick a question. The answer is worked out from your own entries.</div></div>
+  <div class="card" style="margin-bottom:16px"><h2>Your year, day by day</h2><div class="yh" id="cYear"></div><p class="muted">Green is a profit day, red is a loss day. Brighter means bigger. Hover a square for the day.</p></div>
+  <div class="card" style="margin-bottom:16px"><h2>Achievements <span class="muted" id="badgeN" style="font-weight:600"></span></h2><div class="badges" id="cBadges"></div></div>
+</div>
 </main>
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeSettings()"><div class="card mbox">
@@ -1015,6 +1142,11 @@ tr.bsrc{opacity:.35}
   <div id="secChecks"></div>
   <div class="label" style="margin-top:14px">Visual effects</div>
   <div id="fxChecks"></div>
+  <div class="label" style="margin-top:14px">Firm logos (shown on the firm badges)</div>
+  <div id="logoBox"></div>
+  <div class="label" style="margin-top:14px">Install as an app</div>
+  <p class="muted" style="margin:4px 0 8px">Chrome and Edge: press the button below, or use the install icon in the address bar. Safari on Mac: File, then Add to Dock. iPhone: Share, then Add to Home Screen.</p>
+  <button class="ghost" id="instBtn" style="display:none" onclick="installApp()">Install Prop Desk</button>
   <button class="btn" onclick="closeSettings()" style="margin-top:14px;width:100%">Done</button>
 </div></div>
 <div class="modal" id="acctModal" onclick="if(event.target===this)closeAcct()"><div class="card mbox big" id="acctBody"></div></div>
@@ -1041,6 +1173,10 @@ tr.bsrc{opacity:.35}
 </div></div>
 <div id="rep"></div>
 <canvas id="cfx"></canvas>
+
+
+
+
 
 
 
@@ -1364,7 +1500,6 @@ tick();setInterval(tick,1000);
 
 
 
-
   /* ===== SHARED HELPERS ===== */
 const GREEN='#3ddc97',RED='#ff6b81',GOLD='#ffc857',BLUE='#5ec8ff',VIOLET='#b48cff';
 let WHITE='#f2f5f3',GREY='#8d9a94',LINE='#1c2924';
@@ -1443,6 +1578,7 @@ function render(){
  renderGoal();renderForecast(T);renderAdvice();
  renderInsights();renderSparks();renderMarket();renderWaterfall(T);decorateFirms();
  if(typeof paintSide==='function')paintSide();
+ if(window.paintV12)window.paintV12();
 }
 
 function renderDashboard(T){
@@ -1759,8 +1895,6 @@ function renderCharts(T){
 
 
 
-
-
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#3ddc97','#ff6b81','#ffc857','#5ec8ff','#b48cff','#ff9f68'];
@@ -2049,14 +2183,12 @@ function printReport(){
 
 
 
-
-
   
 /* ===== PART 6: live GC/NQ/ES ticker, market clocks (Eastern and Central), plain English insights, firm badges, sparklines, account pages, share card ===== */
 
 /* ---------- firm badges (initials in the firm's color; works in every table) ---------- */
 const FIRMC={'Lucid Trading':['LT','#7c5cff','#fff'],'Topstep':['TS','#2f80ed','#fff'],'Tradeify':['TF','#ff7a45','#fff'],'Alpha Futures':['AF','#f2c94c','#1b1b1b'],'MyFundedFutures':['MF','#27ae60','#fff'],'MyFundedPerps':['MP','#eb5aa0','#fff'],'Vest Markets':['VM','#17b6cf','#04262b'],'FTMO Futures':['FT','#e0463d','#fff']};
-function fbadge(f){const c=FIRMC[f];if(!c)return esc(f);return `<span class="fb" style="--c:${c[1]};--t:${c[2]}">${c[0]}</span>${esc(f)}`}
+function fbadge(f){const c=FIRMC[f];if(!c)return esc(f);const lg=S.logos&&S.logos[f];return `<span class="fb${lg?' lg':''}" style="--c:${c[1]};--t:${c[2]}">${lg?'<img alt="" src="'+lg+'">':c[0]}</span>${esc(f)}`}
 function decorateFirms(){
  const names=Object.keys(FIRMC).sort((a,b)=>b.length-a.length);
  document.querySelectorAll('main td').forEach(td=>{
@@ -2568,7 +2700,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeSh
 
 
 
-
   
 /* ===== PART 7: effects. Day mood, banner quotes, animated logo, parallax background, waterfall chart, coin rain, pass celebration, auto theme ===== */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2712,10 +2843,6 @@ function initFx(){
  },60000);
  setTimeout(()=>document.body.classList.remove('loading'),900);
 }
-
-
-
-
 
 
 
@@ -3261,7 +3388,6 @@ window.bdrop=bdrop;
 
 
 
-
   
 /* ===== PART 9: v10 extras. Styled dropdowns, smart defaults, firm sorting, row flash, add tick, card tilt, drag rows between outcomes ===== */
 (function(){
@@ -3521,6 +3647,788 @@ window.initV10b=function(){
 
 
 
+
+  
+/* ===== PART 11: v12 drawdown engine, two-way slider, danger meter, dials, clocks, treemap, count-up, logos, money flow, install ===== */
+(function(){
+const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const gotoTab=p=>{const t=document.querySelector('.tab[data-p="'+p+'"]');if(t)t.click()};
+const pageOf=stage=>stage==='eval'?'evals':stage==='live'?'live':'funded';
+
+/* ---------- drawdown rules (checked against each firm's help pages; every account can override) ---------- */
+const RULES={
+ eod0:{n:'Trailing at end of day, locks at the starting balance',cap:0},
+ eod100:{n:'Trailing at end of day, locks at the starting balance + $100',cap:100},
+ eodfree:{n:'Trailing at end of day, never locks',cap:Infinity},
+ static:{n:'Static: the floor never moves',cap:null}
+};
+const FIRMRULE={'Topstep':'eod0','Alpha Futures':'eod0','Lucid Trading':'eod100','Tradeify':'eod100','MyFundedFutures':'eod100'};
+const ruleKey=a=>(a.ddRule&&RULES[a.ddRule])?a.ddRule:(FIRMRULE[a.firm]||'static');
+const ruleEst=a=>!a.ddRule&&!FIRMRULE[a.firm];
+const entriesFor=(a,stage)=>pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase===stage);
+
+/* each day's total counts as that day's close. The floor only rises on a new closing high, never falls, and stops at the lock point. */
+function ddCalc(a,stage,xAmt,xDate){
+ const dd=Math.abs(a.dd||0),key=ruleKey(a),cap=RULES[key].cap;
+ const byD={};
+ entriesFor(a,stage).forEach(x=>{const d=x.date||'0000';byD[d]=(byD[d]||0)+x.amt});
+ if(xAmt){const d=xDate||todayS;byD[d]=(byD[d]||0)+xAmt}
+ const days=Object.keys(byD).sort();
+ let cum=0,high=0,floor=-dd,locked=false;const pts=[{d:'start',v:0,f:floor}];
+ days.forEach(d=>{
+  cum+=byD[d];
+  if(cap!==null){
+   if(cum>high)high=cum;
+   const nf=Math.min(high-dd,cap);
+   if(nf>floor)floor=nf;
+   if(cap!==Infinity&&floor>=cap)locked=true;
+  }
+  pts.push({d,v:cum,f:floor});
+ });
+ return {dd,floor,tot:cum,cushion:cum-floor,locked,high,key,pts,est:ruleEst(a),breached:days.length>0&&cum<=floor};
+}
+function ddAll(){
+ return accts.filter(a=>a.stage==='eval'||a.stage==='funded'||a.stage==='live').map(a=>({a,stage:a.stage,I:ddCalc(a,a.stage)}));
+}
+const ratioOf=I=>I.dd>0?clamp(I.cushion/I.dd,0,1):1;
+const tone=r=>r<0.25?'crit':r<0.5?'warn':'ok';
+const toneCol=r=>r<0.25?RED:r<0.5?GOLD:GREEN;
+window.ddCalc=ddCalc;window.ddAll=ddAll;window.ddRules=RULES;
+
+function setDdRule(id,v){const a=acctById(id);if(!a)return;a.ddRule=v;saveAll()}
+window.setDdRule=setDdRule;
+
+/* ---------- floor chart: your closes against the drawdown floor ---------- */
+function ddChart(I){
+ const pts=I.pts;if(pts.length<2)return '';
+ const W=300,H=64,n=pts.length;
+ const vs=pts.map(p=>p.v).concat(pts.map(p=>p.f)),mn=Math.min(...vs),mx=Math.max(...vs,0),rg=(mx-mn)||1;
+ const x=i=>4+i*(W-8)/Math.max(1,n-1),y=v=>H-4-(v-mn)/rg*(H-8);
+ const stair=pts.map((p,i)=>(i?'L'+x(i).toFixed(1)+' '+y(pts[i-1].f).toFixed(1)+' L':'M')+x(i).toFixed(1)+' '+y(p.f).toFixed(1)).join(' ');
+ const eq=pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p.v).toFixed(1)).join(' ');
+ const area=eq+' L'+x(n-1).toFixed(1)+' '+y(0).toFixed(1)+' L'+x(0).toFixed(1)+' '+y(0).toFixed(1)+' Z';
+ return `<svg class="ddch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="4" x2="${W-4}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="${GREY}" stroke-dasharray="3 4" opacity=".6"/><path d="${area}" fill="${GREEN}" opacity=".10"/><path d="${stair}" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="5 3"/><path d="${eq}" fill="none" stroke="${GREEN}" stroke-width="2.2" stroke-linejoin="round"/></svg><div class="ddlg"><span><i style="background:${GREEN}"></i>Your total at each close</span><span><i style="background:${RED}"></i>Drawdown floor (moves up with profit)</span></div>`;
+}
+
+/* ---------- the Evals, Funded and Live card, with a two-way slider ---------- */
+const sliderStep=rg=>rg>40000?50:rg>8000?10:rg>2000?5:1;
+window.accCard=function(a,stage){
+ const isEv=stage==='eval';
+ const pe=entriesFor(a,stage).sort((x,y)=>(y.date||'').localeCompare(x.date||'')||y.id-x.id);
+ const I=ddCalc(a,stage);
+ const tot=I.tot,dd=I.dd,hi=Math.max(isEv?(a.target||0):FUND_MAX,1),lo=-dd,rg=(hi-lo)||1,floor=I.floor;
+ const Z=dd/rg*100,P=clamp((tot-lo)/rg*100,0,100),FP=clamp((floor-lo)/rg*100,0,100);
+ const k=outKey(a);
+ const opts=Object.keys(OUTCOMES).map(o=>`<option value="${o}" ${k===o?'selected':''}>${OUTCOMES[o]}</option>`).join('');
+ const cushion=Math.max(0,I.cushion);
+ const near=isEv&&hi>0&&tot/hi>=0.7;
+ const cum=[0];[...pe].reverse().forEach(x=>cum.push(cum[cum.length-1]+x.amt));
+ const apays=payouts.filter(p=>String(p.acct)===String(a.id));
+ const got=sum(apays.filter(isRecd).map(p=>p.amt)),pend=sum(apays.filter(p=>!isRecd(p)).map(p=>p.amt));
+ const mini=(l,v,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b></div>`;
+ const fl=isEv?'Floor at balance '+fmt0(SZ(a.size)+floor):'Floor '+fmt0(floor);
+ const floorMini=mini('Drawdown floor',(isEv?fmt0(SZ(a.size)+floor):fmt0(floor))+(I.locked?' 🔒':''),I.locked?'gold':'');
+ const cushMini=mini('Cushion to floor',fmt(cushion),cushion<dd*0.35?'neg':'');
+ const minis=isEv
+  ?mini('Balance',fmt(SZ(a.size)+tot))+mini('P&L',fmt(tot),cls(tot))+mini('To target',fmt(Math.max(0,hi-tot)),'gold')+floorMini+cushMini
+  :mini('P&L since '+(stage==='live'?'live':'funded'),fmt(tot),cls(tot))+floorMini+cushMini+mini('Payouts received',fmt(got),'pos')+mini('Payouts pending',fmt(pend),'gold');
+ const entries=pe.map(x=>`<div class="rowp"><span>${x.date||'-'}</span><b class="${cls(x.amt)}">${fmt(x.amt)}</b><span></span><button class="x" onclick="delItem('n',${x.id})">✕</button></div>`).join('')||'<p class="muted">No entries yet.</p>';
+ let payBlock='';
+ if(!isEv){
+  const rows=apays.sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(p=>`<div class="rowp"><span>${p.date||'-'}</span><b class="${isRecd(p)?'pos':'gold'}">${fmt(p.amt)}</b><select onchange="setPayStatus(${p.id},this.value)">${Object.keys(PAYST).map(s=>`<option value="${s}" ${(p.status||'received')===s?'selected':''}>${PAYST[s]}</option>`).join('')}</select><button class="x" onclick="delItem('p',${p.id})">✕</button></div>`).join('')||'<p class="muted">No payouts yet.</p>';
+  payBlock=`<details ${detAttr('pp'+a.id)}><summary>Payouts (${apays.length})</summary>${rows}<form class="inl" onsubmit="logCardPayout(event,${a.id})"><input type="number" step="0.01" id="pyam${a.id}" placeholder="Payout amount" required><select id="pyst${a.id}">${Object.keys(PAYST).map(s=>`<option value="${s}">${PAYST[s]}</option>`).join('')}</select><input type="date" id="pydt${a.id}" value="${todayS}"><button class="btn" type="submit">Log payout</button></form></details>`;
+ }
+ const ruleOpts=`<option value="" ${!a.ddRule?'selected':''}>Auto (${RULES[FIRMRULE[a.firm]||'static'].n.split(',')[0]})</option>`+Object.keys(RULES).map(r=>`<option value="${r}" ${a.ddRule===r?'selected':''}>${RULES[r].n}</option>`).join('');
+ const limRow=`<div class="lim"><label>Drawdown $<input type="number" value="${dd}" onchange="setLim(${a.id},'dd',this.value)"></label>${isEv?`<label>Target $<input type="number" value="${a.target||0}" onchange="setLim(${a.id},'target',this.value)"></label><label>Consistency<select onchange="setCons(${a.id},this.value)">${CONS.map(c=>`<option value="${c}" ${(a.cons||0)===c?'selected':''}>${c?c+'%':'None'}</option>`).join('')}</select></label>`:''}<label style="flex-basis:100%">Drawdown rule<select onchange="setDdRule(${a.id},this.value)">${ruleOpts}</select></label></div>`;
+ const note=`Rule: ${RULES[I.key].n}. ${I.key==='static'?'':'The floor only goes up when a day closes at a new high, and never comes back down. Each day\'s total counts as that day\'s close. '}${I.est?'This firm\'s rule is a guess (static), please check it and pick the right rule above. ':''}${a.limEst?'The limits are an estimate, please check them with the firm.':''}`;
+ const stp=sliderStep(rg);
+ return `<div class="pc${near?' near':''}" data-aid="${a.id}" data-stage="${stage}" data-tot="${tot}">
+  <div class="top"><div><b class="lnk" style="font-size:15px" onclick="openAcct(${a.id})">${esc(a.name)}</b><div class="muted">${fbadge(a.firm)} · ${a.type} · ${a.size} · ${timeInfo(a)}</div></div><select class="osel" onchange="setOutcome(${a.id},this.value)">${opts}</select></div>
+  ${near?'<span class="nearb">'+(tot>=hi?'🎯 Target reached':'🔥 Close to passing: '+Math.round(tot/hi*100)+'% of target')+'</span>':''}
+  ${I.breached?'<span class="atfl">⚠ At or under the drawdown floor</span>':''}
+  <div class="trk" data-lo="${lo}" data-rg="${rg}" data-z="${Z}"><i class="dz" style="width:${FP}%"></i><i class="f p" style="left:${Z}%;width:${tot>=0?Math.max(0,P-Z):0}%"></i><i class="f n" style="left:${tot<0?P:Z}%;width:${tot<0?Math.max(0,Z-P):0}%"></i><span class="z" style="left:${Z}%"></span><span class="fl" style="left:${FP}%" title="Drawdown floor ${fmt0(floor)}"></span><span class="cm" style="left:${P}%"></span><b class="hd" style="left:${P}%"></b><input class="rng" type="range" min="${lo}" max="${hi}" step="${stp}" value="${clamp(tot,lo,hi)}" aria-label="Slide to preview a P&L"></div>
+  <div class="sl-l"><span class="neg">${fmt0(lo)} start floor</span><span>$0 start</span><span class="pos">+${fmt0(hi)} ${isEv?'target':'(slider max)'}</span></div>
+  <div class="pv" id="pv${a.id}">Floor ${fmt0(floor)}${I.locked?' 🔒 locked':''}. Drag the handle or type a P&L below and they move together. Press Add P&L to save it.</div>
+  ${tot>hi?'<div class="muted">Past the slider end. The handle stays at the right edge.</div>':''}
+  <div class="spk" title="Your totals against the drawdown floor">${pe.length?ddChart(I):spark(cum,tot>=0?GREEN:RED)}</div>
+  <div class="mini">${minis}</div>
+  <form class="inl" onsubmit="addPnl(event,${a.id},'${stage}')"><input type="date" id="pdt${a.id}" value="${todayS}"><input type="number" step="0.01" id="pam${a.id}" placeholder="P&L, like 250 or -120" required><button class="btn" type="submit">Add P&L</button></form>
+  <details ${detAttr('pe'+a.id)}><summary>P&L entries (${pe.length})</summary>${entries}</details>
+  ${payBlock}
+  ${limRow}
+  <div class="muted">${note}</div>
+ </div>`;
+};
+
+/* two-way sync: slider and the number box below it move each other, and the floor preview updates live */
+function paintCard(card,v){
+ const a=acctById(card.dataset.aid);if(!a)return;
+ const trk=card.querySelector('.trk');if(!trk)return;
+ const lo=+trk.dataset.lo,rg=+trk.dataset.rg,Z=+trk.dataset.z,tot=+card.dataset.tot,stage=card.dataset.stage;
+ const vc=clamp(v,lo,lo+rg),P=(vc-lo)/rg*100;
+ const hd=trk.querySelector('.hd');hd.style.transition='none';hd.style.left=P+'%';
+ const fp=trk.querySelector('.f.p'),fn=trk.querySelector('.f.n');
+ fp.style.left=Z+'%';fp.style.width=(vc>=0?Math.max(0,P-Z):0)+'%';
+ fn.style.left=(vc<0?P:Z)+'%';fn.style.width=(vc<0?Math.max(0,Z-P):0)+'%';
+ const dEl=$('pdt'+a.id),x=v-tot;
+ const I0=ddCalc(a,stage),I1=ddCalc(a,stage,x,dEl&&dEl.value||todayS);
+ const up=I1.floor-I0.floor;
+ const pv=$('pv'+a.id);
+ if(pv){
+  if(Math.abs(x)<0.005){pv.innerHTML='Floor '+fmt0(I0.floor)+(I0.locked?' 🔒 locked':'')+'. Drag the handle or type a P&L below and they move together. Press Add P&L to save it.'}
+  else pv.innerHTML=`Preview: total <b class="${cls(v)}">${fmt(v)}</b> (${x>=0?'+':''}${fmt(x)} today) · floor <b>${fmt0(I1.floor)}</b>${up>0.5?` <span class="up">▲ rises ${fmt0(up)}</span>`:' (stays)'}${I1.locked?' 🔒':''} · cushion <b>${fmt0(I1.cushion)}</b>${I1.cushion<=0?' <span class="dn">That would blow the account.</span>':''}`;
+ }
+ const fl=trk.querySelector('.fl'),dz=trk.querySelector('.dz');
+ const FP=clamp((I1.floor-lo)/rg*100,0,100);
+ fl.style.left=FP+'%';dz.style.width=FP+'%';
+}
+document.addEventListener('input',e=>{
+ const t=e.target;if(!t||!t.closest)return;
+ const card=t.closest('.pc[data-aid]');if(!card)return;
+ const tot=+card.dataset.tot,aid=card.dataset.aid;
+ if(t.classList.contains('rng')){
+  const v=+t.value,f=$('pam'+aid);
+  if(f)f.value=Math.abs(v-tot)<0.005?'':String(Math.round((v-tot)*100)/100);
+  paintCard(card,v);
+ }else if(t.id==='pam'+aid){
+  const x=parseFloat(t.value),v=isNaN(x)?tot:tot+x,r=card.querySelector('.rng');
+  if(r)r.value=clamp(v,+r.min,+r.max);
+  paintCard(card,v);
+ }else if(t.id==='pdt'+aid){
+  const f=$('pam'+aid),x=parseFloat(f&&f.value);paintCard(card,isNaN(x)?tot:tot+x);
+ }
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(t&&t.classList&&t.classList.contains('rng')){const h=t.closest('.trk').querySelector('.hd');h.style.transition=''}
+});
+
+/* ---------- danger meter (561) ---------- */
+function paintDanger(){
+ const el=$('dgr');if(!el)return;
+ const L=ddAll();
+ if(!L.length){el.className='dgr none';el.innerHTML='<span class="dl">Drawdown watch</span><span class="dt">No active accounts to watch yet. Add one on the Accounts tab.</span>';el.onclick=null;return}
+ L.sort((x,y)=>ratioOf(x.I)-ratioOf(y.I));
+ const w=L[0],r=ratioOf(w.I),tn=tone(r);
+ const cnt=L.filter(x=>ratioOf(x.I)<0.5).length;
+ const rose=w.I.floor>-w.I.dd+0.5;
+ el.className='dgr'+(tn==='ok'?'':' '+tn);
+ const nm=esc(w.a.name);
+ el.innerHTML=`<span class="dl">Drawdown watch</span><span class="dt">${tn==='crit'?'⚠ ':''}Closest to the floor: <b>${nm}</b> · ${fmt0(Math.max(0,w.I.cushion))} cushion (${Math.round(r*100)}% of its drawdown left) · floor ${fmt0(w.stage==='eval'?SZ(w.a.size)+w.I.floor:w.I.floor)}${rose?' ▲':''}${w.I.locked?' 🔒':''}${cnt>1?` · ${cnt} accounts under 50%`:''}</span><span class="db"><i style="width:${Math.round(r*100)}%"></i></span><span class="chips">${L.slice(0,14).map(x=>`<span class="chp" data-go="${pageOf(x.stage)}"><i style="background:${toneCol(ratioOf(x.I))}"></i>${esc(x.a.name)} ${fmt0(Math.max(0,x.I.cushion))}</span>`).join('')}</span>`;
+ el.onclick=ev=>{const c=ev.target.closest('.chp');gotoTab(c?c.dataset.go:pageOf(w.stage))};
+}
+
+/* ---------- drawdown dials (525) ---------- */
+function arcP(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],s=p(a0),e=p(a1);return `M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 ${(a1-a0)>Math.PI?1:0} 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}
+function dialSvg(I){
+ const r=ratioOf(I),a1=Math.PI+r*Math.PI,col=toneCol(r),cx=60,cy=62;
+ const nx=cx+40*Math.cos(a1),ny=cy+40*Math.sin(a1);
+ return `<svg viewBox="0 0 120 76"><path d="${arcP(cx,cy,46,Math.PI,2*Math.PI)}" fill="none" style="stroke:var(--line2)" stroke-width="11" stroke-linecap="round"/>${r>0.01?`<path d="${arcP(cx,cy,46,Math.PI,a1)}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${col})"/>`:''}<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" style="stroke:var(--text)" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4.5" style="fill:var(--text)"/><text x="${cx}" y="${cy-16}" text-anchor="middle" font-size="15" font-weight="900" style="fill:var(--text)">${Math.round(r*100)}%</text></svg>`;
+}
+function paintDials(){
+ const el=$('dials');if(!el)return;
+ const L=ddAll();
+ el.innerHTML=L.length?L.map(x=>`<div class="dial" data-go="${pageOf(x.stage)}" title="Cushion above the drawdown floor">${dialSvg(x.I)}<div class="dn">${esc(x.a.name)}</div><div class="ds">${fmt0(Math.max(0,x.I.cushion))} left${x.I.locked?' 🔒':''}</div></div>`).join(''):'<p class="muted">No active accounts yet. Dials appear for every eval, funded and live account.</p>';
+ el.onclick=ev=>{const d=ev.target.closest('.dial');if(d)gotoTab(d.dataset.go)};
+}
+
+/* ---------- Central and Eastern clocks with market sessions (536) ---------- */
+const ETZ='America/New_York',CTZ='America/Chicago';
+const tf={};
+function parts(tz,ms){const f=tf[tz]||(tf[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}));const o={};f.formatToParts(new Date(ms)).forEach(p=>o[p.type]=p.value);return o}
+const clock12=(o)=>{let h=+o.hour,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+o.minute+':'+o.second+' '+ap};
+function sessOn(tz,ms,oh,om,ch,cm){const o=parts(tz,ms);if(o.weekday==='Sat'||o.weekday==='Sun')return false;const m=+o.hour*60+ +o.minute;return m>=oh*60+om&&m<ch*60+cm}
+function cmeOpen(ms){
+ const o=parts(ETZ,ms),m=+o.hour*60+ +o.minute,d=o.weekday;
+ if(d==='Sat')return false;
+ if(d==='Fri'&&m>=1020)return false;
+ if(d==='Sun'&&m<1080)return false;
+ if(d!=='Fri'&&d!=='Sun'&&m>=1020&&m<1080)return false;
+ return true;
+}
+function paintClocks(){
+ const el=$('clkBox');if(!el)return;
+ const ms=Date.now(),e=parts(ETZ,ms),c=parts(CTZ,ms);
+ const set=(id,v)=>{const x=$(id);if(x&&x.textContent!==v)x.textContent=v};
+ set('clkE',clock12(e));set('clkC',clock12(c));
+ const ds=o=>o.weekday+', '+o.month+' '+o.day+', '+o.year;
+ set('clkED',ds(e));set('clkCD',ds(c));
+ const S3=[['clsA',sessOn('Asia/Tokyo',ms,9,0,15,30)],['clsL',sessOn('Europe/London',ms,8,0,16,30)],['clsN',sessOn(ETZ,ms,9,30,16,0)]];
+ S3.forEach(s=>{const x=$(s[0]);if(x)x.classList.toggle('on',s[1])});
+ const op=cmeOpen(ms),cm=$('clsC');
+ if(cm){cm.textContent=op?'● CME futures open':'○ CME futures closed';cm.style.color=op?'var(--green)':'var(--red)'}
+}
+
+/* ---------- treemap of where the money goes (529) ---------- */
+function squarify(items,x,y,w,h){
+ const out=[];let rest=items.filter(i=>i.v>0).sort((a,b)=>b.v-a.v);
+ const total=sum(rest.map(i=>i.v));if(!total||w<=0||h<=0)return out;
+ const sc=w*h/total;rest.forEach(i=>i.a=i.v*sc);
+ const worst=(row,len)=>{const s=sum(row.map(r=>r.a)),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(len*len*mx/(s*s),s*s/(len*len*mn))};
+ while(rest.length&&w>0.01&&h>0.01){
+  const len=Math.min(w,h);let row=[rest[0]],i=1;
+  while(i<rest.length&&worst(row.concat(rest[i]),len)<=worst(row,len)){row.push(rest[i]);i++}
+  const s=sum(row.map(r=>r.a));
+  if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const rh=r.a/cw;out.push({it:r,x,y:cy,w:cw,h:rh});cy+=rh});x+=cw;w-=cw}
+  else{const rh=s/w;let cx=x;row.forEach(r=>{const rw=r.a/rh;out.push({it:r,x:cx,y,w:rw,h:rh});cx+=rw});y+=rh;h-=rh}
+  rest=rest.slice(row.length);
+ }
+ return out;
+}
+let tmMode='spent';
+function tmData(){
+ if(tmMode==='spent'){const g={};money.forEach(m=>{const f=m.firm||'Other',k=KINDS[m.kind]||m.kind||'Other';(g[f]=g[f]||{})[k]=(g[f][k]||0)+m.amt});return g}
+ if(tmMode==='pay'){const g={};PAY.forEach(p=>{const f=p.firm||'Other',k=(p.type||'Payout')+' '+(p.size||'');(g[f]=g[f]||{})[k]=(g[f][k]||0)+p.amt});return g}
+ const g={};personal.forEach(x=>{const k=CATS[x.cat]||x.cat||'Other';(g['Withdrawals']=g['Withdrawals']||{})[k]=(g['Withdrawals'][k]||0)+x.amt});return g;
+}
+const TMPAL=['#3ddc97','#5ec8ff','#b48cff','#ffc857','#ff9f68','#ff6b81','#2ee6d6','#eb5aa0'];
+function paintTreemap(){
+ const el=$('tmBox');if(!el)return;
+ const data=tmData(),HH=56;
+ const groups=Object.keys(data).map((f,i)=>({f,v:sum(Object.values(data[f])),kids:data[f],col:(FIRMC[f]&&FIRMC[f][1])||TMPAL[i%TMPAL.length]}));
+ const tot=sum(groups.map(g=>g.v));
+ if(!tot){el.innerHTML='<p class="muted">Nothing here yet. Add entries on the Money Spent, Payouts or Withdrawals tabs and the map fills in.</p>';return}
+ const boxes=squarify(groups,0,0,100,HH);
+ const pc=(v,d)=>(v/d*100).toFixed(2)+'%';
+ let h='<div class="tmw">';
+ boxes.forEach(b=>{
+  const g=b.it,pad=1.4,ix=b.x+pad,iy=b.y+pad+(b.h>9?4.2:0),iw=b.w-pad*2,ih=b.h-pad*2-(b.h>9?4.2:0);
+  h+=`<div class="tmg" style="left:${pc(b.x,100)};top:${pc(b.y,HH)};width:${pc(b.w,100)};height:${pc(b.h,HH)};background:${g.col}33"><div class="tl">${b.w>9&&b.h>7?esc(g.f)+' '+fmt0(g.v)+' · '+Math.round(g.v/tot*100)+'%':''}</div></div>`;
+  const kids=squarify(Object.keys(g.kids).map(k=>({k,v:g.kids[k]})),ix,iy,Math.max(iw,0),Math.max(ih,0));
+  kids.forEach((c,j)=>{h+=`<div class="tmc" title="${esc(g.f)} · ${esc(c.it.k)}: ${fmt(c.it.v)}" style="left:${pc(c.x,100)};top:${pc(c.y,HH)};width:${pc(c.w,100)};height:${pc(c.h,HH)};background:${g.col};opacity:${(0.95-j*0.11).toFixed(2)}">${c.w>8&&c.h>6?esc(c.it.k)+'<br>'+fmt0(c.it.v):''}</div>`});
+ });
+ h+='</div><p class="muted" style="margin-top:8px">Big boxes are where most of the money goes. Hover a box for its exact amount. Total '+fmt(tot)+'.</p>';
+ el.innerHTML=h;
+}
+window.setTm=function(m){tmMode=m;$$('.tmtab').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));paintTreemap()};
+
+/* ---------- numbers count up (533) ---------- */
+const CU={ids:['heroNet','kPayouts','kSpent','kWith','kTrade','kNet','gGot'],cur:{},busy:false,raf:{}};
+const parseM=t=>{const m=/^(-?)\$([\d,]*\.?\d+)$/.exec((t||'').trim());return m?(m[1]?-1:1)*parseFloat(m[2].replace(/,/g,'')):null};
+function cuAnimate(el){
+ if(CU.busy)return;
+ const tgt=parseM(el.textContent);if(tgt===null)return;
+ const id=el.id,from=CU.cur[id]===undefined?0:CU.cur[id];
+ if(Math.abs(from-tgt)<0.005){CU.cur[id]=tgt;return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){CU.cur[id]=tgt;return}
+ cancelAnimationFrame(CU.raf[id]);
+ const t0=performance.now(),dur=750;
+ const step=now=>{
+  const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3),v=from+(tgt-from)*e;
+  CU.busy=true;el.textContent=fmt(p>=1?tgt:v);CU.busy=false;CU.cur[id]=p>=1?tgt:v;
+  if(p<1)CU.raf[id]=requestAnimationFrame(step);
+ };
+ CU.raf[id]=requestAnimationFrame(step);
+}
+function initCountUp(){
+ const mo=new MutationObserver(ms=>{ms.forEach(m=>{const el=m.target.nodeType===3?m.target.parentNode:m.target;if(el&&el.id&&CU.ids.includes(el.id))cuAnimate(el)})});
+ CU.ids.forEach(id=>{const el=$(id);if(el)mo.observe(el,{childList:true,characterData:true,subtree:true})});
+}
+
+/* ---------- firm logos (540) ---------- */
+function logoFile(firm,file){
+ if(!file)return;
+ const fr=new FileReader();
+ fr.onload=()=>{const im=new Image();im.onload=()=>{
+  const c=document.createElement('canvas');c.width=c.height=72;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,72,72);
+  const s=Math.min(64/im.width,64/im.height),w=im.width*s,h=im.height*s;g.drawImage(im,(72-w)/2,(72-h)/2,w,h);
+  S.logos=S.logos||{};S.logos[firm]=c.toDataURL('image/png');saveSettings();
+ };im.src=fr.result};
+ fr.readAsDataURL(file);
+}
+function logoClear(firm){if(S.logos){delete S.logos[firm];saveSettings()}}
+window.logoFile=logoFile;window.logoClear=logoClear;
+function buildLogoBox(){
+ const el=$('logoBox');if(!el)return;
+ el.innerHTML=Object.keys(FIRMS).map(f=>`<div class="lgrow"><span class="nm">${fbadge(f)}</span><input type="file" accept="image/*" onchange="logoFile('${f.replace(/'/g,"\\'")}',this.files[0])">${(S.logos&&S.logos[f])?`<button class="ghost" style="padding:5px 10px;font-size:11px" onclick="logoClear('${f.replace(/'/g,"\\'")}')">Remove</button>`:''}</div>`).join('');
+}
+window.buildLogoBox=buildLogoBox;
+
+/* ---------- money flow lines when you add a payout, cost or withdrawal (571) ---------- */
+let mfx,mctx,mAnim=null,lastPt={x:innerWidth/2,y:innerHeight*0.6};
+document.addEventListener('pointerdown',e=>{lastPt={x:e.clientX,y:e.clientY}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.getBoundingClientRect){const r=t.getBoundingClientRect();lastPt={x:r.left+r.width/2,y:r.top+r.height/2}}},true);
+const center=el=>{if(!el)return null;const r=el.getBoundingClientRect();return (r.width&&r.height)?{x:r.left+r.width/2,y:r.top+r.height/2}:null};
+function flow(kind,amt){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!mfx){mfx=document.createElement('canvas');mfx.id='mfx';document.body.appendChild(mfx);mctx=mfx.getContext('2d')}
+ const dpr=Math.min(2,devicePixelRatio||1);mfx.width=innerWidth*dpr;mfx.height=innerHeight*dpr;mctx.setTransform(dpr,0,0,dpr,0,0);
+ const wallet=center($('orb'))||center(document.querySelector('.pfc'))||{x:60,y:60};
+ const tabId=kind==='pay'?'payouts':kind==='wd'?'personal':'money';
+ const tab=center(document.querySelector('.tab[data-p="'+tabId+'"]'))||wallet;
+ const src=lastPt;
+ let A,B,col;
+ if(kind==='pay'){A=src;B=wallet;col=[61,220,151]}
+ else if(kind==='spent'){A=wallet;B=src;col=[255,107,129]}
+ else{A=wallet;B=tab;col=[255,200,87]}
+ const mx=(A.x+B.x)/2,my=(A.y+B.y)/2-Math.min(140,Math.abs(A.x-B.x)*0.25+50);
+ const N=22,t0=performance.now(),dur=1500;
+ const bz=t=>{const u=1-t;return {x:u*u*A.x+2*u*t*mx+t*t*B.x,y:u*u*A.y+2*u*t*my+t*t*B.y}};
+ cancelAnimationFrame(mAnim);
+ const fr=now=>{
+  const p=(now-t0)/dur;mctx.clearRect(0,0,innerWidth,innerHeight);
+  if(p>=1.25){mctx.clearRect(0,0,innerWidth,innerHeight);return}
+  const fade=p>1?Math.max(0,1-(p-1)*4):1;
+  mctx.lineCap='round';
+  for(let s=0;s<3;s++){
+   mctx.beginPath();for(let i=0;i<=40;i++){const q=bz(i/40*Math.min(1,p*1.2));i?mctx.lineTo(q.x,q.y):mctx.moveTo(q.x,q.y)}
+   mctx.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},${(s===0?.5:.12)*fade})`;mctx.lineWidth=s===0?2:7-s*2;mctx.stroke();
+  }
+  for(let i=0;i<N;i++){
+   const pp=((p*1.1-i*0.028)%1.0+1)%1.0;if(p*1.1-i*0.028<0)continue;
+   const q=bz(Math.min(1,pp)),r=3+((i*7)%3);
+   const g=mctx.createRadialGradient(q.x,q.y,0,q.x,q.y,r*3);g.addColorStop(0,`rgba(255,255,255,${.95*fade})`);g.addColorStop(.35,`rgba(${col[0]},${col[1]},${col[2]},${.8*fade})`);g.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);
+   mctx.fillStyle=g;mctx.beginPath();mctx.arc(q.x,q.y,r*3,0,7);mctx.fill();
+  }
+  if(p>0.85){const g=mctx.createRadialGradient(B.x,B.y,0,B.x,B.y,40*Math.min(1,(p-.85)*4));g.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${.55*fade})`);g.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);mctx.fillStyle=g;mctx.beginPath();mctx.arc(B.x,B.y,40,0,7);mctx.fill()}
+  mAnim=requestAnimationFrame(fr);
+ };
+ mAnim=requestAnimationFrame(fr);
+ const tb=document.querySelector('.tab[data-p="'+tabId+'"] .ic');if(tb){tb.classList.remove('nbpulse');void tb.offsetWidth;tb.classList.add('nbpulse')}
+}
+window.moneyFlow=flow;
+const _sa=window.saveAll;
+const ids=a=>new Set(a.map(x=>x.id));
+let K={p:ids(payouts),m:ids(money),w:ids(personal)};
+window.saveAll=function(){
+ const r=_sa.apply(this,arguments);
+ try{
+  const np=payouts.filter(x=>!K.p.has(x.id)),nm=money.filter(x=>!K.m.has(x.id)),nw=personal.filter(x=>!K.w.has(x.id));
+  K={p:ids(payouts),m:ids(money),w:ids(personal)};
+  if(np.length)flow('pay',np[0].amt);else if(nm.length)flow('spent',nm[0].amt);else if(nw.length)flow('wd',nw[0].amt);
+ }catch(e){}
+ return r;
+};
+
+/* ---------- install as an app (Mac, Windows, iPhone) ---------- */
+let deferred=null;
+function iconUrl(sz){
+ const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),s=sz/192;
+ g.fillStyle='#05080a';g.beginPath();g.roundRect?g.roundRect(0,0,sz,sz,sz*.22):g.rect(0,0,sz,sz);g.fill();
+ const gr=g.createRadialGradient(sz/2,sz*.45,0,sz/2,sz/2,sz*.6);gr.addColorStop(0,'rgba(61,220,151,.35)');gr.addColorStop(1,'rgba(61,220,151,0)');g.fillStyle=gr;g.fillRect(0,0,sz,sz);
+ const cs=[[48,96,40,'#3ddc97'],[96,70,60,'#ff6b81'],[144,60,64,'#3ddc97']];
+ cs.forEach(c2=>{const x=c2[0]*s,top=(c2[1])*s,h=c2[2]*s*1.1;g.strokeStyle=c2[3];g.fillStyle=c2[3];g.lineWidth=5*s;g.beginPath();g.moveTo(x,top-14*s);g.lineTo(x,top+h+14*s);g.stroke();g.fillRect(x-13*s,top,26*s,h)});
+ return c.toDataURL('image/png');
+}
+function initInstall(){
+ try{
+  const i192=iconUrl(192),i512=iconUrl(512);
+  const m={name:'Prop Desk',short_name:'Prop Desk',start_url:location.href.split('#')[0],scope:location.href.split('#')[0].replace(/[^/]*$/,''),display:'standalone',background_color:'#05080a',theme_color:'#05080a',icons:[{src:i192,sizes:'192x192',type:'image/png'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  const ap=document.createElement('link');ap.rel='apple-touch-icon';ap.href=i192;document.head.appendChild(ap);
+ }catch(e){}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=$('instBtn');if(b)b.style.display=''});
+ addEventListener('appinstalled',()=>{deferred=null;const b=$('instBtn');if(b)b.style.display='none'});
+}
+window.installApp=function(){if(deferred){deferred.prompt();deferred=null}};
+
+/* ---------- build the extra dashboard widgets once ---------- */
+function build(){
+ const main=document.querySelector('main.main'),tk=main&&main.querySelector('.ticker');
+ if(tk&&!$('dgr')){const d=document.createElement('div');d.id='dgr';d.className='dgr none';tk.insertAdjacentElement('afterend',d)}
+ const hero=document.querySelector('#p-dash .hero');
+ if(hero&&!$('clkBox')){
+  const c=document.createElement('div');c.className='card';c.id='clkBox';c.setAttribute('data-sec','clocks');c.style.marginBottom='16px';
+  c.innerHTML='<h2>Market clocks: Eastern and Central</h2><div class="mclk"><div class="ck"><div class="tz">Eastern (New York)</div><div class="tm" id="clkE">--</div><div class="dt" id="clkED"></div></div><div class="ck"><div class="tz">Central (Chicago)</div><div class="tm" id="clkC">--</div><div class="dt" id="clkCD"></div></div></div><div class="sess"><span class="sp" id="clsA">Asia · Tokyo</span><span class="sp" id="clsL">London</span><span class="sp" id="clsN">New York</span><span class="cme" id="clsC"></span></div>';
+  hero.insertAdjacentElement('afterend',c);
+ }
+ const counts=document.querySelector('#p-dash [data-sec="counts"]');
+ if(counts&&!$('dials')){
+  const c=document.createElement('div');c.className='card';c.setAttribute('data-sec','dials');c.style.marginBottom='16px';
+  c.innerHTML='<h2>Drawdown dials</h2><p class="muted" style="margin:0 0 10px">How much cushion each active account has above its drawdown floor. Click a dial to open that account.</p><div class="dials" id="dials"></div>';
+  counts.insertAdjacentElement('afterend',c);
+ }
+ const ch=$('p-charts');
+ if(ch&&!$('tmBox')){
+  const c=document.createElement('div');c.className='card';c.style.marginBottom='16px';
+  c.innerHTML='<h2>Where the money goes</h2><div class="swrow"><button class="ghost tmtab sel" data-m="spent" onclick="setTm(\'spent\')">Spent, by firm</button><button class="ghost tmtab" data-m="pay" onclick="setTm(\'pay\')">Payouts, by firm</button><button class="ghost tmtab" data-m="wd" onclick="setTm(\'wd\')">Withdrawals</button></div><div id="tmBox"></div>';
+  ch.appendChild(c);
+ }
+}
+
+window.paintV12=function(){
+ try{paintDanger();paintDials();paintTreemap();buildLogoBox();paintClocks()}catch(e){console.error('v12',e)}
+ if(typeof window.paintCoach==='function'){try{window.paintCoach()}catch(e){console.error('coach',e)}}
+};
+window.initV12=function(){
+ build();initInstall();initCountUp();
+ if(typeof SECS!=='undefined'&&!SECS.some(s=>s[0]==='clocks')){SECS.push(['clocks','Market clocks (Eastern and Central)'],['dials','Drawdown dials'])}
+ setInterval(()=>{if(!document.hidden)paintClocks()},1000);
+ addEventListener('resize',()=>{if(mfx){mfx.width=innerWidth;mfx.height=innerHeight}});
+ window.paintV12();
+ if(typeof applySettings==='function')applySettings();
+};
+})();
+
+
+
+
+
+
+
+
+
+
+
+  
+/* ===== PART 12: AI Coach (runs only on your device, from the data you enter) ===== */
+(function(){
+const DAY=864e5,$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const dn=s=>Math.round(new Date(s+'T00:00:00Z')/DAY);
+const addD=(s,n)=>new Date((dn(s)+n)*DAY).toISOString().slice(0,10);
+const seed=()=>{let h=7;for(const c of todayS)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const pick=(arr,k)=>arr[(seed()+(k||0))%arr.length];
+const f0=n=>fmt0(n),pc=n=>Math.round(n*100)+'%';
+const conf=n=>n>=8?'solid sample':n>=4?'small sample':'very few accounts, so treat this as a hint';
+const inWin=(d,a,b)=>d&&d>=a&&d<=b;
+
+/* ---------- everything the coach knows, worked out from your entries ---------- */
+function gather(){
+ const T=totals(),days=pnlByDate(),dk=Object.keys(days).sort();
+ const byF={};const F=f=>byF[f]||(byF[f]={f,n:0,pass:0,ef:0,ff:0,sp:0,po:0,buys:0});
+ accts.forEach(a=>{const o=F(a.firm);o.n++;if(a.passed)o.pass++;if(a.stage==='failed'&&!a.passed)o.ef++;if(a.stage==='failed'&&a.passed)o.ff++});
+ money.forEach(m=>{const o=F(m.firm||'Other');o.sp+=m.amt;if(m.kind==='buy')o.buys++});
+ PAY.forEach(p=>{F(p.firm||'Other').po+=p.amt});
+ const firms=Object.values(byF).map(o=>{o.net=o.po-o.sp;o.pr=(o.pass+o.ef)?o.pass/(o.pass+o.ef):null;o.cpp=o.pass?o.sp/o.pass:null;o.ppp=o.pass?o.po/o.pass:null;o.ec=o.n?o.sp/o.n:0;o.ev=(o.pr!==null&&o.ppp!==null)?o.pr*o.ppp-o.ec:null;return o}).filter(o=>o.n||o.sp||o.po);
+ const passed=accts.filter(a=>a.passed).length,ef=accts.filter(a=>a.stage==='failed'&&!a.passed).length,ff=accts.filter(a=>a.stage==='failed'&&a.passed).length;
+ const pr=(passed+ef)?passed/(passed+ef):null;
+ const d30=addD(todayS,-30),d60=addD(todayS,-60),d14=addD(todayS,-14);
+ const sp30=sum(money.filter(m=>m.date>d30).map(m=>m.amt)),po30=sum(PAY.filter(p=>p.date>d30).map(p=>p.amt));
+ const sp60=sum(money.filter(m=>m.date>d60).map(m=>m.amt)),po60=sum(PAY.filter(p=>p.date>d60).map(p=>p.amt));
+ const buys30=money.filter(m=>m.date>d30&&(m.kind==='buy'||m.kind==='reset')).length;
+ /* money by month for pace and runway */
+ const mm={};const add=(d,k,v)=>{const m=(d||'').slice(0,7);if(!m)return;mm[m]=mm[m]||{s:0,o:0,w:0};mm[m][k]+=v};
+ money.forEach(m=>add(m.date,'s',m.amt));PAY.forEach(p=>add(p.date,'o',p.amt));personal.forEach(x=>add(x.date,'w',x.amt));
+ const mk=Object.keys(mm).sort(),rec=mk.slice(-3);
+ const pace=rec.length?sum(rec.map(k=>mm[k].o-mm[k].s))/rec.length:0;
+ const wdMo=rec.length?sum(rec.map(k=>mm[k].w))/rec.length:0;
+ const saru=personal.filter(x=>x.cat==='saru'),saruMo=(function(){const m={};saru.forEach(x=>{const k=(x.date||'').slice(0,7);if(k)m[k]=(m[k]||0)+x.amt});const ks=Object.keys(m).sort().slice(-3);return ks.length?sum(ks.map(k=>m[k]))/ks.length:0})();
+ const spMo=rec.length?sum(rec.map(k=>mm[k].s))/rec.length:0;
+ /* trading day streaks */
+ const last=dk.length?dk[dk.length-1]:null;
+ let red=0;for(let i=dk.length-1;i>=0&&days[dk[i]]<0;i--)red++;
+ let green=0;for(let i=dk.length-1;i>=0&&days[dk[i]]>0;i--)green++;
+ let bestGreen=0,run=0;dk.forEach(d=>{if(days[d]>0){run++;bestGreen=Math.max(bestGreen,run)}else run=0});
+ const recent=dk.slice(-20),gShare=recent.length?recent.filter(d=>days[d]>0).length/recent.length:null;
+ /* weekday edge */
+ const wd={};dk.forEach(d=>{const w=new Date(d+'T12:00:00Z').getUTCDay();(wd[w]=wd[w]||[]).push(days[d])});
+ /* blown reasons */
+ const fails=accts.filter(a=>a.stage==='failed'),rs={};let tagged=0;
+ fails.forEach(a=>{if(a.reason&&a.reason!=='Not set'){rs[a.reason]=(rs[a.reason]||0)+1;tagged++}});
+ /* revenge buys: a purchase on the day an account blew or the day after */
+ const blownDates=fails.map(a=>a.blownDate).filter(Boolean);
+ const rev=money.filter(m=>(m.kind==='buy'||m.kind==='reset')&&blownDates.some(b=>m.date===b||m.date===addD(b,1))).length;
+ const lastBlown=blownDates.sort().pop()||null;
+ /* time to pass */
+ const ttp=accts.filter(a=>a.passed&&a.date&&a.passedDate).map(a=>({d:a.passedDate,n:dn(a.passedDate)-dn(a.date)})).filter(x=>x.n>=0).sort((x,y)=>x.d.localeCompare(y.d));
+ /* kinds */
+ const kinds={};money.forEach(m=>{kinds[m.kind]=(kinds[m.kind]||0)+m.amt});
+ const act=ddAll();
+ const days14=dk.filter(d=>d>d14).length;
+ return {T,days,dk,firms,passed,ef,ff,pr,sp30,po30,sp60,po60,buys30,mm,mk,pace,wdMo,saruMo,spMo,last,red,green,bestGreen,gShare,wd,fails,rs,tagged,rev,lastBlown,ttp,kinds,act,days14};
+}
+
+/* ---------- discipline score from five parts ---------- */
+function scoreOf(G){
+ const risk=G.act.length?sum(G.act.map(x=>Math.max(0,Math.min(1,x.I.dd>0?x.I.cushion/x.I.dd:1))))/G.act.length:1;
+ const spend=G.sp60<=0?1:Math.max(0,Math.min(1,(G.po60/G.sp60)/1.5));
+ const rhythm=G.gShare===null?0.5:Math.max(0,Math.min(1,G.gShare*1.15-(G.red>=3?.25:G.red===2?.1:0)));
+ const blown60=G.fails.filter(a=>a.blownDate&&a.blownDate>addD(todayS,-60)).length;
+ const surv=Math.max(0,1-blown60/4);
+ const data=Math.max(0,Math.min(1,G.days14/9));
+ const parts=[['risk',risk,25],['spend',spend,25],['rhythm',rhythm,20],['surv',surv,20],['data',data,10]];
+ const score=Math.round(sum(parts.map(p=>p[1]*p[2])));
+ const weak=[...parts].sort((a,b)=>a[1]-b[1])[0];
+ return {score,parts,weak:weak[0]};
+}
+
+/* ---------- insights written in plain language ---------- */
+function insights(G,SC){
+ const I=[];const T=G.T,add=(t,h,p)=>I.push({t,h,p});
+ const nA=accts.length;
+ if(!nA&&!money.length&&!PAY.length){add('info','Welcome','Add a few accounts, costs and daily P&L entries. The coach reads everything you log and gets sharper the more it sees.');return I}
+ /* overall */
+ if(T.net>=0)add('good','You are net positive',`After costs and withdrawals you are ahead by ${f0(T.net)}. ${pick(['Keep the process boring and repeatable.','Protect that lead by not overbuying.','That is the number to defend.'])}`);
+ else{
+  const mo=G.pace>0?Math.ceil(-T.net/G.pace):null;
+  add(T.net<-500?'warn':'info','Distance to break-even',`True net is ${f0(T.net)}. ${mo?`At your recent pace of ${f0(G.pace)} a month (before withdrawals) that is roughly ${mo} month${mo>1?'s':''} away.`:'Your recent months are not net positive yet, so the fastest fix is fewer purchases and more payouts.'}`);
+ }
+ /* firms */
+ const withSpend=G.firms.filter(f=>f.sp>0);
+ if(withSpend.length>=2){
+  const best=[...withSpend].sort((a,b)=>b.net-a.net)[0],worst=[...withSpend].sort((a,b)=>a.net-b.net)[0];
+  if(best.net>0)add('good',best.f+' is your best firm',`${f0(best.net)} net so far (${f0(best.po)} paid out against ${f0(best.sp)} spent). Based on ${best.n} account${best.n===1?'':'s'}: ${conf(best.n)}.`);
+  if(worst.net<0&&worst.f!==best.f)add(worst.net<-300?'warn':'info',worst.f+' is costing you',`${f0(worst.net)} net. Without it, your total would be ${f0(T.net-worst.net)}. Before buying there again, check why: ${worst.ef} blown in eval, ${worst.ff} blown after passing, ${worst.pass} passed.`);
+ }
+ /* cost per pass and EV */
+ if(G.passed>0){
+  const sp=T.spent,cpp=sp/G.passed,ppp=T.out/G.passed;
+  add(ppp>=cpp?'good':'warn','Cost of one pass',`Each pass has cost you about ${f0(cpp)} (all spend divided by ${G.passed} pass${G.passed>1?'es':''}), and each passed account has paid out about ${f0(ppp)} so far. ${ppp>=cpp?'Passing is paying for itself.':'Passed accounts are not paying back their cost yet, so reach payouts faster.'}`);
+ }
+ const ev=G.firms.filter(f=>f.ev!==null&&f.n>=3).sort((a,b)=>b.ev-a.ev);
+ if(ev.length){
+  const e=ev[0];
+  add(e.ev>0?'good':'warn','Expected value of one more eval',`${e.f}: pass rate ${pc(e.pr)} × typical payout ${f0(e.ppp)} − typical cost ${f0(e.ec)} = ${e.ev>=0?'+':''}${f0(e.ev)} per account (${conf(e.n)}).${ev.length>1&&ev[ev.length-1].ev<0?` The weakest is ${ev[ev.length-1].f} at ${f0(ev[ev.length-1].ev)}.`:''}`);
+ }
+ /* fees */
+ const buyT=(G.kinds.buy||0),other=T.spent-buyT;
+ if(T.spent>0&&other/T.spent>=0.35)add('warn','Fee drag',`${pc(other/T.spent)} of your spending (${f0(other)}) is resets, activation fees, subscriptions and data, not first evals. ${G.kinds.reset?`Resets alone are ${f0(G.kinds.reset)}. `:''}A reset costs less than a new eval but only helps if you change what caused the blow.`);
+ /* blown reasons */
+ if(G.fails.length>=2){
+  const top=Object.entries(G.rs).sort((a,b)=>b[1]-a[1])[0];
+  if(top&&top[1]/G.tagged>=0.4&&G.tagged>=2)add('warn','Your blow-up pattern',`${top[1]} of ${G.tagged} tagged blown accounts ended on "${top[0]}" (${pc(top[1]/G.tagged)}). That is your most repeatable leak, so aim your rules there first.`);
+  else if(G.tagged<G.fails.length/2)add('info','Tag your blown reasons',`Only ${G.tagged} of ${G.fails.length} blown accounts have a reason. Add one on the Accounts tab and the coach can spot your real pattern.`);
+ }
+ if(G.ff>=1)add(G.ff>=2?'crit':'warn','Blown after passing',`${G.ff} account${G.ff>1?'s':''} passed and then blew at funded. Passing is the easy half; the money comes from staying funded. Treat a funded account like it has no second chance.`);
+ /* behavior */
+ if(G.red>=3)add('crit','Tilt warning',`${G.red} red days in a row. ${pick(['Stop, shrink size, or take a day off before the next entry.','This is when people force trades. Cut size in half until you have a green day.'])}`);
+ else if(G.red===2)add('warn','Two red days',`Two red days in a row. A third one is where blown accounts usually start. Keep today small.`);
+ if(G.green>=3)add('good',`${G.green}-day green streak`,`Your best is ${G.bestGreen}. Do not raise size because you feel good; keep the same plan.`);
+ if(G.rev>=2)add('warn','Revenge-buy pattern',`${G.rev} purchases happened on the day an account blew or the day after. Make a rule: no new buy for 24 hours after a blow.`);
+ if(G.buys30>=5&&G.po30<G.sp30)add('warn','Overbuying',`${G.buys30} evals or resets in 30 days while payouts were ${f0(G.po30)} against ${f0(G.sp30)} spent. More accounts is not more edge.`);
+ if(G.sp30>0&&G.sp30>2*G.po30&&G.buys30>=3)add('crit','Pause buying',`You spent ${f0(G.sp30)} in 30 days and got ${f0(G.po30)} back. Hold new purchases until payouts catch up.`);
+ /* weekday */
+ const wn=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'];
+ if(G.dk.length>=12){
+  const rows=Object.entries(G.wd).filter(e=>e[1].length>=3).map(e=>[+e[0],sum(e[1])/e[1].length,e[1].length]).sort((a,b)=>a[1]-b[1]);
+  if(rows.length>=2&&rows[0][1]<0){add('warn','Your weakest day',`${wn[rows[0][0]]} average ${f0(rows[0][1])} per day over ${rows[0][2]} days. Consider trading smaller or not at all then. Best: ${wn[rows[rows.length-1][0]]} at ${f0(rows[rows.length-1][1])}.`)}
+ }
+ /* time to pass */
+ if(G.ttp.length>=4){
+  const h=Math.floor(G.ttp.length/2),a=sum(G.ttp.slice(0,h).map(x=>x.n))/h,b=sum(G.ttp.slice(h).map(x=>x.n))/(G.ttp.length-h);
+  add(b<=a?'good':'info','Time to pass',`Earlier passes took ${Math.round(a)} days on average, recent ones ${Math.round(b)} days. ${b<a?'You are getting faster.':'Slower is fine if the pass rate rose; just do not let it become hesitation.'}`);
+ }
+ /* consistency on evals */
+ accts.filter(a=>a.stage==='eval'&&a.cons).forEach(a=>{
+  const d={};pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase==='eval').forEach(x=>{d[x.date]=(d[x.date]||0)+x.amt});
+  const tot=sum(Object.values(d)),best=Math.max(0,...Object.values(d));
+  if(tot>0&&best/tot>a.cons/100*0.85)add(best/tot>a.cons/100?'crit':'warn','Consistency: '+a.name,`Best day ${f0(best)} is ${pc(best/tot)} of profit and the limit is ${a.cons}%. ${best/tot>a.cons/100?'You are over it. Grind smaller green days.':'You are close. Do not take a big day without more small ones around it.'}`);
+ });
+ /* drawdown danger */
+ G.act.forEach(x=>{
+  const r=x.I.dd>0?x.I.cushion/x.I.dd:1;
+  if(r<0.5)add(r<0.25?'crit':'warn','Near the floor: '+x.a.name,`Only ${f0(Math.max(0,x.I.cushion))} above its drawdown floor (${pc(Math.max(0,r))} of the drawdown left). Risk no more than ${f0(Math.max(0,x.I.cushion)*0.4)} on it today.`);
+ });
+ /* goal */
+ if(S.goal){
+  const mo=todayS.slice(0,7),got=sum(PAY.filter(p=>(p.date||'').slice(0,7)===mo).map(p=>p.amt)),dl=Math.max(1,new Date(+mo.slice(0,4),+mo.slice(5),0).getDate()-new Date().getDate());
+  if(got<S.goal)add(got>=S.goal*0.6?'info':'info','Goal pacing',`${f0(S.goal-got)} left to hit this month's ${f0(S.goal)} goal, with ${dl} day${dl>1?'s':''} to go (about ${f0((S.goal-got)/Math.max(1,dl/7))} a week).`);
+  else add('good','Goal reached',`You are at ${f0(got)} of ${f0(S.goal)} this month. Everything above it is a bonus.`);
+ }
+ /* streak since last blow */
+ if(G.lastBlown){const ds=dn(todayS)-dn(G.lastBlown);if(ds>=30)add('good',ds+' days since a blow',`Your last blown account was ${G.lastBlown}. Survival is the skill the payouts grow from.`)}
+ return I;
+}
+
+/* ---------- small helpers for the page ---------- */
+const QL=["A red day is tuition. Pay it once, learn it, and do not pay it twice.","The next trade does not owe you the last one back.","Smaller size today is not weakness. It is how you stay in the game.","Close the platform when the plan breaks, not when the account does.","Losses are information. Revenge is noise.","You are allowed to stop. Stopping is a position too."];
+const QW=["Green days are built from boring decisions. Repeat them.","Do not upgrade your risk because you upgraded your mood.","Bank the discipline, not just the dollars.","A good day ends on time.","Consistency beats a hero trade, every month.","Take the win, keep the size."];
+const QB=["A blown account is a cost, not a verdict. Write the cause down and move on clean.","Review the rule that broke, not the market that moved.","One blown account becomes three if you buy the next one angry.","Wait a day before the next purchase. Your plan will thank you."];
+const QN=["Show up, follow the plan, log the day.","Protect the account first. Profit follows survival.","Process in, results out.","Boring and repeatable wins.","You only need to be better than your last bad habit."];
+function quote(G){
+ const lastD=G.dk.length?G.days[G.dk[G.dk.length-1]]:0;
+ if(G.lastBlown&&dn(todayS)-dn(G.lastBlown)<=3)return [pick(QB),'After a blown account'];
+ if(G.dk.length&&lastD<0)return [pick(QL),'After a red day'];
+ if(G.dk.length&&lastD>0)return [pick(QW),'After a green day'];
+ return [pick(QN),'For today'];
+}
+function focusText(G,SC){
+ const w=G.act.length?[...G.act].sort((a,b)=>a.I.cushion/(a.I.dd||1)-b.I.cushion/(b.I.dd||1))[0]:null;
+ const m={
+  risk:w?`Protect the cushion. ${w.a.name} has ${f0(Math.max(0,w.I.cushion))} above its floor, so cap today's loss near ${f0(Math.max(0,w.I.cushion)*0.4)} and stop when you hit it.`:'Keep risk small and defined before every entry.',
+  spend:`Do not buy anything new until payouts catch up. Over 60 days you spent ${f0(G.sp60)} and got ${f0(G.po60)} back.`,
+  rhythm:`Aim for one clean, small green day. After two red trades, stop for the session.`,
+  surv:`Make survival the goal today. A flat day beats a risky one.`,
+  data:`Log today's P&L even if it is flat. The coach is only as good as the days you enter.`
+ };
+ return m[SC.weak];
+}
+function sayText(G,SC,I){
+ const s=SC.score,open=s>=80?pick(['You are in a strong place.','Things look disciplined right now.']):s>=60?pick(['You are doing okay with room to tighten up.','A decent base, with a few leaks to close.']):pick(['There are a few things worth fixing first.','Right now the numbers say slow down and tidy up.']);
+ const crit=I.filter(x=>x.t==='crit')[0],good=I.filter(x=>x.t==='good')[0];
+ return `${open} ${good?good.h+': '+good.p.split('. ')[0]+'. ':''}${crit?'Watch out for this one: '+crit.h.toLowerCase()+'. '+crit.p.split('. ')[0]+'.':'No red flags right now.'}`;
+}
+function ring(s){
+ const C=2*Math.PI*52,col=s>=75?GREEN:s>=50?GOLD:RED;
+ return `<svg viewBox="0 0 130 130" width="150"><circle cx="65" cy="65" r="52" fill="none" style="stroke:var(--line2)" stroke-width="12"/><circle cx="65" cy="65" r="52" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*s/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 65 65)" style="filter:drop-shadow(0 0 6px ${col})"/><text x="65" y="68" text-anchor="middle" style="fill:var(--text)" font-size="34" font-weight="900">${s}</text><text x="65" y="86" text-anchor="middle" style="fill:var(--muted)" font-size="10">discipline</text></svg>`;
+}
+const TAG={good:'Good',warn:'Watch',crit:'Fix now',info:'Note'};
+
+/* ---------- checklist, saved per day on this device ---------- */
+function checklist(G){
+ const it=['Pick the one account you will focus on today','Write your max loss for today before you open a chart','Decide where you stop for the day (time or number of trades)'];
+ const w=G.act.length?[...G.act].sort((a,b)=>a.I.cushion/(a.I.dd||1)-b.I.cushion/(b.I.dd||1))[0]:null;
+ if(w&&w.I.cushion/(w.I.dd||1)<0.5)it.unshift(`${w.a.name} is only ${f0(Math.max(0,w.I.cushion))} from its floor. Max loss today: ${f0(Math.max(0,w.I.cushion)*0.4)}.`);
+ if(G.red>=2)it.push('You are on red days. Trade half size today.');
+ if(G.lastBlown&&dn(todayS)-dn(G.lastBlown)<=2)it.push('An account just blew. No new purchases today.');
+ it.push('Log the P&L when you finish, even if it is zero');
+ return it;
+}
+function chkState(){try{return JSON.parse(localStorage.getItem('pd_chk_'+todayS)||'[]')}catch(e){return[]}}
+window.coachTick=function(i){const s=chkState(),k=s.indexOf(i);k>=0?s.splice(k,1):s.push(i);try{localStorage.setItem('pd_chk_'+todayS,JSON.stringify(s))}catch(e){}window.paintCoach(true)};
+
+/* ---------- what changed since your last visit ---------- */
+function changes(G,SC){
+ const cur={net:G.T.net,out:G.T.out,spent:G.T.spent,wd:G.T.wd,accts:accts.length,passed:G.passed,blown:G.ef+G.ff,score:SC.score};
+ let st={};try{st=JSON.parse(localStorage.getItem('pd_coach_snap')||'{}')}catch(e){}
+ if(st.d!==todayS){st={d:todayS,m:cur,prev:st.d?{d:st.d,m:st.m}:null}}
+ else st.m=cur;
+ try{localStorage.setItem('pd_coach_snap',JSON.stringify(st))}catch(e){}
+ if(!st.prev)return '<li><span>First day tracked. Tomorrow this list shows what changed.</span></li>';
+ const p=st.prev.m,L=[];
+ const d=(l,k,money)=>{const x=cur[k]-p[k];if(Math.abs(x)<0.005)return;L.push(`<li><span>${l}</span><b class="${money?cls(k==='spent'||k==='wd'?-x:x):(k==='blown'?'neg':'pos')}">${x>0?'+':''}${money?fmt(x):x}</b></li>`)};
+ d('True net profit','net',1);d('Payouts received','out',1);d('Spent on accounts','spent',1);d('Withdrawals','wd',1);d('Accounts bought','accts');d('Passed','passed');d('Blown','blown');
+ const x=cur.score-p.score;if(x)L.push(`<li><span>Discipline score</span><b class="${x>0?'pos':'neg'}">${x>0?'+':''}${x}</b></li>`);
+ return (L.join('')||'<li><span>Nothing has changed.</span></li>')+`<li><span class="muted">Compared with your last visit on ${st.prev.d}.</span></li>`;
+}
+
+/* ---------- planning numbers ---------- */
+function planning(G){
+ const T=G.T,buf=Math.max(G.spMo*2,0),safe=Math.max(0,T.net-buf);
+ const yr=todayS.slice(0,4),outY=sum(PAY.filter(p=>(p.date||'').slice(0,4)===yr).map(p=>p.amt));
+ const rate=S.taxRate===undefined?25:S.taxRate,tax=outY*rate/100;
+ const run=G.wdMo>0&&T.net>0?T.net/G.wdMo:null;
+ const kv=(l,v,s,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b><small>${s}</small></div>`;
+ return `<div class="kv">${kv('Safe to withdraw now',f0(safe),`True net ${f0(T.net)} minus a buffer of ${f0(buf)} (two months of spending on evals).`,safe>0?'pos':'')}${kv('Tax set-aside',f0(tax),`${rate}% of ${f0(outY)} paid out in ${yr}. A rough planning number, not tax advice.`,'gold')}${kv('Runway',run===null?'n/a':run.toFixed(1)+' months',run===null?'Needs positive net and some withdrawals.':`${f0(T.net)} covers ${f0(G.wdMo)} a month of withdrawals`+(G.saruMo?`, including about ${f0(G.saruMo)} for Saru's expenses.`:'.'))}</div><div class="taxin">Tax rate to set aside <input type="number" min="0" max="60" value="${rate}" onchange="coachTax(this.value)"> %</div>`;
+}
+window.coachTax=function(v){S.taxRate=Math.max(0,Math.min(60,parseFloat(v)||0));saveSettings()};
+
+/* ---------- behavior list, week review, math ---------- */
+function patterns(G){
+ const rows=[];
+ rows.push(['Tilt check',G.red>=3?'Red flag: '+G.red+' red days in a row':G.red===2?'Careful: 2 red days':G.green?`Fine: ${G.green} green in a row`:'No streak right now',G.red>=2?'neg':'pos']);
+ rows.push(['Revenge buying',G.rev?G.rev+' buy'+(G.rev>1?'s':'')+' right after a blow':'None spotted',G.rev>=2?'neg':'pos']);
+ rows.push(['Overbuying (30 days)',G.buys30+' buy/reset'+(G.buys30===1?'':'s')+' · '+f0(G.sp30)+' spent vs '+f0(G.po30)+' paid',G.sp30>2*G.po30&&G.buys30>=3?'neg':G.sp30>G.po30?'gold':'pos']);
+ rows.push(['Green-day share (20 days)',G.gShare===null?'Not enough days':pc(G.gShare),G.gShare!==null&&G.gShare<0.4?'neg':'pos']);
+ rows.push(['Best green streak',G.bestGreen+' day'+(G.bestGreen===1?'':'s'),'']);
+ const top=Object.entries(G.rs).sort((a,b)=>b[1]-a[1])[0];
+ rows.push(['Top blown reason',top?top[0]+' ('+top[1]+')':'No reasons tagged yet','']);
+ rows.push(['Days since last blow',G.lastBlown?(dn(todayS)-dn(G.lastBlown))+' days':'None recorded',G.lastBlown&&dn(todayS)-dn(G.lastBlown)<7?'neg':'pos']);
+ const rules={'Daily loss limit':'Set a hard daily stop at half the firm limit.','Trailing drawdown':'Size down once you are in the first 40% of your drawdown.','Consistency rule':'Cap any single day at a third of target profit.','Tilt or revenge trading':'Two losses in a row means stop for the session.','Oversized position':'Fix a max contract count per account and never exceed it.','Rule violation':'Read the firm rules again before each new account.','Other':'Write down exactly what happened after every blown account.'};
+ const mine=Object.entries(G.rs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>`<li><span>${esc(rules[e[0]]||e[0])}</span></li>`).join('');
+ return rows.map(r=>`<div class="rowp" style="grid-template-columns:1fr 1.4fr"><span class="muted">${r[0]}</span><b class="${r[2]}" style="font-size:12.5px">${esc(r[1])}</b></div>`).join('')+(mine?`<div class="label" style="margin-top:12px">Rules built from your own blow-ups</div><ul class="chgl">${mine}</ul>`:'');
+}
+function weekly(G){
+ const a=addD(todayS,-6),days=G.dk.filter(d=>d>=a),tot=sum(days.map(d=>G.days[d])),gd=days.filter(d=>G.days[d]>0).length,rd=days.filter(d=>G.days[d]<0).length;
+ const po=sum(PAY.filter(p=>inWin(p.date,a,todayS)).map(p=>p.amt)),sp=sum(money.filter(m=>inWin(m.date,a,todayS)).map(m=>m.amt));
+ const bl=accts.filter(x=>inWin(x.blownDate,a,todayS)).length,ps=accts.filter(x=>inWin(x.passedDate,a,todayS)).length;
+ const best=days.length?[...days].sort((x,y)=>G.days[y]-G.days[x])[0]:null;
+ const kv=(l,v,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b></div>`;
+ let fix,keep;
+ if(bl||rd>gd)fix=bl?'Review the account that blew and write the one rule that would have saved it.':'More red days than green. Cut size by a third until the ratio flips.';
+ else if(sp>po&&sp>0)fix='You spent more than you were paid this week. Hold new purchases.';
+ else if(!days.length)fix='No trading days logged. Enter your P&L so the coach can see the week.';
+ else fix='Nothing urgent. Keep an eye on your biggest day so it does not dominate the profit.';
+ if(ps)keep='You passed '+ps+' account'+(ps>1?'s':'')+'. Write down what you did differently.';
+ else if(gd>=rd&&days.length)keep='Your green/red balance is fine. Keep the same size and routine.';
+ else keep='Showing up and logging. That habit is what makes every other insight possible.';
+ return `<div class="kv">${kv('Week P&L',fmt(tot),cls(tot))}${kv('Green / red days',gd+' / '+rd)}${kv('Paid out',fmt(po),'pos')}${kv('Spent',fmt(sp),'neg')}${kv('Passed / blown',ps+' / '+bl)}${kv('Best day',best?best+' '+fmt(G.days[best]):'-')}</div><div class="cfocus" style="margin-top:10px"><b>Fix this week</b>${esc(fix)}</div><div class="cfocus" style="margin-top:8px"><b>Keep doing</b>${esc(keep)}</div>`;
+}
+function moneyMath(G){
+ const T=G.T,kv=(l,v,s,c)=>`<div><div class="label">${l}</div><b class="${c||''}">${v}</b><small>${s}</small></div>`;
+ const cpp=G.passed?T.spent/G.passed:null,ev=G.firms.filter(f=>f.ev!==null&&f.n>=3).sort((a,b)=>b.ev-a.ev)[0];
+ const wd=G.firms.filter(f=>f.sp>0).sort((a,b)=>a.net-b.net)[0];
+ const resets=G.kinds.reset||0,other=T.spent-(G.kinds.buy||0);
+ return kv('True net',fmt(T.net),'After costs and withdrawals',cls(T.net))+kv('Cost per pass',cpp===null?'-':f0(cpp),'All spend ÷ passes')+kv('Pass rate',G.pr===null?'-':pc(G.pr),`${G.passed} passed, ${G.ef} blown in eval`)+kv('Next eval value',ev?(ev.ev>=0?'+':'')+f0(ev.ev):'n/a',ev?ev.f+', '+conf(ev.n):'Needs 3+ accounts at one firm',ev&&ev.ev>=0?'pos':ev?'neg':'')+kv('Fee drag',T.spent?pc(other/T.spent):'-','Resets, fees and data as a share of spend',T.spent&&other/T.spent>=0.35?'neg':'')+kv('Spend to payout',T.out?pc(T.spent/T.out):'-','Spend as a share of payouts',T.out&&T.spent/T.out>1?'neg':'pos')+kv('Resets',f0(resets),'Your most repeatable extra cost')+kv('Biggest drag',wd&&wd.net<0?wd.f:'None',wd&&wd.net<0?'Net '+f0(wd.net)+' there':'No firm is net negative','neg');
+}
+function firmTable(G){
+ const rows=[...G.firms].sort((a,b)=>b.net-a.net),med=['🥇','🥈','🥉'];
+ if(!rows.length)return '<tr><td class="muted">Nothing yet. Add accounts and costs.</td></tr>';
+ return '<tr><th></th><th>Firm</th><th>Accts</th><th>Pass rate</th><th>Spent</th><th>Paid out</th><th>Net</th><th>Per pass</th><th>Next eval</th></tr>'+rows.map((o,i)=>`<tr><td>${o.net>0?med[i]||'':''}</td><td>${fbadge(o.f)}</td><td>${o.n}</td><td>${o.pr===null?'-':pc(o.pr)}</td><td class="neg">${fmt0(o.sp)}</td><td class="pos">${fmt0(o.po)}</td><td class="${cls(o.net)}"><b>${fmt0(o.net)}</b></td><td>${o.cpp===null?'-':fmt0(o.cpp)}</td><td class="${o.ev===null?'':cls(o.ev)}">${o.ev===null||o.n<3?'-':fmt0(o.ev)}</td></tr>`).join('');
+}
+
+/* ---------- ask the coach (answers from your data) ---------- */
+const QS=[['today','What should I do today?'],['losing','Why am I losing money?'],['drop','Which firm should I drop?'],['next','Which firm should I buy from next?'],['over','Am I overbuying?'],['be','How long until break-even?'],['risk','What is my biggest risk right now?'],['wd','Can I withdraw safely?'],['better','Am I getting better?']];
+function answer(k,G,SC,I){
+ const T=G.T,wf=G.firms.filter(f=>f.sp>0).sort((a,b)=>a.net-b.net)[0],ev=G.firms.filter(f=>f.ev!==null&&f.n>=3).sort((a,b)=>b.ev-a.ev)[0];
+ if(k==='today')return focusText(G,SC)+' '+(G.red>=2?'You are on red days, so trade half size. ':'')+'Before you start: '+checklist(G).slice(0,2).join('; ')+'.';
+ if(k==='losing'){
+  const p=[];
+  if(wf&&wf.net<0)p.push(`${wf.f} is net ${f0(wf.net)}`);
+  if(T.spent&&(T.spent-(G.kinds.buy||0))/T.spent>=0.35)p.push(`fees and resets are ${pc((T.spent-(G.kinds.buy||0))/T.spent)} of your spend`);
+  const top=Object.entries(G.rs).sort((a,b)=>b[1]-a[1])[0];if(top)p.push(`your most common blow is "${top[0]}"`);
+  if(G.ff)p.push(`${G.ff} account${G.ff>1?'s':''} blew after passing`);
+  if(T.out<T.spent)p.push(`payouts (${f0(T.out)}) are below spending (${f0(T.spent)})`);
+  return p.length?'From your data the main drags are: '+p.join('; ')+'. Fix the first one first.':'I do not see a clear drag in your data yet. Add more entries and ask again.';
+ }
+ if(k==='drop')return wf&&wf.net<0&&G.firms.filter(f=>f.sp>0).length>1?`${wf.f} has cost you ${f0(-wf.net)} net across ${wf.n} account${wf.n===1?'':'s'} (${conf(wf.n)}). Without it your total would be ${f0(T.net-wf.net)}. If its rules do not fit your style, drop it; if the sample is small, give it one more careful try.`:'No firm is clearly dragging you down. Nothing to drop right now.';
+ if(k==='next')return ev?`By expected value it is ${ev.f}: ${pc(ev.pr)} pass rate, ${f0(ev.ppp)} typical payout, ${f0(ev.ec)} typical cost, which is ${ev.ev>=0?'+':''}${f0(ev.ev)} per account (${conf(ev.n)}). ${ev.ev<0?'That is still negative, so wait on buying.':''}`:'I need at least 3 accounts at a firm before I rank them. Until then, the firm where you pass fastest is the safest next buy.';
+ if(k==='over')return G.buys30?`In the last 30 days you bought or reset ${G.buys30} time${G.buys30>1?'s':''}, spending ${f0(G.sp30)} while ${f0(G.po30)} came back. ${G.sp30>2*G.po30?'That is more than double what came back, so pause.':G.sp30>G.po30?'Spending is ahead of payouts, so be selective.':'Payouts are keeping up. You are fine.'}`:'No purchases in the last 30 days.';
+ if(k==='be')return T.net>=0?'You are already past break-even by '+f0(T.net)+'.':(G.pace>0?`You are ${f0(-T.net)} below break-even. At about ${f0(G.pace)} a month net of costs, that is about ${Math.ceil(-T.net/G.pace)} month${Math.ceil(-T.net/G.pace)>1?'s':''}.`:`You are ${f0(-T.net)} below break-even and your last months are not positive, so I cannot give a date yet. Fewer purchases would help most.`);
+ if(k==='risk'){const w=G.act.length?[...G.act].sort((a,b)=>a.I.cushion/(a.I.dd||1)-b.I.cushion/(b.I.dd||1))[0]:null;const c=I.filter(x=>x.t==='crit')[0];return (w?`${w.a.name} is closest to its floor with ${f0(Math.max(0,w.I.cushion))} left. `:'')+(c?`Also: ${c.h}. ${c.p}`:'No other red flags.')}
+ if(k==='wd'){const buf=G.spMo*2,safe=Math.max(0,T.net-buf);return safe>0?`You could take up to ${f0(safe)} and still keep a buffer of ${f0(buf)}, which is about two months of eval spending.`:`I would hold off. After keeping a ${f0(buf)} buffer there is nothing safe to withdraw yet.`}
+ if(k==='better'){
+  const a=addD(todayS,-30),b=addD(todayS,-60),n1=sum(PAY.filter(p=>p.date>a).map(p=>p.amt))-sum(money.filter(m=>m.date>a).map(m=>m.amt)),n0=sum(PAY.filter(p=>p.date>b&&p.date<=a).map(p=>p.amt))-sum(money.filter(m=>m.date>b&&m.date<=a).map(m=>m.amt));
+  return `Last 30 days: ${f0(n1)} net of costs. The 30 days before: ${f0(n0)}. ${n1>n0?'That is an improvement.':n1<n0?'That is a step back.':'Flat.'} Your discipline score is ${SC.score}.`;
+ }
+ return '';
+}
+window.coachAsk=function(){const k=$('askSel').value;if(!window._G)return;$('askAns').textContent=answer(k,window._G,window._SC,window._I)};
+
+/* ---------- year heatmap and badges ---------- */
+function yearMap(G){
+ const end=dn(todayS),start=end-364-((new Date(todayS+'T12:00:00Z').getUTCDay()));
+ const vals=Object.values(G.days),mx=Math.max(1,...vals.map(Math.abs));
+ const cell=11,gap=2,W=54*(cell+gap)+26;let h='';
+ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let lastM=-1,lastC=-1;
+ for(let d=start;d<=end;d++){
+  const i=d-start,col=Math.floor(i/7),row=i%7,ds=new Date(d*DAY).toISOString().slice(0,10),v=G.days[ds];
+  const x=26+col*(cell+gap),y=14+row*(cell+gap);
+  let fill='var(--panel2)';
+  if(v!==undefined&&v!==0){const a=0.25+0.75*Math.min(1,Math.abs(v)/mx);fill=v>0?`rgba(61,220,151,${a.toFixed(2)})`:`rgba(255,107,129,${a.toFixed(2)})`}
+  h+=`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"><title>${ds}${v!==undefined?': '+fmt(v):''}</title></rect>`;
+  const mo=+ds.slice(5,7)-1;if(row===0&&mo!==lastM&&(lastC<0||col-lastC>=3)){lastM=mo;lastC=col;h+=`<text x="${x}" y="10" font-size="9" fill="${GREY}">${M[mo]}</text>`}
+ }
+ ['Mon','Wed','Fri'].forEach((l,i)=>{h+=`<text x="0" y="${14+(i*2+1)*(cell+gap)+9}" font-size="8.5" fill="${GREY}">${l}</text>`});
+ return `<svg viewBox="0 0 ${W} ${14+7*(cell+gap)}">${h}</svg>`;
+}
+function badges(G){
+ const T=G.T,cs=G.kinds.reset||0;
+ const B=[['💵','First payout',PAY.length>=1],['💰','$1,000 paid out',T.out>=1000],['🏦','$5,000 paid out',T.out>=5000],['🎯','First pass',G.passed>=1],['🏆','5 passes',G.passed>=5],['💎','First funded account',accts.some(a=>a.stage==='funded'||a.stage==='live'||a.passed)],['➕','True net positive',T.net>0&&(T.out>0)],['🔥','5-day green streak',G.bestGreen>=5],['🛡️','30 days no blow',!!G.lastBlown&&dn(todayS)-dn(G.lastBlown)>=30||(!G.fails.length&&accts.length>=3)],['📒','10 trading days logged',G.dk.length>=10],['⚖️','Spend under 50% of payouts',T.out>0&&T.spent<T.out*0.5],['🔟','10 accounts bought',accts.length>=10]];
+ return B.map(b=>`<div class="bdg${b[2]?' on':''}"><span class="e">${b[0]}</span><b>${b[1]}</b>${b[2]?'Unlocked':'Locked'}</div>`).join('');
+}
+
+/* ---------- paint the whole tab ---------- */
+let doneBadge=false;
+window.paintCoach=function(force){
+ const G=gather(),SC=scoreOf(G),I=insights(G,SC);
+ window._G=G;window._SC=SC;window._I=I;
+ const nb=$('nbCoach');if(nb&&typeof badge==='function')badge('nbCoach',I.filter(x=>x.t==='crit').length,true);
+ const pg=$('p-coach');if(!pg||(!pg.classList.contains('active')&&!force))return;
+ $('cRing').innerHTML=ring(SC.score);
+ $('cSay').textContent=sayText(G,SC,I);
+ $('cFocus').innerHTML='<b>Focus for today</b>'+esc(focusText(G,SC));
+ const q=quote(G);$('cQuote').textContent='“'+q[0]+'”';$('cQmeta').textContent=q[1];
+ const ch=checklist(G),st=chkState();
+ $('cChk').innerHTML=ch.map((t,i)=>`<li class="${st.includes(i)?'on':''}" onclick="coachTick(${i})"><i>${st.includes(i)?'✓':''}</i><span>${esc(t)}</span></li>`).join('');
+ const order={crit:0,warn:1,info:2,good:3};
+ $('cIns').innerHTML=[...I].sort((a,b)=>order[a.t]-order[b.t]).map(x=>`<div class="ic2 ${x.t}"><h4>${esc(x.h)}<span class="tag2 ${x.t}">${TAG[x.t]}</span></h4>${esc(x.p)}</div>`).join('');
+ $('cFirm').innerHTML=firmTable(G);
+ $('cMath').innerHTML=moneyMath(G);
+ $('cPat').innerHTML=patterns(G);
+ $('cWeek').innerHTML=weekly(G);
+ $('cPlan').innerHTML=planning(G);
+ $('cChg').innerHTML=changes(G,SC);
+ if(!$('askSel').options.length)$('askSel').innerHTML=QS.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');
+ $('cYear').innerHTML=yearMap(G);
+ $('cBadges').innerHTML=badges(G);
+ const bn=$('badgeN');if(bn)bn.textContent=$$('.bdg.on',$('cBadges')).length+' of '+$$('.bdg',$('cBadges')).length+' unlocked';
+};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tab[data-p="coach"]');if(t)setTimeout(()=>window.paintCoach(true),30)});
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
   
 /* ===== PART 8: cloud sync (Supabase). Same data on every computer, private to your login. ===== */
 const CLOUD_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
@@ -3693,10 +4601,10 @@ startMarket();
 cloudInit();
 initFx();
 initV10();
+if(window.initV12)window.initV12();
 </script>
 </body>
 </html>
-
 
 
 

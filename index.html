@@ -319,6 +319,7 @@ html[data-theme=light] #bgp b{opacity:.5}
 
 
 
+
  
 /* ===== v10: aurora, rain, floor, board, ghost, undo, left panel ===== */
 @property --ac1{syntax:'<color>';inherits:true;initial-value:#3ddc97}
@@ -331,7 +332,7 @@ body[data-mood=up]{--ac1:#3ddc97;--ac2:#19c8b4;--ac3:#5ec8ff;--ac4:#8be36f}
 body[data-mood=down]{--ac1:#ff6b81;--ac2:#ff8e5c;--ac3:#d9468f;--ac4:#ff5c7a}
 
 /* aurora */
-#aur{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#aur{transform:translateZ(0);position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #aur i{position:absolute;width:78vmax;height:26vmax;border-radius:50%;filter:blur(80px);opacity:.36;mix-blend-mode:screen;will-change:transform}
 #aur i:nth-child(1){left:-18vmax;top:-8vmax;background:radial-gradient(closest-side,var(--ac1),transparent);animation:aur1 27s ease-in-out infinite alternate}
 #aur i:nth-child(2){right:-22vmax;top:14vh;background:radial-gradient(closest-side,var(--ac2),transparent);animation:aur2 33s ease-in-out infinite alternate}
@@ -343,7 +344,7 @@ body[data-mood=down]{--ac1:#ff6b81;--ac2:#ff8e5c;--ac3:#d9468f;--ac4:#ff5c7a}
 @keyframes aur4{0%{transform:translate3d(0,0,0) rotate(12deg) scale(1)}50%{transform:translate3d(-18vw,-14vh,0) rotate(-8deg) scale(1.18)}100%{transform:translate3d(-4vw,-6vh,0) rotate(6deg) scale(.92)}}
 html[data-theme=light] #aur i{mix-blend-mode:multiply;opacity:.2}
 body.noaur #aur{display:none}
-#fx2{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fx2{transform:translateZ(0);will-change:transform;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
 /* market mood orb */
 .orb{--op:4s;position:relative;width:38px;height:38px;border-radius:50%;flex:none;transition:--oh 1.6s ease;background:radial-gradient(circle at 34% 30%,hsl(var(--oh) 95% 84%),hsl(var(--oh) 90% 56%) 46%,hsl(var(--oh) 85% 27%) 100%);box-shadow:0 0 18px hsl(var(--oh) 90% 55% / .65),inset 0 -5px 10px hsl(var(--oh) 80% 20% / .6);animation:orbP var(--op) ease-in-out infinite}
@@ -507,6 +508,9 @@ body.bdragging,body.bdragging *{cursor:grabbing!important;user-select:none!impor
  .orbw{padding-left:30px}
  .orbw b{display:none}
 }
+
+#bg,#bgp,#aur,#fx2{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#bg svg,#bgp i,#bgp b{will-change:transform}
 </style>
 </head>
 <body class="loading">
@@ -963,8 +967,6 @@ body.bdragging,body.bdragging *{cursor:grabbing!important;user-select:none!impor
 
 
 
-
-
  <script>
 const FIRMS={
  'Lucid Trading':{types:['LucidFlex','LucidPro','LucidDaily','LucidDirect'],sizes:['25K','50K','100K','150K']},
@@ -1271,7 +1273,6 @@ function tick(){
  $('today').textContent=(document.documentElement.getAttribute('data-theme')==='light'?'☀ ':'🌙 ')+now.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
 }
 tick();setInterval(tick,1000);
-
 
 
 
@@ -1676,9 +1677,6 @@ function renderCharts(T){
 
 
 
-
-
-
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#3ddc97','#ff6b81','#ffc857','#5ec8ff','#b48cff','#ff9f68'];
@@ -1955,9 +1953,6 @@ function printReport(){
  $('rep').innerHTML=`<div class="rp"><div class="rp-head"><div><h1>Prop Desk report</h1><p>Soumik Kundu · ${new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div></div><div class="rp-tiles">${tiles}</div><h2>By firm</h2><table><tr><th>Firm</th><th>Accts</th><th>Passed</th><th>Pass rate</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${firmRows}</table><h2>Active accounts</h2><table><tr><th>Name</th><th>Type</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${accRows}</table><h2>Month by month</h2><table><tr><th>Month</th><th>Spent</th><th>Payouts</th><th>Withdrawn</th><th>True net</th></tr>${monRows}</table><p class="rp-foot">True net profit = payouts received minus account costs minus personal withdrawals.</p></div>`;
  setTimeout(()=>window.print(),80);
 }
-
-
-
 
 
 
@@ -2485,8 +2480,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeSh
 
 
 
-
-
   
 /* ===== PART 7: effects. Day mood, banner quotes, animated logo, parallax background, waterfall chart, coin rain, pass celebration, auto theme ===== */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2630,10 +2623,6 @@ function initFx(){
  },60000);
  setTimeout(()=>document.body.classList.remove('loading'),900);
 }
-
-
-
-
 
 
 
@@ -2879,10 +2868,10 @@ function fxColors(){
  for(let i=0;i<8;i++)F.sty.push(`rgba(${r[0]},${r[1]},${r[2]},${(base*(1-i/8)).toFixed(3)})`);
  F.head=light?`rgba(${r[0]},${r[1]},${r[2]},.55)`:'rgba(255,255,255,.6)';
 }
-function drawRain(cx){
+function drawRain(cx,sk){
  cx.font='13px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='top';
  for(const c of F.cols){
-  c.y+=c.v;
+  c.y+=c.v*sk;
   if(c.y-c.len*18>F.h){c.y=-Math.random()*F.h*.4;c.v=2.2+Math.random()*3.6;c.len=8+Math.floor(Math.random()*14)}
   if(Math.random()<.08)c.g[Math.random()*40|0]=Math.random()*10|0;
   const r0=Math.floor(c.y/18);
@@ -2894,7 +2883,7 @@ function drawRain(cx){
   }
  }
 }
-function drawFloor(cx){
+function drawFloor(cx,sk){
  const mood=document.body.dataset.mood||'flat',light=root.getAttribute('data-theme')==='light';
  const inten=mood==='flat'?.16:clamp(Math.sqrt(Math.abs(F.pl)/1200),.2,1);
  const col=mood==='up'?[61,220,151]:mood==='down'?[255,107,129]:F.rgb;
@@ -2918,28 +2907,32 @@ function drawFloor(cx){
  }
  cx.font='bold 11px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='alphabetic';
  for(let i=F.ticks.length-1;i>=0;i--){
-  const k=F.ticks[i];k.y-=k.v;k.a-=.007;
+  const k=F.ticks[i];k.y-=k.v*sk;k.a-=.007*sk;
   if(k.a<=0){F.ticks.splice(i,1);continue}
   cx.fillStyle=`rgba(${k.c[0]},${k.c[1]},${k.c[2]},${(k.a*(light?.85:.75)).toFixed(3)})`;
   cx.fillText(k.txt,k.x,k.y);
  }
 }
-function loop(ts){
- F.raf=requestAnimationFrame(loop);
+/* one draw function, fed by rAF, a timer and scroll events, so it never freezes while the page scrolls */
+function frame(ts){
  if(document.hidden)return;
- if(ts-F.last<33)return;
- F.last=ts;F.t+=.033;
+ if(F.last&&ts-F.last<28)return;
+ const dt=F.last?Math.min(.1,(ts-F.last)/1000):.033;
+ F.last=ts;F.t+=dt;
+ const sk=dt*30;
  if(!(F.k++%45))fxColors();
  const cx=F.cx;cx.clearRect(0,0,F.w,F.h);
- if(fxOpt('rain'))drawRain(cx);
- if(fxOpt('floor'))drawFloor(cx);
+ if(fxOpt('rain'))drawRain(cx,sk);
+ if(fxOpt('floor'))drawFloor(cx,sk);
 }
+function loop(ts){F.raf=requestAnimationFrame(loop);frame(ts)}
+function tick(){frame(performance.now())}
 function applyFx(){
  document.body.classList.toggle('noaur',!fxOpt('aurora'));
  const on=!REDUCED&&(fxOpt('rain')||fxOpt('floor'));
  F.cv.style.display=on?'block':'none';
- if(on&&!F.raf)F.raf=requestAnimationFrame(loop);
- if(!on&&F.raf){cancelAnimationFrame(F.raf);F.raf=0;F.cx.clearRect(0,0,F.w,F.h)}
+ if(on&&!F.raf){F.raf=requestAnimationFrame(loop);F.iv=setInterval(tick,33)}
+ if(!on&&F.raf){cancelAnimationFrame(F.raf);clearInterval(F.iv);F.raf=0;F.cx.clearRect(0,0,F.w,F.h)}
 }
 window.buildFxChecks=function(){
  const el=$('fxChecks');if(!el)return;
@@ -2960,6 +2953,7 @@ window.initV10=function(){
  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fxSize();moveHl(true)},150)});
  const b=$('boardCols');
  if(b){b.addEventListener('pointerdown',bdown);b.addEventListener('click',bclick)}
+ ['scroll','wheel','touchmove'].forEach(ev=>addEventListener(ev,tick,{passive:true,capture:true}));
  document.addEventListener('pointermove',bmove);
  document.addEventListener('pointerup',bup);
  document.addEventListener('pointercancel',bcancel);

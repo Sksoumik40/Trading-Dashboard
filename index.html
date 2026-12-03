@@ -976,6 +976,61 @@ button.ghost:hover,button.ghost.sel{border-color:var(--accent)!important}
 #intro::before{background:radial-gradient(600px 360px at 50% 46%,rgba(255,255,255,.06),transparent 70%)}
 th{color:#a0a0a5}
 .mbox{background:linear-gradient(180deg,#141416,#08080a)}
+
+/* ===== v19: Payoff Vault (PIN screen and page) ===== */
+#vlock{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:#020202;color:var(--text);opacity:0;overflow:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+#vlock::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(640px 380px at 50% 30%,rgba(255,255,255,.07),transparent 70%),radial-gradient(900px 500px at 50% 120%,rgba(42,165,168,.09),transparent 70%)}
+#vlock.show{display:flex;animation:vlIn 1.1s ease both}
+#vlock.out{animation:vlOut 1.25s ease both;pointer-events:none}
+@keyframes vlIn{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:none}}
+@keyframes vlOut{0%{opacity:1;filter:none;transform:none}100%{opacity:0;filter:blur(18px);transform:scale(1.04)}}
+.vl-in{position:relative;width:min(340px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:auto}
+.vl-ic{color:var(--accent);margin-bottom:6px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 45%,transparent));animation:vlFloat 4s ease-in-out infinite}
+@keyframes vlFloat{50%{transform:translateY(-4px)}}
+.vl-k{font-size:10px;letter-spacing:6px;color:var(--muted);font-weight:700;padding-left:6px}
+#vlock h2{font-family:var(--serif)!important;font-weight:700;font-size:30px;margin:8px 0 2px;letter-spacing:.3px}
+.vl-s{font-size:12.5px;color:var(--muted);min-height:34px;max-width:290px;line-height:1.4}
+.vl-dots{display:flex;gap:14px;justify-content:center;margin:12px 0 20px;min-height:14px}
+.vl-dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #4a4a52;background:transparent;transition:all .18s}
+.vl-dots i.on{background:var(--text);border-color:var(--text);box-shadow:0 0 10px rgba(255,255,255,.35);transform:scale(1.08)}
+#vlock.ok .vl-dots i{background:#2fa578;border-color:#2fa578;box-shadow:0 0 14px #2fa578}
+#vlock.ok .vl-ic{color:#2fa578;transition:color .4s}
+#vlock.ok .vl-s{color:#2fa578}
+#vlock.bad .vl-dots{animation:vlShake .5s}
+#vlock.bad .vl-dots i{border-color:#c23b55;background:#c23b55}
+@keyframes vlShake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.vl-pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}
+.vl-pad button{width:72px;height:72px;border-radius:50%;font-size:24px;font-weight:600;font-family:inherit;color:var(--text);cursor:pointer;border:1px solid #2e2e34;border-top-color:#44444b;background:radial-gradient(120% 60% at 50% -15%,rgba(255,255,255,.16),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.4)),#0a0a0c;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.8),0 8px 18px rgba(0,0,0,.6);transition:transform .12s,border-color .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vl-pad button:active{transform:scale(.92);border-color:var(--accent)}
+.vl-pad .vl-x{font-size:17px;color:var(--muted)}
+.vl-f{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px;min-height:44px}
+.vl-go{padding:11px 34px;border-radius:99px;border:0;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer;color:#04100c;background:linear-gradient(180deg,#4ad6a6,#1f8a66);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.6)}
+.vl-go:disabled{opacity:.35;cursor:default}
+.vl-lnk{background:none;border:0;color:var(--muted);font-size:12px;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vl-lnk:hover{color:var(--text)}
+body.vlocked #p-vault{visibility:hidden}
+/* page */
+.vtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.vrv>*{animation:vRise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.vrv>*:nth-child(1){animation-delay:1.0s}.vrv>*:nth-child(2){animation-delay:1.15s}.vrv>*:nth-child(3){animation-delay:1.3s}.vrv>*:nth-child(4){animation-delay:1.45s}.vrv>*:nth-child(5){animation-delay:1.6s}
+@keyframes vRise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.vform{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+.vform label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;min-width:0}
+.vform input{width:100%;min-width:0;padding:9px;font-size:13px}
+.vform .vwide{grid-column:1/-1}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:16px}
+.vc .vleft{text-align:right}
+.vc .vleft .value{font-size:22px}
+.vpaid{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.vpaid label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}
+.vpaid input{width:100%;padding:9px;font-size:15px;font-weight:700}
+.vmax{font-size:12px;text-align:right}
+input.vr{-webkit-appearance:none!important;appearance:none!important;width:100%!important;height:16px!important;padding:0!important;border-radius:99px!important;border:1px solid var(--line2)!important;margin:8px 0 2px!important;cursor:pointer;background:linear-gradient(90deg,var(--green),var(--accent)) 0 0/var(--p,0%) 100% no-repeat,#050506!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.8)!important;touch-action:pan-y}
+input.vr::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--text);border:4px solid var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent);cursor:grab}
+input.vr::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--text);border:4px solid var(--accent);cursor:grab}
+input.vr::-moz-range-track{background:transparent}
+@media(max-width:380px){.vl-pad{grid-template-columns:repeat(3,64px);gap:11px}.vl-pad button{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){#vlock.show,#vlock.out{animation-duration:.01s}.vrv>*{animation:none}.vl-ic{animation:none}}
 </style>
 </head>
 <body class="loading">
@@ -1012,6 +1067,7 @@ th{color:#a0a0a5}
     <button class="tab" data-p="money"><span class="ic">💳</span><span class="tl">Money Spent</span></button>
     <button class="tab" data-p="payouts"><span class="ic">💵</span><span class="tl">Payouts</span><span class="nbadge nz warn" id="nbPayouts"></span></button>
     <button class="tab" data-p="personal"><span class="ic">🏠</span><span class="tl">Withdrawals</span></button>
+    <button class="tab" data-p="vault"><span class="ic">🔐</span><span class="tl">Payoff Vault</span></button>
     <div class="ngl">INSIGHTS</div>
     <button class="tab" data-p="coach"><span class="ic">🧠</span><span class="tl">AI Coach</span><span class="nbadge nz warn" id="nbCoach"></span></button>
     <button class="tab" data-p="stats"><span class="ic">📈</span><span class="tl">Stats</span></button>
@@ -1033,8 +1089,6 @@ th{color:#a0a0a5}
 </div></nav>
 <main class="main">
 <div class="ticker"><div class="tk" id="tk"></div><div class="orbw" id="orbw"><i class="orb mini" id="orb2"></i><b id="orbT2">NQ…</b></div></div>
-
-
 
 
 
@@ -1192,6 +1246,9 @@ th{color:#a0a0a5}
     <div class="card"><details class="coll" data-k="payhist" open><summary><h2>Payout History</h2></summary><div class="scroll"><table id="tPay"></table></div></details></div>
   </div>
 </div>
+
+<!-- PAYOFF VAULT (locked) -->
+<div class="page" id="p-vault"><div id="vBody"></div></div>
 
 <!-- SPENDS AND WITHDRAWALS (personal) -->
 <div class="page" id="p-personal">
@@ -1464,7 +1521,7 @@ th{color:#a0a0a5}
 const FIRMS={
  'Lucid Trading':{types:['LucidMaxx','LucidFlex','LucidPro','LucidDaily','LucidDirect'],sizes:['25K','50K','100K','150K']},
  'Topstep':{types:['Trading Combine','Express Funded','Live Funded'],sizes:['50K','100K','150K']},
- 'Tradeify':{types:['Growth','Select','Lightning Funded'],sizes:['25K','50K','100K','150K']},
+ 'Tradeify':{types:['Growth','Select','Lightning Funded','Miami Soft DLL','Miami No DLL'],sizes:['25K','50K','100K','150K']},
  'Alpha Futures':{types:['Zero','Standard / Premium','Advanced','Direct'],sizes:['25K','50K','100K','150K']},
  'MyFundedFutures':{types:['Rapid','Rapid EOD','Pro','Builder'],sizes:['25K','50K','100K','150K']},
  'MyFundedPerps':{types:['Select','Prime','Signature','Elite'],sizes:['5K','10K','25K','50K','100K']},
@@ -1476,7 +1533,7 @@ const SZ=s=>parseFloat(s)*1000;
 const STD={'25K':[1000,1500],'50K':[2000,3000],'100K':[3000,6000],'150K':[4500,9000]};
 const LIM={
  'Topstep':{'*':{'50K':[2000,3000],'100K':[3000,6000],'150K':[4500,9000]}},
- 'Tradeify':{Growth:{'25K':[1000,1500],'50K':[2000,3000],'100K':[3500,6000],'150K':[5000,9000]},Select:{'25K':[1000,1500],'50K':[2000,3000],'100K':[3000,6000],'150K':[4500,9000]},'Lightning Funded':{'25K':[1000,0],'50K':[2000,0],'100K':[4000,0],'150K':[6000,0]}},
+ 'Tradeify':{Growth:{'25K':[1000,1500],'50K':[2000,3000],'100K':[3500,6000],'150K':[5000,9000]},Select:{'25K':[1000,1500],'50K':[2000,3000],'100K':[3000,6000],'150K':[4500,9000]},'Lightning Funded':{'25K':[1000,0],'50K':[2000,0],'100K':[4000,0],'150K':[6000,0]},'Miami Soft DLL':{'10K':[500,1250],'25K':[1000,2500],'50K':[1500,3500]},'Miami No DLL':{'10K':[500,1250],'25K':[1000,2500],'50K':[1500,3500]}},
  'Lucid Trading':{'*':{'25K':[1000,1250],'50K':[2000,3000],'100K':[3000,6000],'150K':[4500,9000]},LucidDirect:{'25K':[1000,0],'50K':[2000,0],'100K':[3500,0],'150K':[5000,0]}},
  'Alpha Futures':{Zero:{'25K':[1000,1500],'50K':[2000,3000],'100K':[3000,6000],'150K':[4500,9000]},'Standard / Premium':{'25K':[1000,1500],'50K':[2000,3000],'100K':[4000,6000],'150K':[6000,9000]},Advanced:{'25K':[875,2000],'50K':[1750,4000],'100K':[3500,8000],'150K':[5250,12000]},Direct:{'25K':[1000,0],'50K':[2000,0],'100K':[4000,0],'150K':[6000,0]}},
  'MyFundedFutures':{'*':STD},
@@ -1490,10 +1547,16 @@ function limits(f,t,s){
  else{const o=LIM[f]&&(LIM[f][t]||LIM[f]['*']);d=(o&&o[s])||null}
  if(f==='Alpha Futures'&&(t==='Direct'||(t==='Zero'&&s==='150K')||(t==='Advanced'&&s==='25K')))est=true;
  if(f==='Topstep'&&t==='Live Funded')est=true;
+ if(isMiami(f,t))est=true;
  if(!d){const z=SZ(s)||50000;d=[Math.round(z*0.04),Math.round(z*0.06)];est=true}
  return {dd:d[0],target:d[1],est};
 }
 const FUND_MAX=100000;
+/* Tradeify Inter Miami: micros only, static drawdown. Soft DLL pauses trading for the day. Sizes differ from the other Tradeify plans. */
+const TSIZES={'Tradeify':{'Miami Soft DLL':['10K','25K','50K'],'Miami No DLL':['10K','25K','50K']}};
+const TSEL={aSize:'aType',mSize:'mType',pSize:'pType'};
+const MIAMI_DLL={'10K':300,'25K':600,'50K':900};
+const isMiami=(f,t)=>f==='Tradeify'&&/^Miami/.test(t||'');
 const CONS=[0,20,30,40,50,55];
 const REASONS=['Daily loss limit','Trailing drawdown','Consistency rule','Tilt or revenge trading','Oversized position','Rule violation','Other'];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1514,7 +1577,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>{const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML.replace(/"/g,String.fromCharCode(38)+'quot;')};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};
 /* same storage keys as every earlier version, so nothing you entered is lost */
-let accts=load('pd_accts'),money=load('pd_money'),journal=load('pd_journal'),payouts=load('pd_payouts'),personal=load('pd_personal'),pnl=load('pd_pnl');
+let accts=load('pd_accts'),money=load('pd_money'),journal=load('pd_journal'),payouts=load('pd_payouts'),personal=load('pd_personal'),pnl=load('pd_pnl'),debts=load('pd_debts');
 function loadObj(k,def){try{const o=JSON.parse(localStorage.getItem(k));return Object.assign({},def,(o&&typeof o==='object'&&!Array.isArray(o))?o:{})}catch(e){return Object.assign({},def)}}
 let S=loadObj('pd_settings',{theme:'dark',accent:'#2aa5a8',goal:3000,hide:{}});
 if(!S.hide||typeof S.hide!=='object')S.hide={};
@@ -1561,6 +1624,7 @@ function saveAll(){
   localStorage.setItem('pd_journal',JSON.stringify(journal));
   localStorage.setItem('pd_personal',JSON.stringify(personal));
   localStorage.setItem('pd_pnl',JSON.stringify(pnl));
+  localStorage.setItem('pd_debts',JSON.stringify(debts));
  }catch(e){alert('Could not save in this browser. Use Backup data to keep a copy.')}
  if(typeof cloudDirty==='function')cloudDirty();
  if(typeof undoPush==='function')undoPush();
@@ -1577,12 +1641,13 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 /* dropdown helpers */
 function fillFirms(sel){sel.innerHTML=Object.keys(FIRMS).map(f=>`<option>${f}</option>`).join('')}
 function fillTypes(firmSel,typeSel){typeSel.innerHTML=FIRMS[firmSel.value].types.map(t=>`<option>${t}</option>`).join('')}
-function fillSizes(firmSel,sizeSel){sizeSel.innerHTML=FIRMS[firmSel.value].sizes.map(s=>`<option>${s}</option>`).join('')}
+function fillSizes(firmSel,sizeSel){const ts=TSEL[sizeSel.id]&&$(TSEL[sizeSel.id]),ov=TSIZES[firmSel.value]&&ts&&TSIZES[firmSel.value][ts.value];sizeSel.innerHTML=(ov||FIRMS[firmSel.value].sizes).map(s=>`<option>${s}</option>`).join('')}
 function wire(firmId,typeId,sizeId){
  const f=$(firmId);fillFirms(f);
  if(typeId)fillTypes(f,$(typeId));
  fillSizes(f,$(sizeId));
  f.onchange=()=>{if(typeId)fillTypes(f,$(typeId));fillSizes(f,$(sizeId))};
+ if(typeId)$(typeId).addEventListener('change',()=>fillSizes(f,$(sizeId)));
 }
 wire('aFirm','aType','aSize');
 wire('mFirm','mType','mSize');
@@ -1591,7 +1656,7 @@ wire('pFirm','pType','pSize');
 $('aReason').innerHTML='<option value="">Not set</option>'+REASONS.map(r=>`<option>${r}</option>`).join('');
 $('fFirm').innerHTML='<option value="">All firms</option>'+Object.keys(FIRMS).map(f=>`<option>${f}</option>`).join('');
 $('fOut').innerHTML='<option value="">All outcomes</option>'+Object.keys(OUTCOMES).map(k=>`<option value="${k}">${OUTCOMES[k]}</option>`).join('');
-function updateLim(){const L=limits($('aFirm').value,$('aType').value,$('aSize').value);$('aLim').textContent='Starting limits for the sliders: drawdown '+fmt0(L.dd)+(L.target?', profit target '+fmt0(L.target):', no profit target')+(L.est?' (an estimate, please check with the firm)':'')+'. You can edit them on the Evals, Funded or Live tab.'}
+function updateLim(){const L=limits($('aFirm').value,$('aType').value,$('aSize').value);$('aLim').textContent='Starting limits for the sliders: drawdown '+fmt0(L.dd)+(L.target?', profit target '+fmt0(L.target):', no profit target')+(L.est?' (an estimate, please check with the firm)':'')+(isMiami($('aFirm').value,$('aType').value)?'. Miami: static drawdown, micros only'+(/Soft/.test($('aType').value)&&MIAMI_DLL[$('aSize').value]?', soft daily loss limit '+fmt0(MIAMI_DLL[$('aSize').value])+' (pauses trading for the day, does not fail the account)':', no daily loss limit'):'')+'. You can edit them on the Evals, Funded or Live tab.'}
 ['aDate','mDate','pDate','xDate'].forEach(id=>$(id).value=todayS);
 
 /* helpers */
@@ -1620,7 +1685,7 @@ function fillAcctSelects(){
 function priceHint(){
  const f=$('mFirm').value,t=$('mType').value,s=$('mSize').value;
  const p=PRICES[f]&&PRICES[f][t]&&PRICES[f][t][s];
- $('mHint').textContent=p?'FTMO list price: $'+p[0]+' per month, reset $'+p[1]+'. No activation fee. Confirm the final price at FTMO checkout.':(window.maxxHint?window.maxxHint(f,t,s):'');
+ $('mHint').textContent=p?'FTMO list price: $'+p[0]+' per month, reset $'+p[1]+'. No activation fee. Confirm the final price at FTMO checkout.':((window.maxxHint?window.maxxHint(f,t,s):'')||(window.miamiHint?window.miamiHint(f,t,s):''));
 }
 ['mFirm','mType','mSize'].forEach(id=>$(id).addEventListener('change',priceHint));
 priceHint();
@@ -1661,8 +1726,8 @@ function autofill(acctId,firmId,typeId,sizeId){
   if(!a)return;
   $(firmId).value=a.firm;
   if(typeId)fillTypes($(firmId),$(typeId));
-  fillSizes($(firmId),$(sizeId));
   if(typeId)$(typeId).value=a.type;
+  fillSizes($(firmId),$(sizeId));
   $(sizeId).value=a.size;
   priceHint();
  });
@@ -1705,7 +1770,7 @@ function calMove(n){calDate.setMonth(calDate.getMonth()+n);render()}
 
 /* backup and restore. Restore only ADDS entries that are missing, it never overwrites. */
 function exportData(){
- const blob=new Blob([JSON.stringify({accts,money,payouts,personal,journal,pnl,settings:S},null,2)],{type:'application/json'});
+ const blob=new Blob([JSON.stringify({accts,money,payouts,personal,journal,pnl,debts,settings:S},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='prop-desk-backup-'+todayS+'.json';a.click();
 }
 $('importFile').addEventListener('change',e=>{
@@ -1716,7 +1781,7 @@ $('importFile').addEventListener('change',e=>{
    const d=JSON.parse(r.result);
    const merge=(mine,theirs)=>{const have=new Set(mine.map(x=>String(x.id)));let add=0;(Array.isArray(theirs)?theirs:[]).forEach(x=>{if(x&&x.id!==undefined&&!have.has(String(x.id))){mine.push(x);have.add(String(x.id));add++}});return add};
    let n=0;
-   n+=merge(accts,d.accts);n+=merge(money,d.money);n+=merge(payouts,d.payouts);n+=merge(personal,d.personal);n+=merge(journal,d.journal);n+=merge(pnl,d.pnl);
+   n+=merge(accts,d.accts);n+=merge(money,d.money);n+=merge(payouts,d.payouts);n+=merge(personal,d.personal);n+=merge(journal,d.journal);n+=merge(pnl,d.pnl);n+=merge(debts,d.debts);
    if(d.settings&&!localStorage.getItem('pd_settings'))S=Object.assign(S,d.settings);
    migrate();
    saveAll();
@@ -2161,7 +2226,6 @@ function renderCharts(T){
 
 
 
-
   
 /* ===== PART 5: sliders, advisor, goals, forecast, settings, print ===== */
 const PAL=['#2fa578','#c23b55','#6f8ad8','#3d82c4','#8a6fd1','#c4714a'];
@@ -2326,7 +2390,7 @@ function adviceAll(){
  const out=[];
  Object.keys(FIRMS).forEach(f=>FIRMS[f].types.forEach(t=>{
   if(/Express Funded|Live Funded/.test(t))return;
-  if(f==='Vest Markets'||f==='Lucid Trading')return;
+  if(f==='Vest Markets'||f==='Lucid Trading'||isMiami(f,t))return;
   const l=accts.filter(a=>a.firm===f&&a.type===t);
   const pass=l.filter(a=>a.passed).length,ef=l.filter(a=>a.stage==='failed'&&!a.passed).length,dec=pass+ef;
   const pays=sum(PAY.filter(p=>p.firm===f&&p.type===t).map(p=>p.amt));
@@ -2441,6 +2505,7 @@ function printReport(){
  $('rep').innerHTML=`<div class="rp"><div class="rp-head"><div><h1>Prop Desk report</h1><p>Soumik Kundu · ${new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p></div></div><div class="rp-tiles">${tiles}</div><h2>By firm</h2><table><tr><th>Firm</th><th>Accts</th><th>Passed</th><th>Pass rate</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${firmRows}</table><h2>Active accounts</h2><table><tr><th>Name</th><th>Type</th><th>Size</th><th>Outcome</th><th>Spent</th><th>Payouts</th><th>Net</th></tr>${accRows}</table><h2>Month by month</h2><table><tr><th>Month</th><th>Spent</th><th>Payouts</th><th>Withdrawn</th><th>True net</th></tr>${monRows}</table><p class="rp-foot">True net profit = payouts received minus account costs minus personal withdrawals.</p></div>`;
  setTimeout(()=>window.print(),80);
 }
+
 
 
 
@@ -2956,6 +3021,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeSh
 
 
 
+
   
 /* ===== PART 7: effects. Day mood, banner quotes, animated logo, parallax background, waterfall chart, coin rain, pass celebration, auto theme ===== */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3099,6 +3165,8 @@ function initFx(){
  },60000);
  setTimeout(()=>document.body.classList.remove('loading'),900);
 }
+
+
 
 
 
@@ -3884,7 +3952,6 @@ window.initV10b=function(){
 
 
 
-
   
 /* ===== PART 11: v12 drawdown engine, two-way slider, danger meter, dials, clocks, treemap, count-up, logos, money flow, install ===== */
 (function(){
@@ -3901,8 +3968,8 @@ const RULES={
 };
 const FIRMRULE={'Topstep':'eod0','Alpha Futures':'eod0','Lucid Trading':'eod100','Tradeify':'eod100','MyFundedFutures':'eod100'};
 const isMaxx=a=>a.firm==='Lucid Trading'&&a.type==='LucidMaxx';
-const ruleKey=(a,stage)=>(a.ddRule&&RULES[a.ddRule])?a.ddRule:((isMaxx(a)&&stage&&stage!=='eval')?'static':(FIRMRULE[a.firm]||'static'));
-const ruleEst=a=>!a.ddRule&&!FIRMRULE[a.firm];
+const ruleKey=(a,stage)=>(a.ddRule&&RULES[a.ddRule])?a.ddRule:(((isMaxx(a)&&stage&&stage!=='eval')||isMiami(a.firm,a.type))?'static':(FIRMRULE[a.firm]||'static'));
+const ruleEst=a=>!a.ddRule&&!FIRMRULE[a.firm]&&!isMiami(a.firm,a.type);
 const entriesFor=(a,stage)=>pnl.filter(x=>String(x.acct)===String(a.id)&&x.phase===stage&&(stage!=='eval'||!a.s2||(x.date||'')>=a.s2));
 
 /* each day's total counts as that day's close. The floor only rises on a new closing high, never falls, and stops at the lock point. */
@@ -4303,6 +4370,7 @@ window.initV12=function(){
  if(typeof applySettings==='function')applySettings();
 };
 })();
+
 
 
 
@@ -4989,7 +5057,6 @@ window.initV12=function(){
 
 
 
-
   
 /* ===== PART 14: v13 LucidMaxx, buy list, break-even, mistake ledger, pattern memory, daily briefing, weekly one thing ===== */
 (function(){
@@ -5181,7 +5248,6 @@ window.initV12=function(){
 
 
 
-
   
 /* ===== PART 15: v15 look migration, collapsible histories, spending and payout period summaries ===== */
 (function(){
@@ -5230,6 +5296,290 @@ window.initV12=function(){
 };
 })();
 
+/* ===== PART 15 (continued): Payoff Vault, a PIN-locked page for balances you are paying down ===== */
+(function(){
+const V={msg:'',unlocked:false,mode:'unlock',pin:'',first:'',fails:0,until:0,idle:0};
+const $v=id=>document.getElementById(id);
+const r2=n=>Math.round(n*100)/100;
+const num=x=>{const n=parseFloat(x);return isFinite(n)?n:0};
+const LOCK_SVG='<svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="21" width="30" height="21" rx="6"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="31" r="2.6" fill="currentColor"/><path d="M24 33.5v4"/></svg>';
+/* ---------- data ---------- */
+const dList=()=>Array.isArray(debts)?debts:(debts=[]);
+const byId=id=>dList().find(d=>String(d.id)===String(id));
+const paidOf=d=>{const raw=num(d.base)+(d.log||[]).reduce((s,x)=>s+num(x.amt),0);return Math.max(0,Math.min(num(d.total),r2(raw)))};
+const leftOf=d=>Math.max(0,r2(num(d.total)-paidOf(d)));
+function saveDebts(){
+ try{localStorage.setItem('pd_debts',JSON.stringify(debts))}catch(e){alert('Could not save in this browser. Use Backup data to keep a copy.')}
+ if(typeof cloudDirty==='function')cloudDirty();
+}
+/* ---------- PIN storage (per device) ---------- */
+const getPin=()=>{try{return JSON.parse(localStorage.getItem('pd_vault')||'null')}catch(e){return null}};
+const setPin=o=>{try{if(o)localStorage.setItem('pd_vault',JSON.stringify(o));else localStorage.removeItem('pd_vault')}catch(e){}};
+async function hp(pin,salt,m){
+ if(m!=='f'){
+  try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin+':pd'));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
+ }
+ let h=5381;const s=salt+':'+pin;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'f'+(h>>>0).toString(16);
+}
+/* ---------- lock screen ---------- */
+function buildLock(){
+ if($v('vlock'))return;
+ const d=document.createElement('div');d.id='vlock';
+ d.innerHTML='<div class="vl-in"><div class="vl-ic">'+LOCK_SVG+'</div><div class="vl-k">PAYOFF VAULT</div><h2 id="vlH"></h2><div class="vl-s" id="vlS"></div><div class="vl-dots" id="vlD"></div>'
+  +'<div class="vl-pad" id="vlP">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" data-d="'+n+'">'+n+'</button>').join('')+'<button type="button" class="vl-x" data-a="back" aria-label="Back to dashboard">✕</button><button type="button" data-d="0">0</button><button type="button" class="vl-x" data-a="del" aria-label="Delete">⌫</button></div>'
+  +'<div class="vl-f"><button type="button" class="vl-go" id="vlGo" data-a="go">Continue</button><button type="button" class="vl-lnk" id="vlForgot" data-a="forgot">Forgot PIN?</button></div></div>';
+ document.body.appendChild(d);
+ d.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d!==undefined)lkDigit(b.dataset.d);
+  else if(b.dataset.a==='del')lkDel();
+  else if(b.dataset.a==='back')lkBack();
+  else if(b.dataset.a==='go')lkGo();
+  else if(b.dataset.a==='forgot')lkForgot();
+ });
+}
+const maxLen=()=>V.mode==='setup1'?8:(V.mode==='setup2'?V.first.length:((getPin()||{}).len||4));
+function lkPaint(){
+ const H=$v('vlH'),S=$v('vlS'),D=$v('vlD'),G=$v('vlGo'),F=$v('vlForgot');if(!H)return;
+ const m=V.mode;
+ H.textContent=m==='unlock'?'Welcome back, Soumik':m==='setup1'?'Create your PIN':'Confirm your PIN';
+ const left=Math.ceil((V.until-Date.now())/1000);
+ S.textContent=left>0?'Too many tries. Wait '+left+' seconds.':V.msg?V.msg:m==='unlock'?'Enter your PIN to open the vault':m==='setup1'?'Choose 4 to 8 digits. You will enter it each time you open this page.':'Enter the same PIN once more';
+ const n=m==='setup1'?Math.max(4,V.pin.length):maxLen();
+ let h='';for(let i=0;i<n;i++)h+='<i class="'+(i<V.pin.length?'on':'')+'"></i>';
+ D.innerHTML=h;
+ G.style.display=m==='setup1'?'':'none';G.disabled=V.pin.length<4;
+ F.style.display=m==='unlock'?'':'none';
+}
+function lkShow(mode){
+ buildLock();
+ V.mode=mode;V.pin='';V.first='';V.msg='';
+ const L=$v('vlock');L.classList.remove('out','ok','bad');L.classList.add('show');
+ document.body.classList.add('vlocked');
+ lkPaint();
+}
+function lkHide(){const L=$v('vlock');if(L){L.classList.remove('show','out','ok','bad')}document.body.classList.remove('vlocked')}
+function lkDigit(d){
+ if(Date.now()<V.until)return;
+ V.msg='';
+ if(V.pin.length>=maxLen())return;
+ V.pin+=d;lkPaint();
+ if(V.mode!=='setup1'&&V.pin.length===maxLen())setTimeout(lkGo,140);
+}
+function lkDel(){if(V.pin.length){V.pin=V.pin.slice(0,-1);lkPaint()}}
+function lkBack(){lkHide();V.pin='';V.first='';const t=document.querySelector('.tab[data-p="dash"]');if(t)t.click()}
+function lkBad(msg){
+ const L=$v('vlock');L.classList.add('bad');
+ setTimeout(()=>{L.classList.remove('bad');V.pin='';lkPaint()},520);
+ V.msg=msg||'';if(msg){$v('vlS').textContent=msg}
+}
+async function lkGo(){
+ if(Date.now()<V.until)return;
+ const m=V.mode;
+ if(m==='setup1'){
+  if(V.pin.length<4)return;
+  V.first=V.pin;V.pin='';V.mode='setup2';lkPaint();return;
+ }
+ if(m==='setup2'){
+  if(V.pin!==V.first){V.mode='setup1';lkBad('Those did not match. Start again.');setTimeout(()=>{V.first='';lkPaint()},560);return}
+  const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  const m2=(window.crypto&&crypto.subtle)?'s':'f';
+  const hash=await hp(V.pin,salt,m2);
+  setPin({salt,hash,len:V.pin.length,m:m2});
+  lkOk();return;
+ }
+ const P=getPin();if(!P){lkShow('setup1');return}
+ const hash=await hp(V.pin,P.salt,P.m);
+ if(hash===P.hash){V.fails=0;lkOk()}
+ else{
+  V.fails++;
+  if(V.fails>=5){V.until=Date.now()+30000;V.fails=0;const t=setInterval(()=>{lkPaint();if(Date.now()>=V.until)clearInterval(t)},1000)}
+  lkBad(V.fails?'That is not the PIN. Try again.':null);
+ }
+}
+function lkOk(){
+ const L=$v('vlock');L.classList.add('ok');
+ $v('vlS').textContent='Unlocked';
+ V.unlocked=true;
+ setTimeout(()=>{L.classList.add('out');buildPage();paintDyn(true)},650);
+ setTimeout(()=>{lkHide()},1900);
+ bump();
+}
+function lkForgot(){
+ if(!confirm('Reset your PIN? Your balances stay saved. You will choose a new PIN next.'))return;
+ setPin(null);lkShow('setup1');
+}
+document.addEventListener('keydown',e=>{
+ const L=$v('vlock');if(!L||!L.classList.contains('show'))return;
+ if(/^[0-9]$/.test(e.key)){lkDigit(e.key);e.preventDefault()}
+ else if(e.key==='Backspace'){lkDel();e.preventDefault()}
+ else if(e.key==='Enter'){if(V.mode==='setup1')lkGo();e.preventDefault()}
+ else if(e.key==='Escape'){lkBack()}
+});
+/* ---------- open and lock ---------- */
+function vOpen(){
+ if(V.unlocked){buildPage();paintDyn();bump();return}
+ const body=$v('vBody');if(body)body.innerHTML='';
+ lkShow(getPin()?'unlock':'setup1');
+}
+function vLock(){
+ V.unlocked=false;const b=$v('vBody');if(b)b.innerHTML='';
+ clearTimeout(V.idle);
+}
+function vLeave(){if(V.unlocked)vLock();lkHide()}
+function bump(){clearTimeout(V.idle);V.idle=setTimeout(()=>{if(V.unlocked&&$v('p-vault')&&$v('p-vault').classList.contains('active')){vLock();vOpen()}},5*60*1000)}
+window.vaultLockNow=()=>{vLock();const t=document.querySelector('.tab[data-p="dash"]');if(t)t.click()};
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&V.unlocked){vLock();const p=$v('p-vault');if(p&&p.classList.contains('active'))setTimeout(()=>{if(!V.unlocked)lkShow(getPin()?'unlock':'setup1')},0)}
+});
+['click','keydown','input','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(V.unlocked)bump()},{passive:true}));
+/* ---------- page ---------- */
+function buildPage(){
+ const b=$v('vBody');if(!b||b.dataset.built==='1'&&b.firstChild)return;
+ b.dataset.built='1';
+ b.innerHTML='<div class="vrv">'
+  +'<div class="ptitle vtop"><div><h1>Payoff Vault</h1><p>Balances you are paying down. Private and locked behind your PIN. Nothing here is counted in your trading numbers.</p></div><button class="ghost sm" onclick="vaultLockNow()">🔒 Lock now</button></div>'
+  +'<div class="grid" id="vSum"></div>'
+  +'<div class="card" style="margin-bottom:16px"><h2>Add a balance</h2><form id="vForm" class="vform" autocomplete="off">'
+  +'<label>Name<input id="vfN" type="text" placeholder="Name" required maxlength="60"></label>'
+  +'<label>Total amount $<input id="vfT" type="number" step="0.01" min="0.01" placeholder="0.00" required></label>'
+  +'<label>Interest rate %<input id="vfR" type="number" step="0.01" min="0" placeholder="Optional"></label>'
+  +'<label>Already paid $<input id="vfB" type="number" step="0.01" min="0" placeholder="Optional"></label>'
+  +'<label>Minimum payment $<input id="vfM" type="number" step="0.01" min="0" placeholder="Optional"></label>'
+  +'<label>Date started<input id="vfD" type="date"></label>'
+  +'<label class="vwide">Note<input id="vfO" type="text" placeholder="Optional, like the due date or anything to remember" maxlength="160"></label>'
+  +'<button class="btn vwide" type="submit">Add balance</button></form></div>'
+  +'<div class="card" style="margin-bottom:16px"><h2>All balances</h2><p class="muted" style="margin:0 0 10px">Each dial shows how much is still left. It drops as you pay. Tap a dial to jump to that balance.</p><div class="dials" id="vDials"></div></div>'
+  +'<div class="vcards" id="vCards"></div></div>';
+ $v('vfD').value=todayS;
+ $v('vForm').onsubmit=vAdd;
+ $v('vDials').onclick=e=>{const d=e.target.closest('.dial');if(!d)return;const c=$v('vc-'+d.dataset.id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})};
+}
+function vDialSvg(d,val){
+ const tot=num(d.total),paid=val===undefined?paidOf(d):Math.max(0,Math.min(tot,val)),left=Math.max(0,tot-paid),r=tot>0?left/tot:0;
+ const cx=60,cy=62,a1=Math.PI+r*Math.PI,col=r<=0?GREEN:r>0.66?RED:r>0.33?GOLD:GREEN;
+ const P=a=>[cx+46*Math.cos(a),cy+46*Math.sin(a)];
+ const arc=(a0,a1)=>{const s=P(a0),e=P(a1);return `M${s[0].toFixed(1)} ${s[1].toFixed(1)} A46 46 0 ${(a1-a0)>Math.PI?1:0} 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
+ const nx=cx+40*Math.cos(a1),ny=cy+40*Math.sin(a1);
+ const full=r<=0;
+ return `<svg viewBox="0 0 120 76"><path d="${arc(Math.PI,2*Math.PI-0.0001)}" fill="none" style="stroke:var(--line2)" stroke-width="11" stroke-linecap="round"/>${full?`<path d="${arc(Math.PI,2*Math.PI-0.0001)}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${col})"/>`:(r>0.01?`<path d="${arc(Math.PI,a1)}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${col})"/>`:'')}<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" style="stroke:var(--text)" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4.5" style="fill:var(--text)"/><text x="${cx}" y="${cy-16}" text-anchor="middle" font-size="15" font-weight="900" style="fill:var(--text)">${full?'Paid':Math.round(r*100)+'%'}</text></svg>`;
+}
+const sorted=()=>{const L=dList().slice();return L.filter(d=>leftOf(d)>0).concat(L.filter(d=>leftOf(d)<=0))};
+function sumHtml(ov){
+ const L=dList();
+ let tot=0,paid=0,off=0;
+ L.forEach(d=>{const t=num(d.total),p=(ov&&String(ov.id)===String(d.id))?Math.max(0,Math.min(t,ov.val)):paidOf(d);tot+=t;paid+=p;if(t-p<=0.004)off++});
+ const left=Math.max(0,tot-paid),pct=tot>0?Math.round(paid/tot*100):0;
+ const c=(l,v,cl)=>`<div class="card"><div class="label">${l}</div><div class="value ${cl||''}">${v}</div></div>`;
+ return c('Total still owed',fmt(left),left>0?'neg':'pos')+c('Paid so far',fmt(paid),'pos')+c('All balances together',fmt(tot))+c('Progress',pct+'%'+(L.length?'<span class="muted" style="font-size:12px;font-weight:600"> · '+off+' of '+L.length+' paid off</span>':''));
+}
+function cardHtml(d){
+ const t=num(d.total),p=paidOf(d),left=leftOf(d),step=t>=200?1:0.01;
+ const log=(d.log||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.id-a.id));
+ const rows=log.map(x=>`<div class="rowp" style="grid-template-columns:92px 1fr 100px 28px"><span>${esc(x.date||'')}</span><span class="muted">${x.adj?'Slider or amount edit':'Payment'}</span><b class="${num(x.amt)>=0?'pos':'neg'}">${num(x.amt)>=0?'+':'-'}${fmt(Math.abs(num(x.amt)))}</b><button class="ghost sm" onclick="vDelLog(${d.id},${x.id})" title="Remove this entry">✕</button></div>`).join('')||'<p class="muted">No payments yet.</p>';
+ return `<div class="pc vc" id="vc-${d.id}">
+  <div class="top"><div><b style="font-size:15px">${esc(d.name)}</b><div class="muted">${(d.rate===''||d.rate===undefined||d.rate===null)?'No rate entered':num(d.rate)+'% interest'}${num(d.minPay)>0?' · Minimum '+fmt(num(d.minPay)):''}${d.date?' · Started '+esc(d.date):''}</div>${d.note?`<div class="muted" style="margin-top:2px">${esc(d.note)}</div>`:''}</div><div class="vleft"><div class="label">Still owed</div><div class="value ${left>0?'neg':'pos'}" data-v="left">${left>0?fmt(left):'Paid off'}</div></div></div>
+  <div class="vpaid"><label>Paid so far $<input type="number" step="${step}" min="0" max="${t}" value="${p}" data-v="num" oninput="vLive(${d.id},this.value,'n')" onchange="vCommit(${d.id},this.value)"></label><div class="vmax muted">Out of <b>${fmt(t)}</b> <span data-v="pct">${t>0?Math.round(p/t*100):0}% paid</span></div></div>
+  <input class="vr" type="range" min="0" max="${t}" step="${step}" value="${p}" data-v="rng" style="--p:${t>0?p/t*100:0}%" oninput="vLive(${d.id},this.value,'r')" onchange="vCommit(${d.id},this.value)" aria-label="Paid so far">
+  <div class="sl-l"><span>$0</span><span>${fmt(t)} total</span></div>
+  <form class="inl" onsubmit="vPay(event,${d.id})"><input type="date" id="vpd${d.id}" value="${todayS}"><input type="number" step="0.01" min="0.01" id="vpa${d.id}" placeholder="Payment amount" required><button class="btn" type="submit">Log payment</button></form>
+  <details data-k="log${d.id}"><summary>Payments and changes (${log.length})</summary>${rows}</details>
+  <details data-k="ed${d.id}"><summary>Edit details</summary>
+   <form class="vform" onsubmit="vSave(event,${d.id})" style="margin-top:8px">
+    <label>Name<input name="n" type="text" value="${esc(d.name)}" required maxlength="60"></label>
+    <label>Total amount $<input name="t" type="number" step="0.01" min="0.01" value="${t}" required></label>
+    <label>Interest rate %<input name="r" type="number" step="0.01" min="0" value="${d.rate===undefined||d.rate===null?'':esc(d.rate)}" placeholder="Optional"></label>
+    <label>Minimum payment $<input name="m" type="number" step="0.01" min="0" value="${num(d.minPay)||''}" placeholder="Optional"></label>
+    <label>Date started<input name="d" type="date" value="${esc(d.date||'')}"></label>
+    <label class="vwide">Note<input name="o" type="text" value="${esc(d.note||'')}" maxlength="160" placeholder="Optional"></label>
+    <button class="btn" type="submit">Save changes</button><button class="ghost" type="button" onclick="vDelete(${d.id})">Delete this balance</button>
+   </form></details>
+ </div>`;
+}
+function paintDyn(reveal){
+ const b=$v('vBody');if(!b||!V.unlocked||!$v('vSum'))return;
+ const open=[...b.querySelectorAll('details[open]')].map(x=>x.dataset.k);
+ $v('vSum').innerHTML=sumHtml();
+ const L=sorted();
+ $v('vDials').innerHTML=L.length?L.map(d=>`<div class="dial" data-id="${d.id}" id="vdial-${d.id}" title="Tap to jump to this balance">${vDialSvg(d)}<div class="dn">${esc(d.name)}</div><div class="ds" data-v="ds">${leftOf(d)>0?fmt0(leftOf(d))+' left':'Paid off'}</div></div>`).join(''):'<p class="muted">Nothing here yet. Add your first balance above and its dial appears here.</p>';
+ $v('vCards').innerHTML=L.length?L.map(cardHtml).join(''):'';
+ open.forEach(k=>{const el=b.querySelector('details[data-k="'+k+'"]');if(el)el.open=true});
+}
+/* live preview while sliding or typing: moves the slider, number, dial and totals together */
+window.vLive=function(id,raw,from){
+ const d=byId(id);if(!d)return;
+ const t=num(d.total);let v=Math.max(0,Math.min(t,num(raw)));
+ const c=$v('vc-'+id);if(!c)return;
+ const rng=c.querySelector('[data-v="rng"]'),nm=c.querySelector('[data-v="num"]');
+ if(from==='n'){rng.value=v}else{nm.value=v}
+ rng.style.setProperty('--p',(t>0?v/t*100:0)+'%');
+ const left=Math.max(0,r2(t-v));
+ const L=c.querySelector('[data-v="left"]');L.textContent=left>0?fmt(left):'Paid off';L.className='value '+(left>0?'neg':'pos');
+ c.querySelector('[data-v="pct"]').textContent=(t>0?Math.round(v/t*100):0)+'% paid';
+ const dl=$v('vdial-'+id);if(dl){dl.querySelector('svg').outerHTML=vDialSvg(d,v);dl.querySelector('[data-v="ds"]').textContent=left>0?fmt0(left)+' left':'Paid off'}
+ $v('vSum').innerHTML=sumHtml({id,val:v});
+};
+window.vCommit=function(id,raw){
+ const d=byId(id);if(!d)return;
+ const t=num(d.total),v=r2(Math.max(0,Math.min(t,num(raw)))),cur=paidOf(d),delta=r2(v-cur);
+ if(Math.abs(delta)>=0.005){
+  d.log=d.log||[];d.log.push({id:Date.now()+Math.floor(Math.random()*999),date:todayS,amt:delta,adj:true});
+  saveDebts();
+ }
+ paintDyn();
+};
+window.vPay=function(e,id){
+ e.preventDefault();const d=byId(id);if(!d)return;
+ let a=r2(num($v('vpa'+id).value));const dt=$v('vpd'+id).value||todayS;
+ if(a<=0)return;
+ const left=leftOf(d);
+ if(a>left){a=left;if(typeof toast==='function')toast('Capped at what was left: '+fmt(left))}
+ if(a<=0){if(typeof toast==='function')toast('This balance is already paid off');return}
+ d.log=d.log||[];d.log.push({id:Date.now()+Math.floor(Math.random()*999),date:dt,amt:a});
+ saveDebts();paintDyn();
+};
+window.vDelLog=function(id,lid){
+ const d=byId(id);if(!d||!confirm('Remove this entry? The paid amount goes back accordingly.'))return;
+ d.log=(d.log||[]).filter(x=>String(x.id)!==String(lid));saveDebts();paintDyn();
+};
+window.vSave=function(e,id){
+ e.preventDefault();const d=byId(id),f=e.target;if(!d)return;
+ d.name=f.n.value.trim()||d.name;d.total=r2(Math.max(0.01,num(f.t.value)));d.rate=f.r.value===''?'':num(f.r.value);d.minPay=f.m.value===''?'':num(f.m.value);d.date=f.d.value||'';d.note=f.o.value.trim();
+ saveDebts();paintDyn();
+};
+window.vDelete=function(id){
+ const d=byId(id);if(!d||!confirm('Delete "'+d.name+'" and its payment history? This cannot be undone.'))return;
+ debts=dList().filter(x=>String(x.id)!==String(id));saveDebts();paintDyn();
+};
+function vAdd(e){
+ e.preventDefault();
+ const name=$v('vfN').value.trim(),total=r2(num($v('vfT').value));
+ if(!name||total<=0)return;
+ const base=Math.min(total,r2(num($v('vfB').value)));
+ const rate=$v('vfR').value===''?'':num($v('vfR').value),minPay=$v('vfM').value===''?'':num($v('vfM').value);
+ dList().push({id:Date.now()+Math.floor(Math.random()*999),name,total,rate,minPay,base,date:$v('vfD').value||todayS,note:$v('vfO').value.trim(),log:[]});
+ saveDebts();
+ ['vfN','vfT','vfR','vfB','vfM','vfO'].forEach(i=>$v(i).value='');
+ paintDyn();
+}
+/* keep in step with cloud updates, but never while a slider or box is being used */
+const _pv19=window.paintV12;
+window.paintV12=function(){
+ if(_pv19)_pv19.apply(this,arguments);
+ try{const b=$v('vBody');if(V.unlocked&&b&&!(document.activeElement&&b.contains(document.activeElement)))paintDyn()}catch(e){console.error('vault',e)}
+};
+/* tab clicks: opening the vault asks for the PIN, leaving it locks again */
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p==='vault')vOpen();else vLeave()}));
+})();
+(function(){
+window.miamiHint=function(f,t,s){
+ if(!(f==='Tradeify'&&/^Miami/.test(t||'')))return '';
+ const L=limits(f,t,s);
+ return 'Inter Miami '+s+': static drawdown '+fmt0(L.dd)+', profit target about '+fmt0(L.target)+(/Soft/.test(t)&&MIAMI_DLL[s]?', soft daily loss limit '+fmt0(MIAMI_DLL[s]):', no daily loss limit')+'. Micros only. Prices change with version and discount codes, so enter what you actually paid.';
+};
+})();
+
+
 
 
 
@@ -5252,9 +5602,9 @@ const cloud={client:null,sig:'',user:null,busy:false,again:false,status:'off',ms
 const cloudSave=()=>{try{localStorage.setItem('pd_cloud',JSON.stringify(CC))}catch(e){}};
 const isDirty=()=>{try{return localStorage.getItem('pd_cloud_dirty')==='1'}catch(e){return false}};
 const setDirty=v=>{try{if(v)localStorage.setItem('pd_cloud_dirty','1');else localStorage.removeItem('pd_cloud_dirty')}catch(e){}};
-const CKEYS=['accts','money','payouts','personal','journal','pnl'];
-const getArr=k=>({accts,money,payouts,personal,journal,pnl})[k];
-function setArr(k,v){if(k==='accts')accts=v;else if(k==='money')money=v;else if(k==='payouts')payouts=v;else if(k==='personal')personal=v;else if(k==='journal')journal=v;else pnl=v}
+const CKEYS=['accts','money','payouts','personal','journal','pnl','debts'];
+const getArr=k=>({accts,money,payouts,personal,journal,pnl,debts})[k];
+function setArr(k,v){if(k==='accts')accts=v;else if(k==='money')money=v;else if(k==='payouts')payouts=v;else if(k==='personal')personal=v;else if(k==='journal')journal=v;else if(k==='pnl')pnl=v;else debts=v}
 function cloudPayload(){const o={v:7,goal:S.goal};CKEYS.forEach(k=>{o[k]=getArr(k)});return o}
 function persistLocal(){
  try{CKEYS.forEach(k=>localStorage.setItem('pd_'+k,JSON.stringify(getArr(k))));localStorage.setItem('pd_settings',JSON.stringify(S))}catch(e){}
@@ -5275,7 +5625,7 @@ function mergeIn(d){
 }
 function applyRemote(d){
  backupLocal('before cloud update');
- CKEYS.forEach(k=>setArr(k,Array.isArray(d[k])?d[k]:[]));
+ CKEYS.forEach(k=>{if(k==='debts'&&!Array.isArray(d[k]))return;setArr(k,Array.isArray(d[k])?d[k]:[])});
  if(d.goal!=null)S.goal=d.goal;
  migrate();if(typeof sortAccts==='function')sortAccts();persistLocal();if(typeof undoRebase==='function')undoRebase();render();
 }
@@ -5409,6 +5759,7 @@ if(window.initV12)window.initV12();
 </script>
 </body>
 </html>
+
 
 
 

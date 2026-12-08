@@ -1064,11 +1064,10 @@ input.vr::-moz-range-track{background:transparent}
 .vform .dd{flex:0 0 auto;width:100%}
 
 /* ===== v21: glowing and dimmed cards, candles, flip dials, payoff ring, golden hour ===== */
-.pc.v21g{border-color:#2fa578!important;animation:v21glow 3.2s ease-in-out infinite}
-.pc.v21g::after{content:'NEAR PASSING';position:absolute;top:10px;right:12px;font-size:8.5px;letter-spacing:1.6px;font-weight:800;color:#7be0b4;background:rgba(47,165,120,.16);border:1px solid rgba(47,165,120,.4);padding:2px 7px;border-radius:99px}
-@keyframes v21glow{0%,100%{filter:drop-shadow(0 0 5px rgba(47,165,120,.35))}50%{filter:drop-shadow(0 0 20px rgba(47,165,120,.7))}}
+.pc.v21g{border-color:#2fa578!important;filter:drop-shadow(0 0 12px rgba(47,165,120,.5))}
+.pc.v21g::before{content:'NEAR PASSING';position:absolute;top:10px;right:12px;font-size:8.5px;letter-spacing:1.6px;font-weight:800;color:#7be0b4;background:rgba(47,165,120,.16);border:1px solid rgba(47,165,120,.4);padding:2px 7px;border-radius:99px}
 .pc.v21d{border-color:#8a2a3d!important;filter:saturate(.62) brightness(.8);transition:filter .6s}
-.pc.v21d::after{content:'NEAR THE FLOOR';position:absolute;top:10px;right:12px;font-size:8.5px;letter-spacing:1.6px;font-weight:800;color:#f2a0b0;background:rgba(194,59,85,.16);border:1px solid rgba(194,59,85,.4);padding:2px 7px;border-radius:99px}
+.pc.v21d::before{content:'NEAR THE FLOOR';position:absolute;top:10px;right:12px;font-size:8.5px;letter-spacing:1.6px;font-weight:800;color:#f2a0b0;background:rgba(194,59,85,.16);border:1px solid rgba(194,59,85,.4);padding:2px 7px;border-radius:99px}
 .pc.v21d:hover{filter:none}
 .pc{position:relative}
 .cmodes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
@@ -1095,10 +1094,10 @@ input.vr::-moz-range-track{background:transparent}
 .mbars .mv{font-size:9.5px;color:var(--muted);min-height:12px;white-space:nowrap}
 .mbars .ml{font-size:10.5px;color:var(--muted)}
 /* golden hour glow while the US stock market is open */
-#gh21{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 4s ease;background:radial-gradient(1100px 620px at 88% -8%,rgba(255,176,86,.09),transparent 62%),radial-gradient(900px 600px at -5% 105%,rgba(255,130,70,.05),transparent 65%)}
+#gh21{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 4s ease;contain:strict;background:radial-gradient(1100px 620px at 88% -8%,rgba(255,176,86,.09),transparent 62%),radial-gradient(900px 600px at -5% 105%,rgba(255,130,70,.05),transparent 65%)}
 html.golden #gh21{opacity:1}
 html:not(.golden) #gh21{opacity:.0}
-@media(prefers-reduced-motion:reduce){.pc.v21g{animation:none}#gh21{transition:none}}
+@media(prefers-reduced-motion:reduce){#gh21{transition:none}}
 </style>
 </head>
 <body class="loading">
@@ -1158,7 +1157,6 @@ html:not(.golden) #gh21{opacity:.0}
 </div></nav>
 <main class="main">
 <div class="ticker"><div class="tk" id="tk"></div><div class="orbw" id="orbw"><i class="orb mini" id="orb2"></i><b id="orbT2">NQ…</b></div></div>
-
 
 
  <!-- DASHBOARD -->
@@ -2568,7 +2566,6 @@ function printReport(){
 
 
 
-
   
 /* ===== PART 6: live GC/NQ/ES ticker, market clocks (Eastern and Central), plain English insights, firm badges, sparklines, account pages, share card ===== */
 
@@ -3078,6 +3075,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcct();closeSh
 
 
 
+
   
 /* ===== PART 7: effects. Day mood, banner quotes, animated logo, parallax background, waterfall chart, coin rain, pass celebration, auto theme ===== */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3221,6 +3219,7 @@ function initFx(){
  },60000);
  setTimeout(()=>document.body.classList.remove('loading'),900);
 }
+
 
 
 
@@ -4002,7 +4001,6 @@ window.initV10b=function(){
 
 
 
-
   
 /* ===== PART 11: v12 drawdown engine, two-way slider, danger meter, dials, clocks, treemap, count-up, logos, money flow, install ===== */
 (function(){
@@ -4421,7 +4419,6 @@ window.initV12=function(){
  if(typeof applySettings==='function')applySettings();
 };
 })();
-
 
 
 
@@ -5104,7 +5101,6 @@ window.initV12=function(){
 
 
 
-
   
 /* ===== PART 14: v13 LucidMaxx, buy list, break-even, mistake ledger, pattern memory, daily briefing, weekly one thing ===== */
 (function(){
@@ -5292,7 +5288,6 @@ window.initV12=function(){
  if(!started){started=true;setTimeout(()=>{try{oneRoll();briefPaint(false)}catch(e){console.error(e)}},400)}
 };
 })();
-
 
 
 
@@ -5848,19 +5843,6 @@ window.v21Num=function(container,sel,key,animate){
   if(animate!==false&&pn&&cn&&pn.v!==cn.v)animateEl(el,pn,cn,cur);
  });
 };
-/* the big numbers on the dashboard are permanent elements, so they are watched directly */
-function watchBig(){
- ['kPayouts','kSpent','kWith','kTrade','kNet','heroNet','kOpt','liK2','fuK2','evK2'].forEach(id=>{
-  const el=g(id);if(!el||el._w)return;el._w=1;el._last=el.textContent;
-  new MutationObserver(()=>{
-   if(el._busy)return;
-   const nt=el.textContent,pv=el._last;el._last=nt;
-   const a=parseN(pv),b=parseN(nt);
-   if(a&&b&&a.v!==b.v){el._busy=true;animateEl(el,a,b,nt);setTimeout(()=>{el._busy=false;el._last=el.textContent},700)}
-  }).observe(el,{childList:true,characterData:true,subtree:true});
- });
-}
-
 /* ---------- 705: cards glow when close to passing and dim when close to the floor ---------- */
 function paintCards(){
  [['evCards','eval'],['fuCards','funded'],['liCards','live']].forEach(([id,st])=>{
@@ -5896,7 +5878,7 @@ function candleData(mode,n){
 function candleSvg(mode){
  const n=12,D=candleData(mode,n);
  if(!D.some(c=>c.any))return '<p class="muted">Candles appear once you have a payout or an options result.</p>';
- const W=640,H=250,P={l:54,r:12,t:14,b:38};
+ const host=g('wcS')||g('ocS'),W=Math.max(340,Math.min(1000,(host&&host.clientWidth)||640)),H=240,P={l:54,r:12,t:14,b:38};
  let mn=Math.min(...D.map(c=>c.lo)),mx=Math.max(...D.map(c=>c.hi));
  if(mx===mn){mx+=1;mn-=1}
  const pad=(mx-mn)*0.08;mn-=pad;mx+=pad;
@@ -5916,7 +5898,7 @@ function candleSvg(mode){
    +(c.any?`<text x="${cx.toFixed(1)}" y="${H-8}" fill="${col}" font-size="9" font-weight="700" text-anchor="middle">${net>=0?'+':'-'}${short(Math.abs(net)).replace('$','')}</text>`:'')
    +`</g>`;
  });
- return `<svg viewBox="0 0 ${W} ${H}" width="100%">${s}</svg>`;
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto;display:block;margin:0 auto">${s}</svg>`;
 }
 function candleCard(id,title,sub,fixed){
  return `<h2>${title}</h2><p class="muted" style="margin:0 0 8px">${sub}</p>${fixed?'':`<div class="cmodes" id="${id}M"><button type="button" class="ghost sm" data-m="both">Payouts + options</button><button type="button" class="ghost sm" data-m="pay">Payouts</button><button type="button" class="ghost sm" data-m="opt">Options</button></div>`}<div id="${id}S"></div>`;
@@ -5942,14 +5924,14 @@ function paintCandles(){
   }
  }
  if(g('wcS')){
-  g('wcS').innerHTML=candleSvg(cmode);
+  const h1=candleSvg(cmode);if(g('wcS')._h!==h1){g('wcS')._h=h1;g('wcS').innerHTML=h1}
   g('wcM').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('sel',b.dataset.m===cmode));
  }
- if(g('ocS'))g('ocS').innerHTML=candleSvg('opt');
+ if(g('ocS')){const h2=candleSvg('opt');if(g('ocS')._h!==h2){g('ocS')._h=h2;g('ocS').innerHTML=h2}}
 }
 
 /* ---------- 728: tap or swipe a dial to flip it and see the firm and account details ---------- */
-const DP={};
+const DP={},FL={};
 function dialBack(x){
  const a=x.a,I=x.I,tot=I.tot,st=(typeof STAGES!=='undefined'&&STAGES[x.stage])||x.stage;
  return `<div class="dbk"><div class="dfm">${fbadge(a.firm)}</div><b>${esc(a.name)}</b><div class="dt">${esc(a.type)} · ${esc(a.size)}</div>`
@@ -5960,7 +5942,7 @@ function flip(d){
  if(d._busy)return;d._busy=true;d.classList.add('flp');
  setTimeout(()=>{
   const back=d.dataset.side==='b';
-  d.innerHTML=back?d._front:d._back;d.dataset.side=back?'f':'b';
+  d.innerHTML=back?d._front:d._back;d.dataset.side=back?'f':'b';FL[d.dataset.aid]=!back;
   d.classList.remove('flp');setTimeout(()=>{d._busy=false},200);
  },190);
 }
@@ -5969,10 +5951,11 @@ function paintDialsV21(){
  let L=[];try{L=ddAll()}catch(e){return}
  [...el.querySelectorAll('.dial')].forEach((d,i)=>{
   const x=L[i];if(!x)return;
-  d._front=d.innerHTML;d._back=dialBack(x);d.dataset.side='f';d.dataset.aid=x.a.id;
+  d._front=d.innerHTML;d._back=dialBack(x);d.dataset.aid=x.a.id;
+  if(FL[x.a.id]){d.innerHTML=d._back;d.dataset.side='b'}else d.dataset.side='f';
   /* counting numbers: only when the value changed since the last paint */
   const cur={c:Math.max(0,x.I.cushion),p:Math.round(ratioOf(x.I)*100)},prev=DP[x.a.id];DP[x.a.id]=cur;
-  if(prev&&(prev.c!==cur.c||prev.p!==cur.p)){
+  if(prev&&d.dataset.side==='f'&&(prev.c!==cur.c||prev.p!==cur.p)){
    const ds=d.querySelector('.ds'),tx=d.querySelector('svg text'),lock=x.I.locked?' 🔒':'';
    if(ds&&prev.c!==cur.c){const fin=ds.textContent,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);ds.textContent=k>=1?fin:fmt0(prev.c+(cur.c-prev.c)*e)+' left'+lock;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
    if(tx&&prev.p!==cur.p){const fin=tx.textContent,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);tx.textContent=k>=1?fin:Math.round(prev.p+(cur.p-prev.p)*e)+'%';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
@@ -6017,15 +6000,14 @@ const _pv21=window.paintV12;
 window.paintV12=function(){
  if(_pv21)_pv21.apply(this,arguments);
  try{
-  paintCards();paintCandles();paintDialsV21();watchBig();
+  paintCards();paintCandles();paintDialsV21();
   v21Num(g('oKpi'),'.value','ok');v21Num(g('oPer'),'.value','op');
  }catch(e){console.error('v21',e)}
 };
 const _iv21=window.initV12;
-window.initV12=function(){if(_iv21)_iv21.apply(this,arguments);try{buildGolden();paintCandles();watchBig()}catch(e){console.error('v21 init',e)}};
+window.initV12=function(){if(_iv21)_iv21.apply(this,arguments);try{buildGolden();paintCandles()}catch(e){console.error('v21 init',e)}};
 buildGolden();
 })();
-
 
 
 
@@ -6208,6 +6190,5 @@ if(window.initV12)window.initV12();
 </script>
 </body>
 </html>
-
 
 
